@@ -8,20 +8,17 @@ import (
 
 // Implements: SW-REQ-002
 
-const (
-	// MaxInstructionWords is the ASD-STE100 limit for an instruction sentence.
-	MaxInstructionWords = 20
-	// MaxDescriptiveWords is the ASD-STE100 limit for a descriptive sentence.
-	MaxDescriptiveWords = 25
-)
-
 // SentenceLength flags sentences that exceed the ASD-STE100 word limits: 20
-// words for an instruction, 25 words for a descriptive sentence. A sentence
-// that starts with an approved verb counts as an instruction.
+// words for an instruction, 25 words for a descriptive sentence. A procedure
+// step, or a sentence that starts with an approved verb, counts as an
+// instruction. The limits come from Env.Opts.
 type SentenceLength struct{}
 
 // ID returns the rule identifier.
 func (SentenceLength) ID() string { return "sentence-length" }
+
+// Section returns the ASD-STE100 section the rule maps to.
+func (SentenceLength) Section() string { return "4" }
 
 // Description states what the rule checks.
 func (SentenceLength) Description() string {
@@ -29,18 +26,18 @@ func (SentenceLength) Description() string {
 }
 
 // Check examines every sentence in the document.
-func (SentenceLength) Check(d *ste.Document, dict *ste.Dictionary) []ste.Diagnostic {
+func (r SentenceLength) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 	var diags []ste.Diagnostic
 	for _, s := range d.Sentences {
-		limit := MaxDescriptiveWords
+		limit := env.Opts.DescriptiveWords
 		kind := "descriptive"
-		if dict != nil && len(s.Words) > 0 && dict.IsVerb(s.Words[0]) {
-			limit = MaxInstructionWords
+		if s.Step || (env.Dict != nil && len(s.Words) > 0 && env.Dict.IsVerb(s.Words[0].Text)) {
+			limit = env.Opts.InstructionWords
 			kind = "instruction"
 		}
 		if len(s.Words) > limit {
 			diags = append(diags, ste.Diagnostic{
-				Rule:     SentenceLength{}.ID(),
+				Rule:     r.ID(),
 				Severity: ste.SeverityError,
 				Message: fmt.Sprintf("%s sentence has %d words; the limit is %d",
 					kind, len(s.Words), limit),

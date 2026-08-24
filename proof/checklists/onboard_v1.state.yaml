@@ -1,5 +1,5 @@
 checklist: onboard_v1
-updated_at: "2026-08-24T19:42:48Z"
+updated_at: "2026-08-24T20:00:56Z"
 steps:
     init:
         status: confirmed
@@ -39,6 +39,24 @@ steps:
             - id: levels_connected
               status: pass
               at: "2026-08-24T19:32:45Z"
+    spec-review-1:
+        status: confirmed
+        confirmed_at: "2026-08-24T20:00:56Z"
+        confirmed_by: agent
+        note: 40 reqs reviewed for level/ambiguity; spec lints, ambiguity_reviewed, decomposition_reviewed green; obligations declared on 5 STKs.
+        check_results:
+            - id: spec_lint_decomposition_adds_refinement
+              status: pass
+              at: "2026-08-24T20:00:56Z"
+            - id: spec_lint_formalization_quality
+              status: pass
+              at: "2026-08-24T20:00:56Z"
+            - id: solver_modeling_opportunity
+              status: pass
+              at: "2026-08-24T20:00:56Z"
+            - id: under_modeled_requirements_clean
+              status: pass
+              at: "2026-08-24T20:00:56Z"
     traces-light:
         status: confirmed
         confirmed_at: "2026-08-24T19:42:48Z"

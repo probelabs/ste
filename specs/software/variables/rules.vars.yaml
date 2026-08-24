@@ -34,3 +34,101 @@ variables:
       type: bool
       direction: output
       description: The rule emitted a passive-voice warning
+    - name: noun_cluster_size
+      type: int
+      direction: internal
+      description: Consecutive nouns in the current cluster
+      range:
+        max: 32
+        min: 0
+    - name: max_noun_cluster_words
+      type: int
+      direction: input
+      description: 'ASD-STE100 limit: 3 nouns per cluster'
+      range:
+        max: 3
+        min: 3
+    - name: imperative_verb_count
+      type: int
+      direction: internal
+      description: Imperative verbs in one step sentence
+      range:
+        max: 8
+        min: 0
+    - name: max_instructions_per_step
+      type: int
+      direction: input
+      description: 'ASD-STE100 limit: one instruction per step'
+      range:
+        max: 1
+        min: 1
+    - name: paragraph_sentence_count
+      type: int
+      direction: internal
+      description: Sentences in the current paragraph
+      range:
+        max: 64
+        min: 0
+    - name: max_paragraph_sentences
+      type: int
+      direction: input
+      description: 'ASD-STE100 limit: 10 sentences per descriptive paragraph'
+      range:
+        max: 10
+        min: 10
+    - name: ing_word_unapproved
+      type: bool
+      direction: input
+      description: SW rule variable ing_word_unapproved
+    - name: ing_form_flagged
+      type: bool
+      direction: output
+      description: SW rule variable ing_form_flagged
+    - name: unapproved_modal
+      type: bool
+      direction: input
+      description: SW rule variable unapproved_modal
+    - name: modal_flagged
+      type: bool
+      direction: output
+      description: SW rule variable modal_flagged
+    - name: unapproved_punctuation
+      type: bool
+      direction: input
+      description: SW rule variable unapproved_punctuation
+    - name: punctuation_flagged
+      type: bool
+      direction: output
+      description: SW rule variable punctuation_flagged
+    - name: sentence_starts_with_numeral
+      type: bool
+      direction: input
+      description: SW rule variable sentence_starts_with_numeral
+    - name: number_start_flagged
+      type: bool
+      direction: output
+      description: SW rule variable number_start_flagged
+    - name: step_without_imperative
+      type: bool
+      direction: input
+      description: SW rule variable step_without_imperative
+    - name: step_flagged
+      type: bool
+      direction: output
+      description: SW rule variable step_flagged
+    - name: abbreviation_unapproved
+      type: bool
+      direction: input
+      description: SW rule variable abbreviation_unapproved
+    - name: abbreviation_flagged
+      type: bool
+      direction: output
+      description: SW rule variable abbreviation_flagged
+    - name: form_not_listed
+      type: bool
+      direction: input
+      description: SW rule variable form_not_listed
+    - name: form_flagged
+      type: bool
+      direction: output
+      description: SW rule variable form_flagged

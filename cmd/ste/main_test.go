@@ -102,8 +102,8 @@ func TestRulesJSON(t *testing.T) {
 	if err := json.Unmarshal([]byte(stdout), &parsed); err != nil {
 		t.Fatal(err)
 	}
-	if len(parsed.Rules) != 3 {
-		t.Errorf("got %d rules, want 3", len(parsed.Rules))
+	if len(parsed.Rules) != 13 {
+		t.Errorf("got %d rules, want 13", len(parsed.Rules))
 	}
 }
 

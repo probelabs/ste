@@ -1,0 +1,10 @@
+component: config
+variables:
+    - name: config_file_present
+      type: bool
+      direction: input
+      description: A ste.yaml exists above the working directory
+    - name: config_applied_to_run
+      type: bool
+      direction: output
+      description: Config values applied to the check run

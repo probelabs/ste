@@ -1,0 +1,40 @@
+id: SYS-REQ-007
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: rules shall always satisfy catalog_covers_ste_sections
+description: The rule catalog shall cover the machine-checkable ASD-STE100 writing rules of sections 1 through 9. Each rule names its STE source section.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: rules
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - STK-REQ-001
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:57:40Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:58:08Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:58:08Z"
+          from: draft
+          to: review
+          reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
+          changed_by: human:cli

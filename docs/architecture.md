@@ -1,49 +1,48 @@
-# ste — Architecture and Stakeholder Map
+# ste: architecture and stakeholder map
 
-`ste` is a validator for ASD-STE100 Simplified Technical English. It is a Go
-library with a CLI front end. The CLI is AI-native: every command emits
-machine-readable output, exit codes are stable, and errors name the next
-action.
+`ste` validates text against ASD-STE100 Simplified Technical English. It is a
+Go library and a CLI. The CLI is AI-native. Each command can emit JSON. The
+exit codes are stable. Error messages name the next action.
 
 ## Stakeholders
 
 | ID | Stakeholder | Need |
 |----|-------------|------|
-| writer | Technical writer | Find STE violations in procedural and descriptive text before review. |
-| agent | AI coding/writing agent | Consume diagnostics as structured JSON; decide pass/fail from exit codes; never parse prose. |
-| ci | Release engineer | Gate documentation in CI; archive findings as SARIF. |
-| integrator | Downstream Go developer | Embed validation through a stable public API. |
-| maintainer | ste maintainer | Extend the rule catalog without touching the engine. |
+| writer | Technical writer | Find STE violations before review. |
+| agent | AI agent | Read diagnostics as JSON. Decide from exit codes. Never parse prose. |
+| ci | Release engineer | Gate documentation in CI. Archive findings as SARIF. |
+| integrator | Go developer | Embed validation through a stable public API. |
+| maintainer | ste maintainer | Extend the rule catalog without engine changes. |
 
 ## Components
 
 | Component | Package | Responsibility |
 |-----------|---------|----------------|
-| api | root `ste` | Public API: `Document`, `Validator`, `Diagnostic`, options. |
-| text | `internal/text` | Split source text into sentences and words; STE-aware (abbreviations, units). |
-| dictionary | `internal/dictionary` | Load and query the approved-word dictionary (user-supplied file; small embedded sample). |
-| rules | `internal/rules` | Rule catalog. Each rule is a deterministic checker over a `Document`. |
+| api | root `ste` | Public API: Document, Validator, Diagnostic, Env, Options. |
+| text | `internal/text` | Split text into sentences and words with positions. |
+| markup | `internal/markup` | Remove markdown syntax. Mark list items as steps. |
+| dictionary | `internal/dictionary` | Load and query the approved-word dictionary. |
+| config | `internal/config` | Load ste.yaml: technical names, limits, rule toggles. |
+| rules | `internal/rules` | The rule catalog. Each rule is one checker. |
 | report | `internal/report` | Render diagnostics: text, JSON, SARIF. |
-| cli | `cmd/ste` | Cobra CLI: `check`, `rules`, `dictionary`, `version`, `completion`. |
+| cli | `cmd/ste` | The command line front end. |
 
 ## Interfaces
 
 | ID | Boundary | Contract |
 |----|----------|----------|
-| cli-api | cli ↔ api | Exported Go API of the root module; semver-stable. |
-| dict-format | user dictionary file ↔ dictionary | JSON schema `ste-dictionary/v1`. |
-| machine-output | cli ↔ agent/ci | JSON output schema + exit codes (0 clean, 1 findings, 2 error). |
+| cli-api | cli and api | Exported Go API of the root module. Semver-stable. |
+| dict-format | dictionary file and loader | JSON schema ste-dictionary/v1. |
+| machine-output | cli and agent or ci | JSON output schema and exit codes. |
 
-## Rule catalog (MVP)
+## Rule catalog
 
-| Rule | ASD-STE100 basis | Deterministic? |
-|------|------------------|----------------|
-| sentence-length | Writing rules 3.x: ≤ 20 words per instruction, ≤ 25 words per descriptive sentence | yes |
-| approved-words | Dictionary: use only approved words with approved meaning | yes (needs dictionary) |
-| passive-voice | Writing rules: use the active voice | heuristic, warning severity |
+Run `ste rules` for the live catalog. Rules that decide from the dictionary
+emit errors. Rules that use a heuristic emit warnings.
 
-## Dictionary licensing
+## Dictionary license
 
-The official ASD-STE100 dictionary is licensed by ASD. `ste` does NOT ship it.
-Users supply their own licensed dictionary in `ste-dictionary/v1` JSON. A small
-sample dictionary ships for tests and demos only.
+ASD licenses the official ASD-STE100 dictionary. This project does not ship
+it. Users supply a licensed dictionary in the ste-dictionary/v1 format. A
+starter dictionary ships for demos and tests. It holds common approved words.
+It is not the official dictionary.

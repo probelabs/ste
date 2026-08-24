@@ -8,7 +8,7 @@ import (
 )
 
 // Implements: SW-REQ-009
-//
+
 // PassiveVoice flags likely passive voice with a heuristic: a form of "be"
 // followed by a word that ends in "ed". The heuristic has false positives, so
 // findings are warnings. ASD-STE100 requires the active voice.
@@ -22,28 +22,30 @@ var beVerbs = map[string]bool{
 // ID returns the rule identifier.
 func (PassiveVoice) ID() string { return "passive-voice" }
 
+// Section returns the ASD-STE100 section the rule maps to.
+func (PassiveVoice) Section() string { return "3" }
+
 // Description states what the rule checks.
 func (PassiveVoice) Description() string {
 	return "Use the active voice. This heuristic checks for a be-verb with an -ed form."
 }
 
 // Check examines every sentence for the be-verb + -ed pattern.
-func (PassiveVoice) Check(d *ste.Document, dict *ste.Dictionary) []ste.Diagnostic {
+func (r PassiveVoice) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 	var diags []ste.Diagnostic
 	for _, s := range d.Sentences {
 		for i, w := range s.Words {
-			if !beVerbs[strings.ToLower(w)] || i+1 >= len(s.Words) {
+			if !beVerbs[strings.ToLower(w.Text)] || i+1 >= len(s.Words) {
 				continue
 			}
-			next := strings.ToLower(s.Words[i+1])
-			if strings.HasSuffix(next, "ed") && len(next) > 3 {
+			next := s.Words[i+1]
+			if strings.HasSuffix(strings.ToLower(next.Text), "ed") && len(next.Text) > 3 {
 				diags = append(diags, ste.Diagnostic{
-					Rule:     PassiveVoice{}.ID(),
+					Rule:     r.ID(),
 					Severity: ste.SeverityWarning,
 					Message: fmt.Sprintf("possible passive voice %q; use the active voice",
-						w+" "+s.Words[i+1]),
-					Line:   s.Line,
-					Column: s.Column,
+						w.Text+" "+next.Text),
+					Line: w.Line, Column: w.Column,
 				})
 			}
 		}

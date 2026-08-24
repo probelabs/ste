@@ -1,0 +1,10 @@
+component: markup
+variables:
+    - name: list_item_present
+      type: bool
+      direction: input
+      description: Source line is a list item
+    - name: sentence_marked_as_step
+      type: bool
+      direction: output
+      description: Sentence flagged as procedure step

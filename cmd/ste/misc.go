@@ -22,21 +22,22 @@ func newRulesCmd() *cobra.Command {
 			switch format {
 			case "text":
 				tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
-				fmt.Fprintln(tw, "RULE\tDESCRIPTION")
+				fmt.Fprintln(tw, "RULE\tSTE SECTION\tDESCRIPTION")
 				for _, r := range catalog {
-					fmt.Fprintf(tw, "%s\t%s\n", r.ID(), r.Description())
+					fmt.Fprintf(tw, "%s\t%s\t%s\n", r.ID(), r.Section(), r.Description())
 				}
 				return tw.Flush()
 			case "json":
 				type ruleJSON struct {
 					ID          string `json:"id"`
+					Section     string `json:"section"`
 					Description string `json:"description"`
 				}
 				out := struct {
 					Rules []ruleJSON `json:"rules"`
 				}{Rules: []ruleJSON{}}
 				for _, r := range catalog {
-					out.Rules = append(out.Rules, ruleJSON{ID: r.ID(), Description: r.Description()})
+					out.Rules = append(out.Rules, ruleJSON{ID: r.ID(), Section: r.Section(), Description: r.Description()})
 				}
 				enc := json.NewEncoder(os.Stdout)
 				enc.SetIndent("", "  ")

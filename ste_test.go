@@ -12,7 +12,8 @@ type fakeRule struct {
 
 func (f fakeRule) ID() string          { return f.id }
 func (f fakeRule) Description() string { return "fake" }
-func (f fakeRule) Check(d *Document, dict *Dictionary) []Diagnostic {
+func (f fakeRule) Section() string     { return "9" }
+func (f fakeRule) Check(d *Document, env *Env) []Diagnostic {
 	*f.ran = true
 	return f.diags
 }
@@ -21,7 +22,7 @@ func TestValidateRunsAllRulesInOrder(t *testing.T) {
 	var ranA, ranB bool
 	a := fakeRule{id: "a", ran: &ranA, diags: []Diagnostic{{Rule: "a", Line: 5}}}
 	b := fakeRule{id: "b", ran: &ranB, diags: []Diagnostic{{Rule: "b", Line: 1}}}
-	v := NewValidator(nil, a, b)
+	v := NewValidator(&Env{Opts: DefaultOptions()}, a, b)
 	diags := v.Validate(Parse("One. Two."))
 	if !ranA || !ranB {
 		t.Fatal("every registered rule must run")
@@ -33,7 +34,7 @@ func TestValidateRunsAllRulesInOrder(t *testing.T) {
 }
 
 func TestValidateDeterministic(t *testing.T) {
-	v := NewValidator(nil)
+	v := NewValidator(&Env{Opts: DefaultOptions()})
 	d := Parse("One. Two.")
 	first := v.Validate(d)
 	second := v.Validate(d)

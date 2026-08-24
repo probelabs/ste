@@ -28,7 +28,10 @@ history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:41Z"
     last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:31:43Z"
+    last_modified_at: "2026-08-24T20:00:56Z"
+obligation_checklist:
+    - error_handling
+    - nominal
 stakeholder:
     persona: release engineer
     story: As a release engineer, I want to gate documentation in CI, so that non-compliant text cannot merge.
@@ -36,11 +39,13 @@ stakeholder:
         - id: AC-001
           text: A CI job fails the build when the check finds violations.
           verification_method: test
-          derived_reqs: [SYS-REQ-002]
+          derived_reqs:
+            - SYS-REQ-002
         - id: AC-002
           text: A CI job archives findings as a SARIF artifact that code scanning ingests.
           verification_method: test
-          derived_reqs: [SYS-REQ-003]
+          derived_reqs:
+            - SYS-REQ-003
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"

@@ -1,7 +1,7 @@
 // Package ste validates text against ASD-STE100 Simplified Technical English.
 //
 // The package exposes a small stable API: build a Document from source text,
-// configure a Validator with rules and a Dictionary, and read the resulting
+// configure a Validator with rules and an Env, and read the resulting
 // Diagnostics. The CLI in cmd/ste is a thin wrapper over this API.
 package ste
 
@@ -9,6 +9,7 @@ import (
 	"sort"
 
 	"github.com/probelabs/ste/internal/dictionary"
+	"github.com/probelabs/ste/internal/markup"
 	"github.com/probelabs/ste/internal/text"
 )
 
@@ -61,6 +62,9 @@ type Diagnostic struct {
 	Column   int      `json:"column"`
 }
 
+// Word is one token with its 1-based source position.
+type Word = text.Word
+
 // Sentence is one sentence of source text.
 type Sentence = text.Sentence
 
@@ -70,9 +74,16 @@ type Document struct {
 	Sentences []Sentence
 }
 
-// Parse splits source text into sentences.
+// Parse splits plain source text into sentences.
 func Parse(source string) *Document {
-	return &Document{Source: source, Sentences: text.Split(source)}
+	return &Document{Source: source, Sentences: text.Split(source, nil)}
+}
+
+// ParseMarkdown strips markdown syntax, then splits into sentences. List
+// items become procedure steps. Positions refer to the original source.
+func ParseMarkdown(source string) *Document {
+	clean := markup.Clean(source)
+	return &Document{Source: source, Sentences: text.Split(clean.Text, clean.StepLines)}
 }
 
 // Dictionary is the approved-word dictionary type.
@@ -88,27 +99,65 @@ func SampleDictionary() (*Dictionary, error) {
 	return dictionary.Sample()
 }
 
+// Options tune the rule catalog. The zero value is invalid; use
+// DefaultOptions.
+type Options struct {
+	// InstructionWords is the word limit for an instruction sentence.
+	InstructionWords int
+	// DescriptiveWords is the word limit for a descriptive sentence.
+	DescriptiveWords int
+	// NounClusterWords is the limit for consecutive nouns.
+	NounClusterWords int
+	// ParagraphSentences is the sentence limit for a descriptive paragraph.
+	ParagraphSentences int
+	// Units are the approved units of measurement.
+	Units []string
+	// AllowedPunctuation lists the approved punctuation marks.
+	AllowedPunctuation []rune
+}
+
+// DefaultOptions returns the ASD-STE100 default limits and lists.
+func DefaultOptions() Options {
+	return Options{
+		InstructionWords:   20,
+		DescriptiveWords:   25,
+		NounClusterWords:   3,
+		ParagraphSentences: 10,
+		Units: []string{"mm", "cm", "m", "km", "kg", "g", "N", "kPa", "MPa",
+			"V", "A", "W", "°C", "min", "s", "h", "l", "ml"},
+		AllowedPunctuation: []rune{'.', ',', ':', '-', '\'', '(', ')', '"', '?', '/'},
+	}
+}
+
+// Env carries the run context every rule sees.
+type Env struct {
+	Dict *Dictionary
+	Opts Options
+}
+
 // Rule is one deterministic ASD-STE100 checker. Rules register with the
 // catalog in internal/rules; the engine executes every registered rule.
 type Rule interface {
 	// ID is the stable rule identifier, for example "sentence-length".
 	ID() string
+	// Section is the ASD-STE100 writing-rule section the rule maps to.
+	Section() string
 	// Description is one STE sentence that states what the rule checks.
 	Description() string
-	// Check examines a Document. dict may be nil; rules that need a
+	// Check examines a Document. env.Dict may be nil; rules that need a
 	// dictionary must report nothing when it is nil.
-	Check(d *Document, dict *Dictionary) []Diagnostic
+	Check(d *Document, env *Env) []Diagnostic
 }
 
 // Validator runs a set of rules over Documents.
 type Validator struct {
-	dict  *Dictionary
+	env   *Env
 	rules []Rule
 }
 
 // NewValidator builds a Validator. Rules execute in the order given.
-func NewValidator(dict *Dictionary, rules ...Rule) *Validator {
-	return &Validator{dict: dict, rules: rules}
+func NewValidator(env *Env, rules ...Rule) *Validator {
+	return &Validator{env: env, rules: rules}
 }
 
 // Validate runs every registered rule and returns diagnostics sorted by
@@ -116,7 +165,7 @@ func NewValidator(dict *Dictionary, rules ...Rule) *Validator {
 func (v *Validator) Validate(d *Document) []Diagnostic {
 	var diags []Diagnostic
 	for _, r := range v.rules {
-		diags = append(diags, r.Check(d, v.dict)...)
+		diags = append(diags, r.Check(d, v.env)...)
 	}
 	sort.SliceStable(diags, func(i, j int) bool {
 		if diags[i].Line != diags[j].Line {

@@ -22,3 +22,7 @@ variables:
       range:
         max: 2
         min: 0
+    - name: config_discovery_deterministic
+      type: bool
+      direction: output
+      description: v2 variable config_discovery_deterministic

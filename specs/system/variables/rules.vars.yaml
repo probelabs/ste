@@ -14,3 +14,7 @@ variables:
       range:
         max: 64
         min: 0
+    - name: catalog_covers_ste_sections
+      type: bool
+      direction: output
+      description: SW rule variable catalog_covers_ste_sections

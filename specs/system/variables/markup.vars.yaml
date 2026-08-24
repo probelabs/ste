@@ -1,0 +1,10 @@
+component: markup
+variables:
+    - name: markup_token_present
+      type: bool
+      direction: input
+      description: Source contains markdown tokens
+    - name: markup_excluded_from_text
+      type: bool
+      direction: output
+      description: Markup tokens removed before validation

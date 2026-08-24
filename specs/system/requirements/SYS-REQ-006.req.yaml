@@ -1,0 +1,40 @@
+id: SYS-REQ-006
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when markup_token_present markup shall satisfy markup_excluded_from_text
+description: The check command shall parse markdown input. It shall ignore code fences, inline code, HTML comments, and markup tokens. It shall treat list items as procedure steps.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: markup
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - STK-REQ-001
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:57:40Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:58:08Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:58:08Z"
+          from: draft
+          to: review
+          reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
+          changed_by: human:cli

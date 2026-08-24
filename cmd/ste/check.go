@@ -4,26 +4,33 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/probelabs/ste"
+	"github.com/probelabs/ste/internal/config"
 	"github.com/probelabs/ste/internal/report"
 	"github.com/probelabs/ste/internal/rules"
 	"github.com/spf13/cobra"
 )
 
-// Implements: SYS-REQ-001, SYS-REQ-002, SW-REQ-006, INT-REQ-003
+// Implements: SYS-REQ-001, SYS-REQ-002, SW-REQ-006, SW-REQ-024, INT-REQ-003
 
 func newCheckCmd() *cobra.Command {
-	var format, dictPath string
-	var useSample bool
+	var format, dictPath, configPath string
+	var useSample, noConfig, forceMarkdown, forcePlain bool
 	cmd := &cobra.Command{
 		Use:   "check <file>...",
 		Short: "Check files against ASD-STE100 rules",
 		Long: `Check reads each file, validates its text, and prints diagnostics.
 
-Use "-" to read from standard input. Output formats: text (default), json
-(ste-diagnostics/v1), sarif (2.1.0).
+Use "-" to read from standard input. Markdown files (.md) are parsed as
+markdown: code fences and markup are ignored and list items count as
+procedure steps. Output formats: text (default), json (ste-diagnostics/v1),
+sarif (2.1.0).
+
+The CLI reads ste.yaml from the working directory upward. Use --config to
+give an explicit path or --no-config to disable discovery.
 
 Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 		Example: `  ste check manual.md
@@ -31,14 +38,30 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
   cat procedure.txt | ste check - --dictionary ste.json`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			opts := ste.DefaultOptions()
+			cfg, err := loadConfig(configPath, noConfig)
+			if err != nil {
+				return err
+			}
+			var disabled map[string]bool
+			var severityOverrides map[string]string
+			if cfg != nil {
+				disabled, severityOverrides = cfg.Apply(&opts)
+			}
+
 			dict, err := loadDictionary(dictPath, useSample)
 			if err != nil {
 				return err
 			}
 			if dict == nil && format == "text" {
-				fmt.Fprintln(os.Stderr, "note: no dictionary given; the approved-words rule is disabled")
+				fmt.Fprintln(os.Stderr, "note: no dictionary given; dictionary-based rules are disabled")
 			}
-			v := ste.NewValidator(dict, rules.Catalog()...)
+			if dict != nil && cfg != nil {
+				dict.AddTechnicalNames(cfg.TechnicalNames)
+			}
+
+			catalog := filterRules(rules.Catalog(), disabled)
+			v := ste.NewValidator(&ste.Env{Dict: dict, Opts: opts}, catalog...)
 
 			var files []report.FileResult
 			for _, path := range args {
@@ -46,7 +69,9 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 				if err != nil {
 					return err
 				}
-				diags := v.Validate(ste.Parse(content))
+				doc := parseInput(path, content, forceMarkdown, forcePlain)
+				diags := v.Validate(doc)
+				diags = applySeverityOverrides(diags, severityOverrides)
 				if diags == nil {
 					diags = []ste.Diagnostic{}
 				}
@@ -88,7 +113,72 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 		"path to a ste-dictionary/v1 JSON file (default: STE_DICTIONARY)")
 	cmd.Flags().BoolVar(&useSample, "sample-dictionary", false,
 		"use the embedded sample dictionary (demos and tests only)")
+	cmd.Flags().StringVar(&configPath, "config", "", "path to ste.yaml (default: discover upward)")
+	cmd.Flags().BoolVar(&noConfig, "no-config", false, "do not read any ste.yaml")
+	cmd.Flags().BoolVar(&forceMarkdown, "markdown", false, "parse input as markdown")
+	cmd.Flags().BoolVar(&forcePlain, "plain", false, "parse input as plain text")
 	return cmd
+}
+
+// loadConfig resolves ste.yaml from the flag or upward discovery.
+func loadConfig(path string, disabled bool) (*config.File, error) {
+	if disabled {
+		return nil, nil
+	}
+	if path == "" {
+		cwd, err := os.Getwd()
+		if err != nil {
+			return nil, nil
+		}
+		path = config.Discover(cwd)
+		if path == "" {
+			return nil, nil
+		}
+	}
+	f, err := config.Load(path)
+	if err != nil {
+		return nil, &cliError{
+			msg:  err.Error(),
+			hint: "fix ste.yaml or run with --no-config",
+		}
+	}
+	return f, nil
+}
+
+// filterRules drops disabled rules from the catalog.
+func filterRules(catalog []ste.Rule, disabled map[string]bool) []ste.Rule {
+	out := catalog[:0]
+	for _, r := range catalog {
+		if !disabled[r.ID()] {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+// applySeverityOverrides rewrites severities from the config map.
+func applySeverityOverrides(diags []ste.Diagnostic, overrides map[string]string) []ste.Diagnostic {
+	for i, d := range diags {
+		if sev, ok := overrides[d.Rule]; ok {
+			if parsed, ok := ste.SeverityFromString(sev); ok {
+				diags[i].Severity = parsed
+			}
+		}
+	}
+	return diags
+}
+
+// parseInput parses content as markdown or plain text.
+func parseInput(path, content string, forceMarkdown, forcePlain bool) *ste.Document {
+	markdown := forceMarkdown
+	if !markdown && !forcePlain {
+		ext := strings.ToLower(filepath.Ext(path))
+		markdown = ext == ".md" || ext == ".markdown"
+	}
+	if markdown {
+		return ste.ParseMarkdown(content)
+	}
+	return ste.Parse(content)
 }
 
 // loadDictionary resolves the dictionary from the flag, then the environment.

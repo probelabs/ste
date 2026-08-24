@@ -1,0 +1,40 @@
+id: SYS-REQ-008
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when config_file_present config shall satisfy config_applied_to_run
+description: The CLI shall read a ste.yaml project config. The config declares technical names, rule toggles, and limits. The CLI discovers the config from the working directory upward.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: config
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - STK-REQ-001
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:57:41Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:58:08Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:58:08Z"
+          from: draft
+          to: review
+          reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
+          changed_by: human:cli

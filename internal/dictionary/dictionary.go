@@ -23,7 +23,14 @@ type Entry struct {
 	PartOfSpeech string   `json:"part_of_speech"`
 	Approved     bool     `json:"approved"`
 	Alternatives []string `json:"alternatives,omitempty"`
-	Note         string   `json:"note,omitempty"`
+	// Forms lists the approved inflected forms (plurals, verb forms). An
+	// empty list means only the base form is approved.
+	Forms []string `json:"forms,omitempty"`
+	// Abbreviation marks an approved abbreviation entry.
+	Abbreviation bool `json:"abbreviation,omitempty"`
+	// TechnicalName marks a project technical name merged from the config.
+	TechnicalName bool   `json:"technical_name,omitempty"`
+	Note          string `json:"note,omitempty"`
 }
 
 // Dictionary answers approved-word queries.
@@ -104,4 +111,94 @@ func Sample() (*Dictionary, error) {
 	}
 	d.count = len(f.Entries)
 	return d, nil
+}
+
+// Implements: SW-REQ-023
+
+// AddTechnicalNames merges project technical names into the dictionary as
+// approved noun entries. A name that already exists keeps its entry.
+func (d *Dictionary) AddTechnicalNames(names []string) {
+	for _, n := range names {
+		key := strings.ToLower(n)
+		if _, ok := d.entries[key]; ok {
+			continue
+		}
+		d.entries[key] = Entry{Word: n, PartOfSpeech: "noun", Approved: true, TechnicalName: true}
+		d.count++
+	}
+}
+
+// IsApprovedAbbreviation reports whether the token is an approved abbreviation.
+func (d *Dictionary) IsApprovedAbbreviation(token string) bool {
+	if e, ok := d.LookupAbbreviation(token); ok {
+		return e.Approved && e.Abbreviation
+	}
+	return false
+}
+
+// LookupAbbreviation finds an abbreviation entry with or without the trailing
+// period.
+func (d *Dictionary) LookupAbbreviation(token string) (Entry, bool) {
+	t := strings.ToLower(token)
+	for _, key := range []string{t, t + ".", strings.TrimSuffix(t, ".")} {
+		if e, ok := d.entries[key]; ok {
+			return e, true
+		}
+	}
+	return Entry{}, false
+}
+
+// FormApproved reports whether word is an approved form: either the base entry
+// or a form listed on the entry. The second return value is the base entry
+// when the word resolves to one.
+func (d *Dictionary) FormApproved(word string) (Entry, bool, bool) {
+	if e, ok := d.Lookup(word); ok {
+		return e, e.Approved, true
+	}
+	for _, base := range stems(word) {
+		e, ok := d.Lookup(base)
+		if !ok {
+			continue
+		}
+		for _, f := range e.Forms {
+			if strings.EqualFold(f, word) {
+				return e, e.Approved, true
+			}
+		}
+		return e, false, true
+	}
+	return Entry{}, false, false
+}
+
+// stems generates candidate base forms for an inflected word, most specific
+// first.
+func stems(word string) []string {
+	w := strings.ToLower(word)
+	var out []string
+	add := func(b string) {
+		if len(b) > 2 {
+			out = append(out, b)
+		}
+	}
+	switch {
+	case strings.HasSuffix(w, "ies"):
+		add(w[:len(w)-3] + "y")
+		add(w[:len(w)-1])
+	case strings.HasSuffix(w, "ied"):
+		add(w[:len(w)-3] + "y")
+		add(w[:len(w)-2])
+	case strings.HasSuffix(w, "es"):
+		add(w[:len(w)-2])
+		add(w[:len(w)-1])
+	case strings.HasSuffix(w, "s"):
+		add(w[:len(w)-1])
+	case strings.HasSuffix(w, "ing"):
+		add(w[:len(w)-3])
+		add(w[:len(w)-3] + "e")
+	case strings.HasSuffix(w, "ed"):
+		add(w[:len(w)-2])
+		add(w[:len(w)-1])
+		add(w[:len(w)-2] + "e")
+	}
+	return out
 }

@@ -28,7 +28,11 @@ history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:41Z"
     last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:31:43Z"
+    last_modified_at: "2026-08-24T20:00:56Z"
+obligation_checklist:
+    - empty_input
+    - error_handling
+    - nil_safety
 stakeholder:
     persona: Go developer
     story: As a Go developer, I want to embed STE validation through a stable public API, so that my tool validates text without shelling out.
@@ -36,11 +40,13 @@ stakeholder:
         - id: AC-001
           text: A developer validates a string in fewer than ten lines of Go code.
           verification_method: test
-          derived_reqs: [SYS-REQ-004]
+          derived_reqs:
+            - SYS-REQ-004
         - id: AC-002
           text: The public API does not break within a major version.
           verification_method: test
-          derived_reqs: [SYS-REQ-004]
+          derived_reqs:
+            - SYS-REQ-004
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"

@@ -28,19 +28,25 @@ history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:41Z"
     last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:31:42Z"
+    last_modified_at: "2026-08-24T20:00:56Z"
+obligation_checklist:
+    - determinism
+    - error_handling
+    - malformed_input
 stakeholder:
     persona: AI agent
     story: As an AI agent, I want machine-readable diagnostics and stable exit codes, so that I can validate text without parsing human prose.
     acceptance_criteria:
         - id: AC-001
-          text: An agent parses the check output as JSON without fallback to prose parsing.
+          text: An agent reads the check output as JSON. The agent does not read prose.
           verification_method: test
-          derived_reqs: [SYS-REQ-002]
+          derived_reqs:
+            - SYS-REQ-002
         - id: AC-002
           text: An agent decides pass or fail from the exit code alone.
           verification_method: test
-          derived_reqs: [SYS-REQ-002]
+          derived_reqs:
+            - SYS-REQ-002
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"

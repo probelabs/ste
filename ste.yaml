@@ -1,0 +1,48 @@
+# ste.yaml — project config for the ste repository itself (dogfooding).
+# Technical names are product and format vocabulary that ASD-STE100 permits
+# as nouns.
+technical_names:
+  - ASD-STE100
+  - ReqProof
+  - SARIF
+  - JSON
+  - YAML
+  - CLI
+  - API
+  - FRETish
+  - Go
+  - STE
+  - CI
+  - ASD
+  - PoS
+  - MIT
+  - GitHub
+  - AI-native
+  - machine-readable
+  - four-layer
+  - MVP
+  - be-verb
+  - -ing
+  - ste.yaml
+  - ste-dictionary
+  - v1
+  - 2.1.0
+  - linter
+  - linting
+  - metadata
+  - stdin
+  - stderr
+  - stdout
+  - cobra
+  - Markdown
+  - markdown
+  - semver
+  - onboarding
+  - codebase
+  - repo
+  - workflow
+  - workflow's
+  - pre-1.0
+rules:
+  disable: []
+  severity: {}

@@ -1,0 +1,18 @@
+component: config
+variables:
+    - name: config_malformed
+      type: bool
+      direction: input
+      description: ste.yaml fails YAML or schema parsing
+    - name: config_error_returned
+      type: bool
+      direction: output
+      description: Loader error names file and key
+    - name: technical_name_declared
+      type: bool
+      direction: input
+      description: Word is declared a technical name in ste.yaml
+    - name: word_treated_as_approved
+      type: bool
+      direction: output
+      description: Technical name counts as approved noun
