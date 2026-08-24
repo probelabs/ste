@@ -1,0 +1,16 @@
+component: rules
+variables:
+    - name: registered_rule_count
+      type: int
+      direction: internal
+      description: Rules in the catalog
+      range:
+        max: 64
+        min: 0
+    - name: executed_rule_count
+      type: int
+      direction: internal
+      description: Rules the engine executed
+      range:
+        max: 64
+        min: 0

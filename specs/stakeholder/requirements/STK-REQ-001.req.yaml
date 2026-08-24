@@ -1,0 +1,50 @@
+id: STK-REQ-001
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: ""
+description: Technical writers need to find STE violations in their text before human review. Early detection lowers review cost and prevents non-compliant text from reaching a release.
+formalization_strategy: informal
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: writer
+rationale: ""
+tags: []
+variables: []
+traces: {}
+verification:
+    assurance_level: E
+    formalization_status: none
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:27:44Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:31:42Z"
+stakeholder:
+    persona: technical writer
+    story: As a technical writer, I want to find STE violations in my text before review, so that reviews are faster and non-compliant text does not ship.
+    acceptance_criteria:
+        - id: AC-001
+          text: A writer runs one command on a file and receives every violation with its rule id and location.
+          verification_method: test
+          derived_reqs: [SYS-REQ-001]
+        - id: AC-002
+          text: A writer fixes the text and re-runs the command until it reports no violations.
+          verification_method: test
+          derived_reqs: [SYS-REQ-002]
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:29:20Z"
+          from: draft
+          to: review
+          reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
+          changed_by: human:cli

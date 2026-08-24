@@ -1,0 +1,24 @@
+component: cli
+variables:
+    - name: violation_present
+      type: bool
+      direction: input
+      description: A rule found a violation
+    - name: finding_reported_with_location
+      type: bool
+      direction: output
+      description: Finding printed with rule id, severity, message, location
+    - name: findings_count
+      type: int
+      direction: internal
+      description: Diagnostics produced by a check run
+      range:
+        max: 100000
+        min: 0
+    - name: exit_code
+      type: int
+      direction: output
+      description: 0 clean, 1 findings, 2 execution error
+      range:
+        max: 2
+        min: 0

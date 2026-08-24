@@ -1,0 +1,6 @@
+component: machine_output
+variables:
+    - name: output_contract_stable
+      type: bool
+      direction: output
+      description: JSON schema and exit codes unchanged within a major version

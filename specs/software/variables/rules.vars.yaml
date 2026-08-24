@@ -1,0 +1,36 @@
+component: rules
+variables:
+    - name: instruction_word_count
+      type: int
+      direction: internal
+      description: Words in one instruction sentence
+      range:
+        max: 512
+        min: 0
+    - name: max_instruction_words
+      type: int
+      direction: input
+      description: 'ASD-STE100 limit: 20 words per instruction sentence'
+      range:
+        max: 20
+        min: 20
+    - name: word_not_approved
+      type: bool
+      direction: input
+      description: The dictionary does not approve the current word
+    - name: error_diagnostic_emitted
+      type: bool
+      direction: output
+      description: The rule emitted an error diagnostic
+    - name: all_registered_rules_executed
+      type: bool
+      direction: output
+      description: Engine ran every catalog rule
+    - name: be_verb_followed_by_ed_form
+      type: bool
+      direction: input
+      description: A be-verb is followed by an -ed word form
+    - name: passive_warning_emitted
+      type: bool
+      direction: output
+      description: The rule emitted a passive-voice warning

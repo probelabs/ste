@@ -1,0 +1,50 @@
+id: STK-REQ-002
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: ""
+description: AI agents need machine-readable diagnostics. Agents need stable exit codes. Agents must not parse human prose to decide pass or fail.
+formalization_strategy: informal
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: agent
+rationale: ""
+tags: []
+variables: []
+traces: {}
+verification:
+    assurance_level: E
+    formalization_status: none
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:28:41Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:31:42Z"
+stakeholder:
+    persona: AI agent
+    story: As an AI agent, I want machine-readable diagnostics and stable exit codes, so that I can validate text without parsing human prose.
+    acceptance_criteria:
+        - id: AC-001
+          text: An agent parses the check output as JSON without fallback to prose parsing.
+          verification_method: test
+          derived_reqs: [SYS-REQ-002]
+        - id: AC-002
+          text: An agent decides pass or fail from the exit code alone.
+          verification_method: test
+          derived_reqs: [SYS-REQ-002]
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:29:20Z"
+          from: draft
+          to: review
+          reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
+          changed_by: human:cli

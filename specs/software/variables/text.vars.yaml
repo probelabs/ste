@@ -1,0 +1,10 @@
+component: text
+variables:
+    - name: abbreviation_present
+      type: bool
+      direction: input
+      description: Sentence contains a known abbreviation
+    - name: sentence_not_split
+      type: bool
+      direction: output
+      description: Splitter kept the abbreviation period inside the sentence

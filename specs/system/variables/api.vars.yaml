@@ -1,0 +1,6 @@
+component: api
+variables:
+    - name: public_types_exported
+      type: bool
+      direction: output
+      description: Document, Validator, Diagnostic, Dictionary are exported

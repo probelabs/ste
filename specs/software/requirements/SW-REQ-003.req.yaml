@@ -1,0 +1,40 @@
+id: SW-REQ-003
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when word_not_approved rules shall satisfy error_diagnostic_emitted
+description: The approved-words rule shall emit an error diagnostic for each word that the dictionary does not approve. The diagnostic shall name the word and its location.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: rules
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - SYS-REQ-001
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:28:42Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:29:20Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:29:20Z"
+          from: draft
+          to: review
+          reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
+          changed_by: human:cli

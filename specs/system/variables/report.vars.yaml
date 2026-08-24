@@ -1,0 +1,10 @@
+component: report
+variables:
+    - name: format_is_sarif
+      type: bool
+      direction: input
+      description: User requested SARIF output
+    - name: sarif_document_emitted
+      type: bool
+      direction: output
+      description: Renderer wrote a SARIF document

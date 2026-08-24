@@ -1,0 +1,10 @@
+component: dict_format
+variables:
+    - name: entry_lacks_required_field
+      type: bool
+      direction: input
+      description: An entry misses word, part_of_speech, or approved
+    - name: file_rejected
+      type: bool
+      direction: output
+      description: Loader rejected the dictionary file

@@ -1,0 +1,6 @@
+component: cli_api
+variables:
+    - name: only_exported_api_used
+      type: bool
+      direction: output
+      description: CLI imports only exported root-package API

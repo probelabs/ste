@@ -1,0 +1,40 @@
+id: INT-REQ-003
+version: 1
+status: review
+priority: shall
+category: functional
+req_type: guarantee
+fretish: machine_output shall always satisfy output_contract_stable
+description: The machine output contract joins the CLI and its consumers. JSON output shall follow ste-diagnostics/v1. Exit codes shall follow the 0, 1, 2 convention.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: machine_output
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - SYS-REQ-002
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: pending
+        reviewer: ""
+        reviewed_at: ""
+        ai_generated: false
+history:
+    created_by: human:cli
+    created_at: "2026-08-24T19:28:55Z"
+    last_modified_by: human:cli
+    last_modified_at: "2026-08-24T19:29:20Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-24T19:29:20Z"
+          from: draft
+          to: review
+          reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
+          changed_by: human:cli

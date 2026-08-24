@@ -1,0 +1,10 @@
+component: dictionary
+variables:
+    - name: file_malformed
+      type: bool
+      direction: input
+      description: Dictionary file fails schema or JSON parsing
+    - name: load_error_returned
+      type: bool
+      direction: output
+      description: Loader returned an error naming file and entry

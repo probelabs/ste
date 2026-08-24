@@ -1,0 +1,10 @@
+component: report
+variables:
+    - name: json_output_schema_valid
+      type: bool
+      direction: output
+      description: JSON output matches ste-diagnostics/v1
+    - name: sarif_schema_valid
+      type: bool
+      direction: output
+      description: SARIF output matches version 2.1.0
