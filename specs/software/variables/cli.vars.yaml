@@ -1,1 +1,81 @@
-../../system/variables/cli.vars.yaml
+component: cli
+variables:
+    - name: violation_present
+      type: bool
+      direction: input
+      description: A rule found a violation
+    - name: finding_reported_with_location
+      type: bool
+      direction: output
+      description: Finding printed with rule id, severity, message, location
+    - name: exit_code
+      type: int
+      direction: output
+      description: 0 clean, 1 findings, 2 execution error
+      range:
+        max: 2
+        min: 0
+    - name: config_discovery_deterministic
+      type: bool
+      direction: output
+      description: v2 variable config_discovery_deterministic
+    - name: config_flag_given
+      type: bool
+      direction: input
+      description: The --config flag was passed with an explicit ste.yaml path
+    - name: finding_includes_line_column
+      type: bool
+      direction: output
+      description: The printed finding carries its 1-based line and column
+    - name: error_exit_code_is_2
+      type: bool
+      direction: output
+      description: An execution error exits with code 2
+    - name: findings_exit_code_is_1
+      type: bool
+      direction: output
+      description: A run with findings exits with code 1
+    - name: clean_exit_code_is_0
+      type: bool
+      direction: output
+      description: A run without findings exits with code 0
+    - name: error_message_on_stderr
+      type: bool
+      direction: output
+      description: An execution error prints an error line on stderr
+    - name: no_config_flag_given
+      type: bool
+      direction: input
+      description: The user passes --no-config to disable config discovery
+    - name: config_found_upward
+      type: bool
+      direction: output
+      description: The CLI finds ste.yaml from the working directory upward
+    - name: config_loading_disabled
+      type: bool
+      direction: output
+      description: The CLI reads no ste.yaml when --no-config is given
+    - name: cli_calls_only_exported_api
+      type: bool
+      direction: output
+      description: The CLI calls only exported root-package API
+      mapping:
+        dataflow_path: cli_api.only_exported_api_used
+    - name: dictionary_loads_through_public_api
+      type: bool
+      direction: output
+      description: The CLI loads dictionaries through the public API
+    - name: finding_includes_file_path
+      type: bool
+      direction: output
+      description: Each reported finding carries its file path
+    - name: locations_are_1_based
+      type: bool
+      direction: output
+      description: Reported line and column numbers start at 1
+independence:
+    declared: true
+    reason: Requirements govern distinct CLI behaviors (output routing, exit codes, config discovery, API discipline) with no shared state; each pair constrains disjoint variables by design.
+no_interface:
+    declared: true
+    reason: Command-line entrypoint component; its outward boundaries are specified by the cli_api (INT-REQ-001) and machine_output (INT-REQ-003) interface components, everything else is in-process.

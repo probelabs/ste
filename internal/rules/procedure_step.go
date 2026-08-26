@@ -38,11 +38,11 @@ func (r ProcedureStep) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 		first := s.Words[0]
 		if !env.Dict.IsVerb(first.Text) {
 			diags = append(diags, ste.Diagnostic{
-				Rule:     r.ID(),
-				Severity: ste.SeverityWarning,
-				Message: fmt.Sprintf("step starts with %q; start a step with an "+
-					"approved verb in the imperative form", first.Text),
-				Line: first.Line, Column: first.Column,
+				Rule:       r.ID(),
+				Severity:   ste.SeverityWarning,
+				Message:    fmt.Sprintf("step starts with %q", first.Text),
+				Suggestion: "start the step with an approved verb in the imperative form",
+				Line:       first.Line, Column: first.Column, Length: len([]rune(first.Text)),
 			})
 		}
 	}

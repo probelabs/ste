@@ -4,3 +4,10 @@ variables:
       type: bool
       direction: output
       description: CLI imports only exported root-package API
+    - name: root_pkg_free_of_cmd_imports
+      type: bool
+      direction: output
+      description: Root package does not import cmd packages
+no_interface:
+    declared: true
+    reason: 'This component is itself an interface contract: INT-REQ-001 specifies the CLI-to-library boundary, so no further interface specification applies.'

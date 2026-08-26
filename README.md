@@ -18,9 +18,10 @@ go install github.com/probelabs/ste/cmd/ste@latest
 ## Use
 
 ```sh
-ste check manual.md                          # findings as text
+ste check manual.md                          # pretty output with source lines
 ste check --format json docs/*.md            # ste-diagnostics/v1 JSON
 ste check --format sarif docs/*.md           # SARIF 2.1.0 for code scanning
+ste check --format text docs/*.md            # one line for each finding
 cat procedure.txt | ste check -              # read from stdin
 ste rules                                    # list the rule catalog
 ste dictionary inspect my-dictionary.json    # validate a dictionary file
@@ -28,6 +29,10 @@ ste dictionary inspect my-dictionary.json    # validate a dictionary file
 
 Exit codes: `0` no findings, `1` findings, `2` execution error. Errors on
 stderr carry a `hint:` line. The hint names the next action.
+
+When a rule knows an approved alternative, the finding names it. The `pretty`
+format shows it below the source line. The JSON output carries it as
+`suggestion`.
 
 The CLI parses markdown files as markdown. The parser ignores code fences,
 inline code, comments, and tables. List items count as procedure steps. Use `--plain` or
@@ -82,7 +87,9 @@ diags := v.Validate(ste.ParseMarkdown("Remove the valve."))
 
 Requirements and verification use [ReqProof](https://github.com/probelabs/reqproof).
 The specs live in `specs/`. The code carries `Implements:` and `Verifies:`
-annotations. `proof audit` is the project health gate.
+annotations. `proof audit` is the project health gate: 195 checks, zero
+errors, zero warnings. The tests check the parser, the rules, and the output
+formats.
 
 ```sh
 go test ./...

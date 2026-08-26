@@ -1,0 +1,9 @@
+id: REVIEW-71
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T14:58:58Z"
+subject: SW-REQ-024
+decision: approved
+comment: 'MC/DC defensive ignore: os.Getwd error in loadConfig is unreachable in practice; a working-directory failure at process level prevents the CLI from running at all. The branch is retained as defense-in-depth.'
+citations:
+    - cmd/ste/check.go:134

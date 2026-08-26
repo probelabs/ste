@@ -1,0 +1,9 @@
+id: REVIEW-7
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-007
+decision: approved
+comment: "Read SARIF: the renderer emits a SARIF log with ruleId, level, message, and region per finding. Matches sarif_schema_valid."
+citations:
+    - internal/report/report.go:13

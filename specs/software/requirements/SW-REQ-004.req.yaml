@@ -1,36 +1,100 @@
 id: SW-REQ-004
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when file_malformed dictionary shall satisfy load_error_returned
+fretish: when file_malformed dictionary shall satisfy load_error_returned & error_names_file & error_names_first_bad_entry & error_names_wanted_schema
 description: The dictionary loader shall reject a malformed dictionary file. The error shall name the file and the first invalid entry.
 formalization_strategy: fretish
 informal_verification:
     method: ""
     evidence: ""
     verified: false
+parent: INT-REQ-002
 component: dictionary
 rationale: ""
 tags: []
-variables: []
+variables:
+    - file_malformed
+    - load_error_returned
+    - error_names_file
+    - error_names_first_bad_entry
+    - error_names_wanted_schema
 traces:
     satisfies:
         - SYS-REQ-002
+        - INT-REQ-002
+    reviewed_at: "2026-08-26T07:35:33.025178Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:88088234323960002f612bb6277ca9b7d8926997620b1d1e39a1de8ef07863f6
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:370c9bdc6cbe0aa396c481c36637fa0c44ba5c6f8f8e5e527f2b263f650ba18f
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:39Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - encoding_safety
+    - error_handling
+    - malformed_input
+    - nil_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:11Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - malformed_input
+            - error_handling
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - encoding_safety
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +102,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

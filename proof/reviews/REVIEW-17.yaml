@@ -1,0 +1,9 @@
+id: REVIEW-17
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-017
+decision: approved
+comment: 'Read Check: step sentences count imperative verbs after and/then boundaries; more than one flags. Matches imperative_verb_count <= max_instructions_per_step.'
+citations:
+    - internal/rules/one_instruction.go:10

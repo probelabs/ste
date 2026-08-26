@@ -45,7 +45,8 @@ func (r ParagraphLength) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				Severity: ste.SeverityWarning,
 				Message: fmt.Sprintf("paragraph %d has %d sentences; the limit is %d",
 					p, n, env.Opts.ParagraphSentences),
-				Line: s.Line, Column: s.Column,
+				Suggestion: "split the paragraph",
+				Line:       s.Line, Column: s.Column,
 			})
 		}
 	}

@@ -11,7 +11,7 @@ import (
 )
 
 // version is set with -ldflags "-X main.version=...".
-var version = "0.1.0-dev"
+var version = "1.0.0"
 
 // Exit codes are the machine contract. Do not change them lightly.
 const (
@@ -30,6 +30,12 @@ type cliError struct {
 func (e *cliError) Error() string { return e.msg }
 
 func main() {
+	os.Exit(runCLI())
+}
+
+// runCLI executes the root command and returns the process exit code.
+// Keeping os.Exit in main makes the control flow testable in-process.
+func runCLI() int {
 	root := newRootCmd()
 	root.SilenceUsage = true
 	root.SilenceErrors = true
@@ -39,10 +45,11 @@ func main() {
 			fmt.Fprintf(os.Stderr, "hint: %s\n", ce.hint)
 		}
 		if ec, ok := err.(interface{ ExitCode() int }); ok {
-			os.Exit(ec.ExitCode())
+			return ec.ExitCode()
 		}
-		os.Exit(exitError)
+		return exitError
 	}
+	return exitClean
 }
 
 // findingsError carries the findings exit code up to main.

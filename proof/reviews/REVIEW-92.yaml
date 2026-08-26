@@ -1,0 +1,9 @@
+id: REVIEW-92
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:10Z"
+subject: SW-REQ-027
+decision: approved
+comment: 'MC/DC violation rows are defensive: CLI tests assert findings carry file, line, and column; a FALSE row means reporting regressed and the witness test fails.'
+citations:
+    - cmd/ste/acceptance_test.go:1

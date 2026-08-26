@@ -1,6 +1,6 @@
 id: STK-REQ-002
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
@@ -12,7 +12,7 @@ informal_verification:
     evidence: ""
     verified: false
 component: agent
-rationale: ""
+rationale: "AI agents drive the CLI in pipelines; machine-readable output and stable exit codes are the integration contract."
 tags: []
 variables: []
 traces: {}
@@ -20,19 +20,61 @@ verification:
     assurance_level: E
     formalization_status: none
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:15:57Z"
+        comment: 'v1.0.0 release approval: stakeholder needs re-reviewed against the current approved child set after the CHG-1 hardening batch; acceptance criteria 10/10 witnessed by direct acceptance tests.'
+        fingerprint: sha256:06f5c9ec49a9886334a5a89f2efaf8e47e2531f5f7c192d02864104e27986a85
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:41Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T20:00:56Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:15:57Z"
 obligation_checklist:
     - determinism
     - error_handling
     - malformed_input
+    - nominal
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: nominal
+      worst_case: A violation is missed or a clean sentence is flagged; the writer loses trust in the tool.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:11Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - nominal
+            - error_handling
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: A stakeholder need states user outcomes; structural safety is graded on the derived system and software requirements.
+acceptance_review:
+    reviewed_at: "2026-08-25T06:30:44Z"
+    reviewed_by: agent:ac-sweep
+    disposition: reviewed
+    notes: ACs observable via JSON schema and exit codes; witnessed by acceptance tests.
 stakeholder:
     persona: AI agent
     story: As an AI agent, I want machine-readable diagnostics and stable exit codes, so that I can validate text without parsing human prose.
@@ -47,6 +89,7 @@ stakeholder:
           verification_method: test
           derived_reqs:
             - SYS-REQ-002
+            - SYS-REQ-010
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -54,3 +97,13 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T12:15:57Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T11:51:39Z comment="v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.")'
+          changed_by: human:Leonid Bugaev

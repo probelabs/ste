@@ -1,0 +1,9 @@
+id: REVIEW-10
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-010
+decision: approved
+comment: 'Read buildSentence: each word keeps its rune start position from curPos; positions survive trimming. Matches word_positions_returned.'
+citations:
+    - internal/text/text.go:11

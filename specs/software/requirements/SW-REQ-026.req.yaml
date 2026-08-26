@@ -1,0 +1,92 @@
+id: SW-REQ-026
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: report shall always satisfy pretty_output_complete & header_has_severity_rule_message & caret_marks_column & suggestion_rendered_when_known & missing_source_degrades_gracefully
+description: The pretty renderer shall emit a header with severity, rule id, and message. It shall emit an arrow line with file, line, and column. It shall emit the source line and a caret line that highlights the span. It shall emit a help line with the suggestion.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: report
+rationale: ""
+tags: []
+variables:
+    - pretty_output_complete
+    - header_has_severity_rule_message
+    - caret_marks_column
+    - suggestion_rendered_when_known
+    - missing_source_degrades_gracefully
+traces:
+    satisfies:
+        - SYS-REQ-009
+    reviewed_at: "2026-08-26T07:35:34.359213Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:7ed422b5573e174ae644159275d9d695d6a6b8db4108defd81f9bd042ffb2ec8
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:4326a2a45db2ffb27e795e25752caa64e7cc8de38d0935af9eba5773140eca40
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:cli
+    created_at: "2026-08-25T06:03:04Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:40Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - encoding_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:14Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - encoding_safety
+lifecycle:
+    change_history:
+        - date: "2026-08-25T06:03:04Z"
+          from: draft
+          to: review
+          reason: 'v2.1: suggestions + rust-style rendering'
+          changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

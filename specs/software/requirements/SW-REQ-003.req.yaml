@@ -1,10 +1,10 @@
 id: SW-REQ-003
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when word_not_approved rules shall satisfy error_diagnostic_emitted
+fretish: when word_not_approved rules shall satisfy error_diagnostic_emitted & alternatives_listed & technical_names_skipped
 description: The approved-words rule shall emit an error diagnostic for each word that the dictionary does not approve. The diagnostic shall name the word and its location.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,74 @@ informal_verification:
 component: rules
 rationale: ""
 tags: []
-variables: []
+variables:
+    - word_not_approved
+    - error_diagnostic_emitted
+    - alternatives_listed
+    - technical_names_skipped
 traces:
     satisfies:
         - SYS-REQ-001
+    reviewed_at: "2026-08-26T07:35:32.955232Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:352a9b8176be332bbdcc0bf5a5fa490f6af65315b9f9898f490965d10f734d2e
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:12199b8aa129b06ff9c493f9e79cd6bc2b0d555d58cfc35a601ed27955465f30
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:39Z"
+obligation_checklist:
+    - determinism
+    - edge_case
+    - empty_input
+    - nil_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: edge_case
+      worst_case: An unusual but valid input combination yields a wrong verdict.
+      severity: low
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:11Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - empty_input
+            - edge_case
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +89,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

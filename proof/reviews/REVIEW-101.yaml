@@ -1,0 +1,9 @@
+id: REVIEW-101
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-26T06:18:42Z"
+subject: SW-REQ-029
+decision: approved
+comment: 'MC/DC violation row is defensive: a root-to-cmd import would be a Go import cycle and fail compilation; the boundary cannot be violated at runtime.'
+citations:
+    - ste.go:16

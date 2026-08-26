@@ -30,18 +30,26 @@ func (ModalVerb) Description() string {
 	return "Use only the approved modal verbs: can, may, must."
 }
 
-// Check examines every word.
+// Check examines every word. When the dictionary already marks the modal as
+// unapproved, the approved-words rule reports it and this rule stays silent.
 func (r ModalVerb) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 	var diags []ste.Diagnostic
 	for _, s := range d.Sentences {
 		for _, w := range s.Words {
 			if replacement, bad := unapprovedModals[strings.ToLower(w.Text)]; bad {
+				if env.Dict != nil {
+					if e, known := env.Dict.Lookup(w.Text); known && !e.Approved {
+						continue
+					}
+				}
 				diags = append(diags, ste.Diagnostic{
-					Rule:     r.ID(),
-					Severity: ste.SeverityError,
-					Message: fmt.Sprintf("modal verb %q is not approved; use %q, "+
-						"or one of: can, may, must", w.Text, replacement),
-					Line: w.Line, Column: w.Column,
+					Rule:       r.ID(),
+					Severity:   ste.SeverityError,
+					Message:    fmt.Sprintf("modal verb %q is not approved", w.Text),
+					Suggestion: fmt.Sprintf("use %q, or one of: can, may, must", replacement),
+					Line:       w.Line,
+					Column:     w.Column,
+					Length:     len([]rune(w.Text)),
 				})
 			}
 		}

@@ -1,0 +1,9 @@
+id: REVIEW-24
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-024
+decision: approved
+comment: 'Read Discover: walks parent directories to ste.yaml; check.go wires --config and --no-config. Matches config_discovery_deterministic.'
+citations:
+    - internal/config/config.go:14

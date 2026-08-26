@@ -1,0 +1,9 @@
+id: REVIEW-91
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:10Z"
+subject: SW-REQ-024
+decision: approved
+comment: 'MC/DC violation rows are defensive: discovery tests assert deterministic upward search and --no-config disable; a FALSE row means discovery regressed and the witness test fails.'
+citations:
+    - internal/config/config_test.go:1

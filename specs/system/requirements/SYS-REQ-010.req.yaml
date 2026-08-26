@@ -1,0 +1,91 @@
+id: SYS-REQ-010
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: cli shall always satisfy config_discovery_deterministic
+description: The CLI shall resolve configuration in a deterministic order. The same inputs shall always produce the same effective configuration.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: cli
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - STK-REQ-002
+    reviewed_at: "2026-08-26T07:35:35.030462Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:85e9bcd7fb398e80ea1f87eccf278a095ca208e71391ef88703a84d5eb52b865
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:10:01Z"
+        comment: 'v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.'
+        fingerprint: sha256:0377b3a104585300f64be3d5f89e828eee666b458a7070ed9cf4aa3f0f5bde92
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-25T07:30:35Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:10:01Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - error_handling
+    - malformed_input
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:15Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - error_handling
+            - malformed_input
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: Config resolution walks directories and parses YAML; file decoding safety is graded on SW-REQ-022.
+lifecycle:
+    change_history:
+        - date: "2026-08-26T12:10:01Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+audit_ignore:
+    - check: lint-operational-invariant-var
+      reason: The invariant 'same inputs produce same effective configuration' is already modeled as the variable config_discovery_deterministic in the FRETish response; the prose phrase restates that variable, no second variable adds information.

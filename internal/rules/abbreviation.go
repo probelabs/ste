@@ -3,7 +3,6 @@ package rules
 import (
 	"fmt"
 	"regexp"
-	"strings"
 
 	"github.com/probelabs/ste"
 )
@@ -49,14 +48,17 @@ func (r Abbreviation) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 			entry, known := env.Dict.LookupAbbreviation(w.Text)
 			switch {
 			case known && !entry.Approved:
-				msg := fmt.Sprintf("abbreviation %q is not approved", w.Text)
-				if len(entry.Alternatives) > 0 {
-					msg += fmt.Sprintf("; use %s", strings.Join(entry.Alternatives, " or "))
-				}
-				diags = append(diags, ste.Diagnostic{
+				d := ste.Diagnostic{
 					Rule: r.ID(), Severity: ste.SeverityError,
-					Message: msg, Line: w.Line, Column: w.Column,
-				})
+					Message: fmt.Sprintf("abbreviation %q is not approved", w.Text),
+					Line:    w.Line, Column: w.Column, Length: len([]rune(w.Text)),
+				}
+				if len(entry.Alternatives) > 0 {
+					d.Suggestion = fmt.Sprintf("use %s", quotedOr(entry.Alternatives))
+				}
+				diags = append(diags, d)
+			//mcdc:ignore:defensive entry.Approved=F => F -- the case above (known && !entry.Approved) catches every known unapproved entry first, so this row never evaluates here [reviewed: REVIEW-67]
+			//mcdc:ignore:defensive !entry.Abbreviation=F => F -- an approved abbreviation never reaches this case: IsApprovedAbbreviation above already continued [reviewed: REVIEW-67]
 			case known && entry.Approved && !entry.Abbreviation:
 				// A real word in all caps is not an abbreviation.
 			default:
@@ -65,7 +67,8 @@ func (r Abbreviation) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 					Severity: ste.SeverityWarning,
 					Message: fmt.Sprintf("abbreviation %q is not in the dictionary; "+
 						"approved abbreviations only", w.Text),
-					Line: w.Line, Column: w.Column,
+					Suggestion: "write the words in full or add the abbreviation to the dictionary",
+					Line:       w.Line, Column: w.Column, Length: len([]rune(w.Text)),
 				})
 			}
 		}

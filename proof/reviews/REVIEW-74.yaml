@@ -1,0 +1,9 @@
+id: REVIEW-74
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:29Z"
+subject: SW-REQ-008
+decision: approved
+comment: 'MC/DC violation rows are defensive: catalog tests assert all 13 rules registered with unique ids and sorted output; a FALSE row means the engine regressed and the witness test fails.'
+citations:
+    - internal/rules/rules_test.go:1

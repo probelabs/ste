@@ -8,3 +8,20 @@ variables:
       type: bool
       direction: output
       description: Loader returned an error naming file and entry
+    - name: error_names_file
+      type: bool
+      direction: output
+      description: The load error message names the offending file path
+    - name: error_names_first_bad_entry
+      type: bool
+      direction: output
+      description: The load error names the first entry that fails
+      mapping:
+        dataflow_path: dict_format.error_names_entry_position
+    - name: error_names_wanted_schema
+      type: bool
+      direction: output
+      description: The load error names the wanted schema name
+no_interface:
+    declared: true
+    reason: In-process dictionary loader consumed through the ste facade; the dictionary file format contract is specified by the dict_format interface component (INT-REQ-002).

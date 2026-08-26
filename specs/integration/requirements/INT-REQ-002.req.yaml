@@ -1,10 +1,10 @@
 id: INT-REQ-002
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when entry_lacks_required_field dict_format shall satisfy file_rejected
+fretish: when entry_lacks_required_field dict_format shall satisfy file_rejected & error_names_field & error_names_entry_position & first_bad_entry_stops_load
 description: A dictionary file shall follow the ste-dictionary/v1 JSON schema. Each entry shall contain word, part_of_speech, and approved fields.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,91 @@ informal_verification:
 component: dict_format
 rationale: ""
 tags: []
-variables: []
+variables:
+    - entry_lacks_required_field
+    - file_rejected
+    - error_names_field
+    - error_names_entry_position
+    - first_bad_entry_stops_load
 traces:
     satisfies:
         - SYS-REQ-001
+    reviewed_at: "2026-08-26T07:35:32.544758Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:6857c0381bfd2f310c2f9ad39139491a5dc27f4f8ada522bba52555d73e39d17
+    components:
+        - dictionary
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:aa05aed4ff7061d39d17147c9bbd7bf7833ee3ffe168b660bced46fbaa041f90
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+    gaps_reviewed_at: "2026-08-26T12:22:57.230958Z"
+    gaps_reviewed_by: unknown
+    gap_reviews:
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-002|error_names_entry_position
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-002|error_names_field
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-002|file_rejected
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-002|first_bad_entry_stops_load
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:55Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:39Z"
+obligation_checklist:
+    - encoding_safety
+    - malformed_input
+obligation_hazards:
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:10Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - malformed_input
+        - category: structural
+          applied:
+            - encoding_safety
+        - category: property
+          disposition: not_applicable
+          rationale: The dictionary format is a per-file structural contract; cross-scenario invariants sit on the loader requirement SW-REQ-004.
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +106,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

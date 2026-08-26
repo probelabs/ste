@@ -1,0 +1,9 @@
+id: REVIEW-72
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T14:58:58Z"
+subject: SW-REQ-004
+decision: approved
+comment: 'MC/DC defensive ignore: SampleDictionary error in loadDictionary is unreachable; the sample JSON is embedded at build time and TestSampleLoads pins the bytes, so a corrupt embed cannot occur at runtime.'
+citations:
+    - cmd/ste/check.go:192

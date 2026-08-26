@@ -39,13 +39,14 @@ func (r PassiveVoice) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				continue
 			}
 			next := s.Words[i+1]
-			if strings.HasSuffix(strings.ToLower(next.Text), "ed") && len(next.Text) > 3 {
+			if strings.HasSuffix(strings.ToLower(next.Text), "ed") && len(next.Text) > 3 { // proof:domain-exempt: suffix guard needs a non-empty stem before the ed test; structural, not a spec domain
 				diags = append(diags, ste.Diagnostic{
-					Rule:     r.ID(),
-					Severity: ste.SeverityWarning,
-					Message: fmt.Sprintf("possible passive voice %q; use the active voice",
-						w.Text+" "+next.Text),
-					Line: w.Line, Column: w.Column,
+					Rule:       r.ID(),
+					Severity:   ste.SeverityWarning,
+					Message:    fmt.Sprintf("possible passive voice %q", w.Text+" "+next.Text),
+					Suggestion: "rewrite in the active voice: name the actor before the verb",
+					Line:       w.Line, Column: w.Column,
+					Length: len([]rune(w.Text + " " + next.Text)),
 				})
 			}
 		}

@@ -1,10 +1,10 @@
 id: SW-REQ-007
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: report shall always satisfy sarif_schema_valid
+fretish: report shall always satisfy sarif_schema_valid & one_result_per_finding & severity_mapped_to_sarif_level
 description: The SARIF renderer shall emit a version 2.1.0 document. Each finding shall become one SARIF result with ruleId, level, message, and region.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,69 @@ informal_verification:
 component: report
 rationale: ""
 tags: []
-variables: []
+variables:
+    - sarif_schema_valid
+    - one_result_per_finding
+    - severity_mapped_to_sarif_level
 traces:
     satisfies:
         - SYS-REQ-003
+    reviewed_at: "2026-08-26T07:35:33.235264Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:67e64adb67b133c8230552817b644ba1281d4877732f0f047961843ee19c22f3
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:7f5688c1a1a353c78102f928638b8c377945b148f227400a9c0654c8445b0032
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:29:09Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:39Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - encoding_safety
+    - nominal
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:12Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - encoding_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +84,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

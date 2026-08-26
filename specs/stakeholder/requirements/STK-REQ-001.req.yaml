@@ -1,6 +1,6 @@
 id: STK-REQ-001
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
@@ -12,7 +12,7 @@ informal_verification:
     evidence: ""
     verified: false
 component: writer
-rationale: ""
+rationale: "Finding STE violations before human review saves reviewer time and keeps documentation consistent."
 tags: []
 variables: []
 traces: {}
@@ -20,21 +20,63 @@ verification:
     assurance_level: E
     formalization_status: none
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T16:13:59Z"
+        comment: 'Re-reviewed after SYS-REQ-006 re-approval (DEFECT-1 markup fix); stakeholder evidence current against the approved child set.'
+        fingerprint: sha256:274a86b0848611dab74a19cf486e04c22e0536caa38ec2261c42e47462e9b7d6
         ai_generated: false
+        motivation:
+            kind: defect
+            ref: DEFECT-1
+        motivation_history:
+            - kind: chg
+              ref: CHG-1
+              superseded_at: "2026-08-26T16:13:59Z"
+              superseded_by: human:Leonid Bugaev
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:27:44Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T20:00:56Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T16:13:59Z"
 obligation_checklist:
     - boundary
     - determinism
     - empty_input
     - malformed_input
     - nominal
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: nominal
+      worst_case: A violation is missed or a clean sentence is flagged; the writer loses trust in the tool.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:10Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - nominal
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: A stakeholder need states user outcomes; structural safety is graded on the derived system and software requirements.
+acceptance_review:
+    reviewed_at: "2026-08-25T06:30:44Z"
+    reviewed_by: agent:ac-sweep
+    disposition: reviewed
+    notes: ACs observable via CLI check runs; both witnessed by acceptance tests.
 stakeholder:
     persona: technical writer
     story: As a technical writer, I want to find STE violations in my text before review, so that reviews are faster and non-compliant text does not ship.
@@ -44,6 +86,10 @@ stakeholder:
           verification_method: test
           derived_reqs:
             - SYS-REQ-001
+            - SYS-REQ-006
+            - SYS-REQ-007
+            - SYS-REQ-008
+            - SYS-REQ-009
         - id: AC-002
           text: A writer fixes the text. The writer runs the command again. The command reports no violations.
           verification_method: test
@@ -56,3 +102,18 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T12:15:57Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T11:51:39Z comment="v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T16:13:59Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T12:15:57Z comment="v1.0.0 release approval: stakeholder needs re-reviewed against the current approved child set after the CHG-1 hardening batch; acceptance criteria 10/10 witnessed by direct acceptance tests.")'
+          changed_by: human:Leonid Bugaev

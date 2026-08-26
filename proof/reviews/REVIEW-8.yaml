@@ -1,0 +1,9 @@
+id: REVIEW-8
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-008
+decision: approved
+comment: 'Read Catalog and Validator.Validate: every rule returned by Catalog runs in order over the document. Matches all_registered_rules_executed.'
+citations:
+    - internal/rules/rules.go:16

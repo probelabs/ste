@@ -1,0 +1,9 @@
+id: REVIEW-19
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-019
+decision: approved
+comment: 'Read Check: all-caps and inner-period tokens must resolve to approved abbreviation entries, else warn or error with alternatives. Matches abbreviation_unapproved -> abbreviation_flagged.'
+citations:
+    - internal/rules/abbreviation.go:11

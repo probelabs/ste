@@ -1,6 +1,6 @@
 id: STK-REQ-004
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
@@ -12,7 +12,7 @@ informal_verification:
     evidence: ""
     verified: false
 component: integrator
-rationale: ""
+rationale: "Embedding the validator as a library lets Go tools reuse the same rules without a subprocess."
 tags: []
 variables: []
 traces: {}
@@ -20,19 +20,62 @@ verification:
     assurance_level: E
     formalization_status: none
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:15:57Z"
+        comment: 'v1.0.0 release approval: stakeholder needs re-reviewed against the current approved child set after the CHG-1 hardening batch; acceptance criteria 10/10 witnessed by direct acceptance tests.'
+        fingerprint: sha256:e85cfe760eb82ddbc7e2da8b7713299bcef4493df49f286209363892ac0a645a
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:41Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T20:00:56Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:15:57Z"
 obligation_checklist:
     - empty_input
     - error_handling
     - nil_safety
+    - nominal
+obligation_hazards:
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+    - class: nominal
+      worst_case: A violation is missed or a clean sentence is flagged; the writer loses trust in the tool.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:11Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - nominal
+            - empty_input
+        - category: structural
+          applied:
+            - nil_safety
+        - category: property
+          disposition: reviewed
+          applied:
+            - determinism
+acceptance_review:
+    reviewed_at: "2026-08-25T06:30:44Z"
+    reviewed_by: agent:ac-sweep
+    disposition: reviewed
+    notes: ACs observable via public API compile and ten-line embed test; witnessed.
 stakeholder:
     persona: Go developer
     story: As a Go developer, I want to embed STE validation through a stable public API, so that my tool validates text without shelling out.
@@ -54,3 +97,13 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T12:15:57Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T11:51:39Z comment="v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.")'
+          changed_by: human:Leonid Bugaev

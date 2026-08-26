@@ -1,0 +1,9 @@
+id: V-determinism
+title: 'Determinism hunt: repeated runs, map iteration order, locale and timezone drift'
+description: 'Hunt campaign for nondeterminism in validation and rendering: repeated validation of the same document must produce identical diagnostics; map iteration in dictionary and config loading must not leak order; SARIF/JSON output must be byte-stable across runs. Existing witnesses: TestValidateDeterministic (double validation), determinism obligation evidence across 42 requirements.'
+priority: P1
+status: unresearched
+related_obligation_classes:
+    - determinism
+stacks:
+    - go

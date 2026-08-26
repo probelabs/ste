@@ -12,3 +12,37 @@ variables:
       type: bool
       direction: output
       description: v2 variable word_positions_returned
+    - name: terminator_is_period
+      type: bool
+      direction: input
+      description: The candidate sentence terminator is a period (not ! or ?)
+    - name: whitespace_follows_terminator
+      type: bool
+      direction: input
+      description: Whitespace or end of input follows the terminator
+    - name: positions_are_1_based
+      type: bool
+      direction: output
+      description: Word and sentence line/column offsets start at 1
+    - name: multibyte_positions_correct
+      type: bool
+      direction: output
+      description: Multibyte characters keep correct rune-based columns
+    - name: sentence_offsets_returned
+      type: bool
+      direction: output
+      description: Sentences carry their line and column offsets
+    - name: document_exposes_word_positions
+      type: bool
+      direction: output
+      description: The public document type exposes the word positions
+    - name: word_text_preserved
+      type: bool
+      direction: output
+      description: Each word keeps its original text and letter case
+no_interface:
+    declared: true
+    reason: Pure in-process text segmentation stage consumed only via the ste facade; no cross-component boundary exists.
+independence:
+    declared: true
+    reason: Sentence segmentation and procedure-step detection govern disjoint text properties with no shared state variables.

@@ -1,0 +1,9 @@
+id: REVIEW-84
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:30Z"
+subject: SW-REQ-007
+decision: approved
+comment: 'MC/DC violation rows are defensive: SARIF tests assert one result per finding with mapped levels; a FALSE row means the renderer regressed and the witness test fails.'
+citations:
+    - internal/report/report_test.go:1

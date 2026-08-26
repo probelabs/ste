@@ -1,0 +1,414 @@
+schema_version: 1
+branch: main
+generated_at: "2026-08-26T16:09:43Z"
+reviews:
+    - requirement: INT-REQ-001
+      artifact: ste.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:13c28c0dfdeed08be6c7a117429e52e7aed1c450b8605954656b17377c344b12
+      approval_fingerprint: sha256:89b145ad64a43f6dae161dbfab48d000e0ad040aa7d64db48a72ac9457d3ace0
+      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: INT-REQ-002
+      artifact: internal/dictionary/dictionary.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:6857c0381bfd2f310c2f9ad39139491a5dc27f4f8ada522bba52555d73e39d17
+      approval_fingerprint: sha256:aa05aed4ff7061d39d17147c9bbd7bf7833ee3ffe168b660bced46fbaa041f90
+      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: INT-REQ-003
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
+      approval_fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: INT-REQ-003
+      artifact: cmd/ste/main.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      base: origin/main
+      requirement_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
+      approval_fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
+      artifact_fingerprint: sha256:94ef747e53c3fb7615202e3bdb0f7aa9b54d824035ceb55cc79920f9d91289a6
+      reviewed_at: "2026-08-26T16:09:43Z"
+    - requirement: SW-REQ-001
+      artifact: internal/text/text.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:a8aca4122faeeaa036a4d36d2e27526d936a4f36b9fd55199324f36a7d31e3ae
+      approval_fingerprint: sha256:0f83334ea2ae7b9551129846c7480f94cad9f5eab688c7be988a2bfc09ea7f14
+      artifact_fingerprint: sha256:a894a9589f820a51b21ae30c0af1a28839623950a5501bcedbee6aa647143b57
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-002
+      artifact: internal/rules/sentence_length.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:f3fb92da6b4a5bc6da07dc4f4e6f21aa0d14590b0afc29a083597f84d9a417de
+      approval_fingerprint: sha256:223cf4b5905d09933ae96610a645f4668b09aa07cdfe405949dc4ee7dcee2842
+      artifact_fingerprint: sha256:29b6db3ba5340d3fa1e8a78e7be54a46006ae2251cc3cebad40dcb40578ae1db
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-003
+      artifact: internal/rules/approved_words.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:352a9b8176be332bbdcc0bf5a5fa490f6af65315b9f9898f490965d10f734d2e
+      approval_fingerprint: sha256:12199b8aa129b06ff9c493f9e79cd6bc2b0d555d58cfc35a601ed27955465f30
+      artifact_fingerprint: sha256:256fc3cc16aaf015f34a86f91747c8330dab33fd9bac893dabaefa9bc3d609cd
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-004
+      artifact: internal/dictionary/dictionary.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:88088234323960002f612bb6277ca9b7d8926997620b1d1e39a1de8ef07863f6
+      approval_fingerprint: sha256:370c9bdc6cbe0aa396c481c36637fa0c44ba5c6f8f8e5e527f2b263f650ba18f
+      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-005
+      artifact: internal/report/report.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:55d73b5afcf6c1b79623d22aac2c73d40b722b913461796c3bad27e6186f0036
+      approval_fingerprint: sha256:abf5de3b6ca1e107d31df8e924956019f6be6b908fb53851bf0eeb190483b611
+      artifact_fingerprint: sha256:95599361e7e5a89f3ef7c5c530c3cfbb0647bb986c13464dbfd6672b1819ef29
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-006
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:6628a651a4e33b1a6b865c98b9127ce072eb876d6f7fe27f0dba776c67fa0c0f
+      approval_fingerprint: sha256:1d1bd820ceb65f6c32617102ee82fd14fd7aef3101148fc3f256f77e875d96fe
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-006
+      artifact: cmd/ste/main.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      base: origin/main
+      requirement_fingerprint: sha256:6628a651a4e33b1a6b865c98b9127ce072eb876d6f7fe27f0dba776c67fa0c0f
+      approval_fingerprint: sha256:1d1bd820ceb65f6c32617102ee82fd14fd7aef3101148fc3f256f77e875d96fe
+      artifact_fingerprint: sha256:94ef747e53c3fb7615202e3bdb0f7aa9b54d824035ceb55cc79920f9d91289a6
+      reviewed_at: "2026-08-26T16:09:43Z"
+    - requirement: SW-REQ-007
+      artifact: internal/report/report.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:67e64adb67b133c8230552817b644ba1281d4877732f0f047961843ee19c22f3
+      approval_fingerprint: sha256:7f5688c1a1a353c78102f928638b8c377945b148f227400a9c0654c8445b0032
+      artifact_fingerprint: sha256:95599361e7e5a89f3ef7c5c530c3cfbb0647bb986c13464dbfd6672b1819ef29
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-008
+      artifact: internal/rules/rules.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
+      approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
+      artifact_fingerprint: sha256:ed1c94073815491b228ca20832f2e9b9b4d2d0e0af29252165f2c0c496f880a8
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-008
+      artifact: ste.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
+      approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
+      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-009
+      artifact: internal/rules/passive_voice.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:8dda88f408acbd34bfce9dd11d9805288bbb5e576845b3ded6a29d06cfb4f520
+      approval_fingerprint: sha256:6dd6f12e028df63dac13ad2131ce3a4309c5a42a075c3115bd332132f186b9aa
+      artifact_fingerprint: sha256:fa2c159aeed2595c30005b2fda0ddceb6845a867592662ab252e442883693db1
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-010
+      artifact: internal/text/text.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:92a588e16ee0f20f3f5169919a63895abcee84508f624f191798fdfbce6d0ff6
+      approval_fingerprint: sha256:2c19e7ab6d2fe3a51bf3771f4377157cca29184e2d94f267aa107fcf670f8744
+      artifact_fingerprint: sha256:a894a9589f820a51b21ae30c0af1a28839623950a5501bcedbee6aa647143b57
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-011
+      artifact: internal/markup/markup.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      base: origin/main
+      requirement_fingerprint: sha256:06184087a9d21231c36ce45b2b31c0795abf2c8400409942b66a9ce222f0de50
+      approval_fingerprint: sha256:64d3c46e56fa38fcd682f4c0f606b3bdb9dc930364c88f622443e35771e9c430
+      artifact_fingerprint: sha256:b9f554983e86c343111378d113a0bd5da36f9211114746296e5affb3f4691d42
+      reviewed_at: "2026-08-26T16:09:43Z"
+    - requirement: SW-REQ-012
+      artifact: internal/rules/noun_cluster.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:1618edf6a97cd8d641e03b8b4296a2945ad709247792a056c2eb3fb8a0a7141b
+      approval_fingerprint: sha256:4934a3d0ccd76441b1ac4b4480c71e85e3b92fcbf9441dd98908a4892c19a95d
+      artifact_fingerprint: sha256:8060ce2ed8e622898040377705b45f7f87e4e513cfbcf155f749cdb8a75b66a7
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-013
+      artifact: internal/rules/ing_form.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:6f92be068abb0f1f662f983924134475c53c1c90639b0e04bb2e17acacf717c2
+      approval_fingerprint: sha256:e9d7d28857aa108f64f714c810c9893f15579c2e503b8d8d4449c8c8de0074e0
+      artifact_fingerprint: sha256:04a830f4b53882e7009caba4385a2934b18f3d6b4fc027b71126398f215f26a5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-014
+      artifact: internal/rules/modal_verb.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:50b06e57d7c66566392d1b0b786c08de74cef723cac659432857b0f1616138f8
+      approval_fingerprint: sha256:308f20b790cf3f58a5b6720826d1b11933840fb01ffa39137e3ac0310ceea183
+      artifact_fingerprint: sha256:c2738bda4c93809fd6ddb0d665eb65c0fcc47aa571c97f224780e162c49aba36
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-015
+      artifact: internal/rules/punctuation.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:10f83e17eee6763299be1bedd0c42416f1eac6654c0e9f876695b58d5bcd873a
+      approval_fingerprint: sha256:522c73a013592e5208d642322d904e69788ba39bb6933cfa4df5b9c343a4c58e
+      artifact_fingerprint: sha256:55267015811487f5599732dfd179568aeef49e17bb8369a6ac42e0902a0cbf03
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-016
+      artifact: internal/rules/numbers.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:60537d92849eada4c56de91a622f3d31e8a6586895348df6ecb4e715bbd89142
+      approval_fingerprint: sha256:6e6784278c5ceb2fb95b8a899087247a3e3bf9da9111fb6fcc814e76d3861aa5
+      artifact_fingerprint: sha256:e9dc8b361c4374b28cae6ec0ceedfdb2c7c995754e5b6256c96b96e92af07269
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-017
+      artifact: internal/rules/one_instruction.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:23db3debe51354f6dd28e3466d819f6ccc40f290381e881a2a1b40485517d7b1
+      approval_fingerprint: sha256:5cd4f7730ce4d6b8ef1f50a4c994b7b835c2dbe3ccca7bf5353a5efd626e2386
+      artifact_fingerprint: sha256:008b9318899eeef34a34a8d51e12940d1d118703396e22bb967a26319bbd8cc1
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-018
+      artifact: internal/rules/procedure_step.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:c0a3f045462fe2f78570476f818fd5f92e84144d3df9730a9692d8412cc1e004
+      approval_fingerprint: sha256:7e60d7c4cbfa664b8efcff64aa53f62cadc7004671c574b3e62d1ed1435d07f3
+      artifact_fingerprint: sha256:11b0a6aad493394e47e5a25208c6bba6d1e65ca2a89461293dff4d6b236659c9
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-019
+      artifact: internal/rules/abbreviation.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:43c63acb20f2c4fead5a59d40f7466f71d4ac065ec87a50d8d0990984c314dbf
+      approval_fingerprint: sha256:1c7029b66a289c81e5884f8a5fa70033dbee5426dcddf25930c58bfb312beeef
+      artifact_fingerprint: sha256:804adacb50b941ebbf316aebbe7efe75a63f3a99e69d41ac88941de8c907a6bd
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-020
+      artifact: internal/rules/approved_form.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:2b89cdf16e9fd0477bc7dbde7e0415012bd5e3b7558bc7b6167ace3da4b4ccb8
+      approval_fingerprint: sha256:f25d5821c94851a7703a9aa26c96536777a425c23428429811b62a0d992cc13d
+      artifact_fingerprint: sha256:0aa97503d8d63d327c655b279b2edcf3931e42fab3ffd541440d4a4f5d8c4ef1
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-021
+      artifact: internal/rules/paragraph_length.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:d4048591103e9ac86ae209b9402903ff0f2bfe5e6293fa968d91ef15742d632a
+      approval_fingerprint: sha256:f3e0ab0c42bf589e1dca7ae431c4ba9333049bd7f6d872154a6d0b4a27947758
+      artifact_fingerprint: sha256:f2542fcae0ecf5384a65afb797d2f56e52345ab61d01cf1a478e895940bc0e08
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-023
+      artifact: internal/dictionary/dictionary.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:58f0a090cd4a00f579db6e7abecbff20a19e3a99481549fe75b504900ef63738
+      approval_fingerprint: sha256:bbfc367e0d18df588fcd43dd7ea08bf82500ef7e9fddc5841c2f9143ccb353dd
+      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-024
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:beef27ab4e8ee297cecb875a4c669922ffb4aa6450c80e68d1dbc929780fe73f
+      approval_fingerprint: sha256:04a7d1cdd7da2f65c71f1fbf40899417292130c388705f06b836183c8d256d3b
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-025
+      artifact: internal/rules/approved_words.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:5ca3d7ff07fbd1644427e7faa4eef1e07d15b464393f196dbb1365126798b881
+      approval_fingerprint: sha256:24091403045c26c52e6dc3c1c7356fcd25a882be56933e763d9e6aff4fdcb122
+      artifact_fingerprint: sha256:256fc3cc16aaf015f34a86f91747c8330dab33fd9bac893dabaefa9bc3d609cd
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-025
+      artifact: internal/rules/rules.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:5ca3d7ff07fbd1644427e7faa4eef1e07d15b464393f196dbb1365126798b881
+      approval_fingerprint: sha256:24091403045c26c52e6dc3c1c7356fcd25a882be56933e763d9e6aff4fdcb122
+      artifact_fingerprint: sha256:ed1c94073815491b228ca20832f2e9b9b4d2d0e0af29252165f2c0c496f880a8
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-026
+      artifact: internal/report/pretty.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:7ed422b5573e174ae644159275d9d695d6a6b8db4108defd81f9bd042ffb2ec8
+      approval_fingerprint: sha256:4326a2a45db2ffb27e795e25752caa64e7cc8de38d0935af9eba5773140eca40
+      artifact_fingerprint: sha256:9eeaeb1509623cc34b63ad43e8f99e6670af23aef7a5712404303c3d7fca6219
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-027
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:7de80b23f61376ece47be70be3c7ce5f1c9fbe063bfe1b0cae37d8bb6930e68f
+      approval_fingerprint: sha256:79eb890180d5be667ac7b0a773171d452b0f967bf5c468b80caa83af58304c4d
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-028
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:9a2e79f77e1c649eacc1a5cee3d84ef9df36e239fd7c5d411b1d36b471015ddf
+      approval_fingerprint: sha256:c3aa310cbabd04094fe144df4be026feb2258d393dd5d78863e5acc259b53a87
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SW-REQ-029
+      artifact: ste.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:c98626165f630c48a05e5fb9533397e76eb68aec6b22a997d5a28532b198fde3
+      approval_fingerprint: sha256:a0b77c8c0bd09d7ef4a16fc0f7e59276be5aa3e5cb953c75e74f53e7ab75c01f
+      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SYS-REQ-001
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: SYS-REQ-001 FRETish narrowed to the coarse system-level guarantee (location + file path); line/column and 1-based refinements remain owned by SW-REQ-027. No code change accompanied the spec amendment.'
+      base: origin/main
+      requirement_fingerprint: sha256:cdbef9bdd0c96951535abca7196b7a984cafc183921bf1a23acb41f03de1de97
+      approval_fingerprint: sha256:35cf65ea085d5b72ee95d51fee6de9e9d18f337a9ce11acde4968152e3effffa
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T12:17:47Z"
+    - requirement: SYS-REQ-002
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: SYS-REQ-001/002 FRETish strengthened to formalize location and exit-code outputs already guaranteed by the implementation and witnessed on TestExitClean/TestExitFindings; no code change accompanied the spec amendment, implementation intent remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:09779849bd61ba93f612e0aca9314184b8a2fb4763c776ec22275af0064815cf
+      approval_fingerprint: sha256:ee84103c560a66bb1b0f58495633cc62d083543b1d65e5234b0ab3bce083010f
+      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
+      reviewed_at: "2026-08-26T11:44:46Z"
+    - requirement: SYS-REQ-004
+      artifact: ste.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:d198029ce1d5c2ab40a5c28b68a850db5c0754d60f6b0c384172fa501fbf0b4e
+      approval_fingerprint: sha256:9b15b843ef7f7ff071aa24a203ab1db446620f86538a23b0d07938d1e978d4ea
+      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SYS-REQ-005
+      artifact: internal/rules/rules.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:65f82478582bad30ca6f062c00fe307f9a705c3e001827bc2889009c6459a8f0
+      approval_fingerprint: sha256:bda20bc6b54de3aafcc46bdc895c98765ead33ad33df642a6bf1594dde45bf90
+      artifact_fingerprint: sha256:ed1c94073815491b228ca20832f2e9b9b4d2d0e0af29252165f2c0c496f880a8
+      reviewed_at: "2026-08-26T11:18:08Z"
+    - requirement: SYS-REQ-006
+      artifact: internal/markup/markup.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      base: origin/main
+      requirement_fingerprint: sha256:b70831d46c254ef9ca1b33da47628383ca252a909ea4bc43f850bff56f13b05d
+      approval_fingerprint: sha256:f2cb6cd16df3d7dbb40ae5656cc2ca1d37d8eb672a24dad0a03f00e106d904e8
+      artifact_fingerprint: sha256:b9f554983e86c343111378d113a0bd5da36f9211114746296e5affb3f4691d42
+      reviewed_at: "2026-08-26T16:09:43Z"
+    - requirement: SYS-REQ-007
+      artifact: internal/rules/rules.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      base: origin/main
+      requirement_fingerprint: sha256:3a518e26a0cbf1b39b56052535c14561ce6d1246ade288ec51094f4a004b43e4
+      approval_fingerprint: sha256:9015439b037ebe4012d44a95374940aa507d568d00f7226bd50fd87e2cb7b7d9
+      artifact_fingerprint: sha256:ed1c94073815491b228ca20832f2e9b9b4d2d0e0af29252165f2c0c496f880a8
+      reviewed_at: "2026-08-26T11:18:08Z"

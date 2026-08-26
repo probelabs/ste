@@ -132,3 +132,73 @@ variables:
       type: bool
       direction: output
       description: SW rule variable form_flagged
+    - name: rule_knows_fix
+      type: bool
+      direction: input
+      description: The rule can name the fix
+    - name: suggestion_attached
+      type: bool
+      direction: output
+      description: Diagnostic carries the suggestion
+    - name: alternatives_listed
+      type: bool
+      direction: output
+      description: The diagnostic suggestion lists the approved alternatives
+    - name: technical_names_skipped
+      type: bool
+      direction: output
+      description: Approved technical names are not flagged as unapproved
+    - name: custom_rule_runs_without_engine_change
+      type: bool
+      direction: output
+      description: The engine runs a caller-added rule with no engine edit
+    - name: catalog_rule_ids_unique
+      type: bool
+      direction: output
+      description: Every catalog rule has a unique identifier
+    - name: diagnostics_sorted_by_position
+      type: bool
+      direction: output
+      description: Findings come out sorted by line, column, then rule
+    - name: finding_names_cluster
+      type: bool
+      direction: output
+      description: The noun-cluster finding names the clustered words
+    - name: number_lacks_approved_unit
+      type: bool
+      direction: input
+      description: A numeral is followed by a unit the dictionary does not approve
+    - name: finding_at_number_position
+      type: bool
+      direction: output
+      description: The number finding points at the numeral or unit position
+    - name: finding_at_second_imperative
+      type: bool
+      direction: output
+      description: The one-instruction finding points at the second imperative verb
+    - name: paragraph_is_descriptive
+      type: bool
+      direction: input
+      description: The paragraph is descriptive prose, not a procedure step list
+    - name: suggestion_names_replacement
+      type: bool
+      direction: output
+      description: The suggestion names the approved replacement word
+    - name: suggestion_is_imperative
+      type: bool
+      direction: output
+      description: The suggestion reads as an imperative command
+    - name: validation_deterministic
+      type: bool
+      direction: output
+      description: Two identical validations give identical findings
+    - name: suggestion_carried_on_diagnostic
+      type: bool
+      direction: output
+      description: The engine carries the suggestion on the diagnostic
+no_interface:
+    declared: true
+    reason: In-process rule catalog executed by the engine inside a single package boundary; rules are plain Go values behind the Rule interface, no cross-component interface exists.
+independence:
+    declared: true
+    reason: Each STE rule constrains an independent textual property (sentence length, voice, approved words, punctuation, and so on); rules share no state and cannot contradict by construction.

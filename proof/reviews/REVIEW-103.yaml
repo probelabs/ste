@@ -1,0 +1,9 @@
+id: REVIEW-103
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-26T06:18:42Z"
+subject: SW-REQ-029
+decision: approved
+comment: 'Read ste.go imports: standard library and internal packages only, no cmd import; a cmd import would be an import cycle. The FRETish goal models the constraint. Formula conforms.'
+citations:
+    - ste.go:16

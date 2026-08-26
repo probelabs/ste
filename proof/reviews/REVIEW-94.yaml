@@ -1,0 +1,9 @@
+id: REVIEW-94
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:10Z"
+subject: INT-REQ-003
+decision: approved
+comment: 'MC/DC violation rows are defensive: acceptance tests parse stdout as one JSON document and assert exit codes; a FALSE row means the machine contract regressed and the witness test fails.'
+citations:
+    - cmd/ste/acceptance_test.go:1

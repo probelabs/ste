@@ -1,0 +1,9 @@
+id: REVIEW-3
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-003
+decision: approved
+comment: 'Read Check: unapproved dictionary entries emit errors naming alternatives; unknown words emit warnings naming word and position. The word_not_approved -> error_diagnostic_emitted trigger matches.'
+citations:
+    - internal/rules/approved_words.go:10

@@ -1,10 +1,10 @@
 id: SW-REQ-023
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when technical_name_declared config shall satisfy word_treated_as_approved
+fretish: when technical_name_declared config shall satisfy word_treated_as_approved & case_insensitive_dedupe & technical_names_become_approved_nouns & technical_names_exempt_from_ing_rule
 description: The config loader shall merge technical names into the dictionary as approved nouns. Technical names are exempt from the ing-form and abbreviation rules.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,89 @@ informal_verification:
 component: config
 rationale: ""
 tags: []
-variables: []
+variables:
+    - technical_name_declared
+    - word_treated_as_approved
+    - case_insensitive_dedupe
+    - technical_names_become_approved_nouns
+    - technical_names_exempt_from_ing_rule
 traces:
     satisfies:
         - SYS-REQ-008
+    reviewed_at: "2026-08-26T07:35:34.211248Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:58f0a090cd4a00f579db6e7abecbff20a19e3a99481549fe75b504900ef63738
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:bbfc367e0d18df588fcd43dd7ea08bf82500ef7e9fddc5841c2f9143ccb353dd
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:58:08Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:40Z"
+obligation_checklist:
+    - boundary
+    - determinism
+    - error_handling
+    - malformed_input
+    - nil_safety
+obligation_suppressions:
+    - id: error_handling
+      reason: AddTechnicalNames is a total in-memory merge with no error channel; malformed technical-name entries are rejected upstream by the config loader (SW-REQ-022) before the merge runs.
+      suppressed_by: human:Leonid Bugaev
+      suppressed_at: "2026-08-25T18:21:20Z"
+    - id: nil_safety
+      reason: The merge receiver dictionary is always constructed by the dictionary loader before AddTechnicalNames is called; a nil receiver cannot occur at the call site.
+      suppressed_by: human:Leonid Bugaev
+      suppressed_at: "2026-08-25T18:21:20Z"
+obligation_hazards:
+    - class: boundary
+      worst_case: A document at a size or length limit behaves wrong; results are unreliable at the edges.
+      severity: low
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:13Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - malformed_input
+            - error_handling
+            - boundary
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:58:08Z"
@@ -38,3 +104,8 @@ lifecycle:
           to: review
           reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

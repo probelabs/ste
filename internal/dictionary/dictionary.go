@@ -64,10 +64,38 @@ func Load(path string) (*Dictionary, error) {
 			return nil, fmt.Errorf("dictionary %s: entry %d lacks word or part_of_speech", path, i)
 		}
 		key := strings.ToLower(e.Word)
+		if prev, dup := d.entries[key]; dup {
+			// A word approved as more than one part of speech merges into
+			// one entry: parts of speech and forms unite.
+			e = mergeEntries(prev, e)
+			d.count--
+		}
 		d.entries[key] = e
 	}
-	d.count = len(f.Entries)
+	d.count = len(d.entries)
 	return d, nil
+}
+
+// mergeEntries combines two entries for one word.
+func mergeEntries(a, b Entry) Entry {
+	out := a
+	if !strings.Contains(out.PartOfSpeech, b.PartOfSpeech) {
+		out.PartOfSpeech += "/" + b.PartOfSpeech
+	}
+	out.Approved = a.Approved || b.Approved
+	seen := map[string]bool{}
+	forms := out.Forms[:0:0]
+	for _, f := range append(append([]string{}, a.Forms...), b.Forms...) {
+		if !seen[f] {
+			seen[f] = true
+			forms = append(forms, f)
+		}
+	}
+	out.Forms = forms
+	out.Alternatives = append(append([]string{}, a.Alternatives...), b.Alternatives...)
+	out.Abbreviation = a.Abbreviation || b.Abbreviation
+	out.TechnicalName = a.TechnicalName || b.TechnicalName
+	return out
 }
 
 // Len returns the number of entries.
@@ -90,7 +118,7 @@ func (d *Dictionary) Approved(word string) bool {
 // rule uses this to tell an instruction sentence from a descriptive one.
 func (d *Dictionary) IsVerb(word string) bool {
 	e, ok := d.Lookup(word)
-	return ok && e.Approved && e.PartOfSpeech == "verb"
+	return ok && e.Approved && strings.Contains(e.PartOfSpeech, "verb")
 }
 
 // sampleJSON is the embedded sample dictionary. It is a demo and test
@@ -102,6 +130,7 @@ var sampleJSON []byte
 // Sample returns the embedded sample dictionary.
 func Sample() (*Dictionary, error) {
 	var f fileFormat
+	//mcdc:ignore:defensive err != nil=T => T -- sampleJSON is embedded at build time; a corrupt embed cannot occur at runtime and TestSampleLoads pins the bytes [reviewed: REVIEW-66]
 	if err := json.Unmarshal(sampleJSON, &f); err != nil {
 		return nil, fmt.Errorf("embedded sample dictionary: %w", err)
 	}
@@ -176,7 +205,7 @@ func stems(word string) []string {
 	w := strings.ToLower(word)
 	var out []string
 	add := func(b string) {
-		if len(b) > 2 {
+		if len(b) > 2 { // proof:domain-exempt: stem quality guard rejects degenerate two-letter stems; a dictionary heuristic, not a spec domain
 			out = append(out, b)
 		}
 	}

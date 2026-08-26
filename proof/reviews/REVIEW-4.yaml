@@ -1,0 +1,9 @@
+id: REVIEW-4
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-004
+decision: approved
+comment: 'Read Load: malformed JSON, wrong schema, and entries without word/part_of_speech all return errors that name the file and entry index. Matches file_malformed -> load_error_returned.'
+citations:
+    - internal/dictionary/dictionary.go:15

@@ -1,10 +1,10 @@
 id: SYS-REQ-001
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when violation_present cli shall satisfy finding_reported_with_location
+fretish: when violation_present cli shall satisfy finding_reported_with_location & finding_includes_file_path
 description: The check command shall report each violation with its rule id, severity, message, and source location.
 formalization_strategy: fretish
 informal_verification:
@@ -18,19 +18,68 @@ variables: []
 traces:
     satisfies:
         - STK-REQ-001
+    reviewed_at: "2026-08-26T12:06:11.234578Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:cdbef9bdd0c96951535abca7196b7a984cafc183921bf1a23acb41f03de1de97
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:10:01Z"
+        comment: 'v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.'
+        fingerprint: sha256:35cf65ea085d5b72ee95d51fee6de9e9d18f337a9ce11acde4968152e3effffa
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:10:01Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - error_handling
+    - malformed_input
+    - nominal
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:14Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - error_handling
+            - malformed_input
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: The validation pipeline handles strings only; nil and encoding safety are graded on the software requirements for text and dictionary.
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +87,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T12:10:01Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

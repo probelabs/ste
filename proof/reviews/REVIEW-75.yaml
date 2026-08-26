@@ -1,0 +1,9 @@
+id: REVIEW-75
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:29Z"
+subject: SW-REQ-012
+decision: approved
+comment: 'MC/DC violation rows are defensive: noun-cluster tests assert findings name the cluster; a FALSE row means the rule regressed and the witness test fails.'
+citations:
+    - internal/rules/rules_test.go:1

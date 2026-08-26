@@ -1,0 +1,9 @@
+id: REVIEW-25
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T08:15:05Z"
+subject: SW-REQ-002
+decision: approved
+comment: 'MC/DC row disposition: the violation row (instruction_word_count <= max fails while the rule stays silent) is structurally unreachable in a correct build; TestSentenceLengthInstruction drives an over-limit instruction and fails if no finding is emitted.'
+citations:
+    - internal/rules/sentence_length.go:29

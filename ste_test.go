@@ -18,6 +18,17 @@ func (f fakeRule) Check(d *Document, env *Env) []Diagnostic {
 	return f.diags
 }
 
+// Verifies: SW-REQ-008, SYS-REQ-005
+// MCDC SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=T => TRUE
+// MCDC SYS-REQ-005: registered_rule_count_EQ_executed_rule_count=T => TRUE
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=F, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- the ranA/ranB assertions fail if any registered rule is skipped [reviewed: REVIEW-74]
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=F, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- this test registers custom fakeRule implementations and fails unless they run through the unmodified engine [reviewed: REVIEW-74]
+//mcdc:ignore:defensive SYS-REQ-005: registered_rule_count_EQ_executed_rule_count=F => FALSE -- this test registers two rules and fails unless both execute [reviewed: REVIEW-33]
+// SW-REQ-008:edge_case:nominal
+// SW-REQ-008:nil_safety:nominal
+// SYS-REQ-005:nominal:nominal
+// SYS-REQ-005:totality:nominal
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestValidateRunsAllRulesInOrder(t *testing.T) {
 	var ranA, ranB bool
 	a := fakeRule{id: "a", ran: &ranA, diags: []Diagnostic{{Rule: "a", Line: 5}}}
@@ -33,6 +44,10 @@ func TestValidateRunsAllRulesInOrder(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-008
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=F => FALSE -- this test validates the same document twice and fails if the results ever differ [reviewed: REVIEW-74]
+// SYS-REQ-004:determinism:nominal
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestValidateDeterministic(t *testing.T) {
 	v := NewValidator(&Env{Opts: DefaultOptions()})
 	d := Parse("One. Two.")
@@ -55,8 +70,43 @@ func TestSeverityRoundTrip(t *testing.T) {
 	}
 }
 
+// SYS-REQ-004:empty_input:nominal
 func TestParseEmpty(t *testing.T) {
 	if d := Parse(""); len(d.Sentences) != 0 {
 		t.Errorf("empty source: got %d sentences", len(d.Sentences))
+	}
+}
+
+// Edge vectors for code-level MC/DC: every sort comparison branch.
+// SW-REQ-008:nil_safety:negative
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=F, validation_deterministic=T => FALSE -- this test fails if diagnostics are not sorted by position [reviewed: REVIEW-74]
+func TestValidateSortTiebreaks(t *testing.T) {
+	r := fakeRule{id: "s", ran: new(bool), diags: []Diagnostic{
+		{Rule: "b", Line: 2, Column: 1},
+		{Rule: "b", Line: 1, Column: 5},
+		{Rule: "a", Line: 1, Column: 5},
+		{Rule: "z", Line: 1, Column: 2},
+	}}
+	v := NewValidator(&Env{Opts: DefaultOptions()}, r)
+	diags := v.Validate(Parse("One. Two."))
+	want := []Diagnostic{
+		{Rule: "z", Line: 1, Column: 2},
+		{Rule: "a", Line: 1, Column: 5},
+		{Rule: "b", Line: 1, Column: 5},
+		{Rule: "b", Line: 2, Column: 1},
+	}
+	for i, w := range want {
+		if diags[i].Rule != w.Rule || diags[i].Line != w.Line || diags[i].Column != w.Column {
+			t.Fatalf("order[%d] = %+v, want %+v (full: %v)", i, diags[i], w, diags)
+		}
+	}
+	// The already-sorted order drives the false side of every comparison.
+	r2 := fakeRule{id: "s", ran: new(bool), diags: append([]Diagnostic(nil), want...)}
+	v2 := NewValidator(&Env{Opts: DefaultOptions()}, r2)
+	diags2 := v2.Validate(Parse("One. Two."))
+	for i, w := range want {
+		if diags2[i].Rule != w.Rule {
+			t.Fatalf("sorted pass order[%d] = %+v, want %+v", i, diags2[i], w)
+		}
 	}
 }

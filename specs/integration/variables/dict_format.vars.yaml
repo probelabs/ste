@@ -8,3 +8,18 @@ variables:
       type: bool
       direction: output
       description: Loader rejected the dictionary file
+    - name: error_names_field
+      type: bool
+      direction: output
+      description: The schema rejection names the missing or malformed entry field
+    - name: error_names_entry_position
+      type: bool
+      direction: output
+      description: The error names the position of the bad entry
+    - name: first_bad_entry_stops_load
+      type: bool
+      direction: output
+      description: The loader stops at the first bad entry
+no_interface:
+    declared: true
+    reason: 'This component is itself an interface contract: INT-REQ-002 specifies the dictionary file format boundary, so no further interface specification applies.'

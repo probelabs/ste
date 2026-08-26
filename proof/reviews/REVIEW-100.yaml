@@ -1,0 +1,9 @@
+id: REVIEW-100
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-26T06:18:42Z"
+subject: SW-REQ-028
+decision: approved
+comment: 'MC/DC violation row is defensive: the external test package fails to compile if cmd/ste ever uses an unexported root symbol; Go export rules enforce the boundary.'
+citations:
+    - acceptance_test.go:34

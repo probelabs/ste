@@ -1,0 +1,9 @@
+id: REVIEW-99
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:48:35Z"
+subject: SW-REQ-027
+decision: approved
+comment: 'Read newCheckCmd: every renderer receives FileResult diagnostics carrying line and column, so a reported finding always includes its location. The FRETish goals model the reporting path. Formula conforms.'
+citations:
+    - cmd/ste/check.go:19

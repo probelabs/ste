@@ -1,0 +1,21 @@
+id: CHG-1
+type: feature
+title: v1.0.0 release hardening batch
+intent: Strengthen system-layer formalization (SYS-REQ-001 location outputs, SYS-REQ-002 findings-exit-code), add suggestion-carried and determinism variables (SW-REQ-025, SW-REQ-008), author API-boundary requirements SW-REQ-028/029, split per-layer variable vocabularies, re-stamp hazard review against catalog 1.10.0, complete acceptance/integration witness restructure.
+affects:
+    - SYS-REQ-001
+    - SYS-REQ-002
+    - SW-REQ-008
+    - SW-REQ-025
+    - SW-REQ-028
+    - SW-REQ-029
+readiness_policy:
+    require_requirements_reviewed: true
+    require_tests: false
+    require_docs: false
+    require_no_suspect_links: true
+status: shipped
+history:
+    - at: "2026-08-26T11:50:09Z"
+      by: human:Leonid Bugaev
+      action: created

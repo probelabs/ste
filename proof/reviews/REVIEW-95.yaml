@@ -1,0 +1,10 @@
+id: REVIEW-95
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:48:34Z"
+subject: SW-REQ-001
+decision: approved
+comment: Re-read Split and buildSentence after the FRETish refinement. The abbreviation guard (terminator period + following whitespace) matches the trigger; sentence_not_split and sentence_offsets_returned model the branch behavior. Supersedes drifted citation in REVIEW-1.
+citations:
+    - internal/text/text.go:42
+    - internal/text/text.go:160

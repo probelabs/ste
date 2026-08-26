@@ -1,0 +1,9 @@
+id: REVIEW-21
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-021
+decision: approved
+comment: "Read Check: non-step sentences count per paragraph; a count above Opts.ParagraphSentences flags the first sentence. Matches the paragraph_sentence_count bound formula."
+citations:
+    - internal/rules/paragraph_length.go:9

@@ -1,0 +1,9 @@
+id: REVIEW-22
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-022
+decision: approved
+comment: 'Read Load: bad YAML and unknown severities return errors naming file and key. Matches config_malformed -> config_error_returned.'
+citations:
+    - internal/config/config.go:14

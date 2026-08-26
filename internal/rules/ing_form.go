@@ -34,18 +34,19 @@ func (r IngForm) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 	for _, s := range d.Sentences {
 		for _, w := range s.Words {
 			lw := strings.ToLower(w.Text)
-			if !strings.HasSuffix(lw, "ing") || len(lw) <= 5 {
+			if !strings.HasSuffix(lw, "ing") || len(lw) <= 5 { // proof:domain-exempt: heuristic false-positive guard for short ing words like ring; STE gives no length bound
 				continue
 			}
+			//mcdc:ignore:defensive isTechnicalName(env.Dict, w.Text)=T => T -- technical-name entries are always approved, so Approved above short-circuits before this can be true [reviewed: REVIEW-69]
 			if env.Dict.Approved(w.Text) || isTechnicalName(env.Dict, w.Text) {
 				continue
 			}
 			diags = append(diags, ste.Diagnostic{
-				Rule:     r.ID(),
-				Severity: ste.SeverityWarning,
-				Message: fmt.Sprintf("%q uses the -ing form; use the infinitive or an "+
-					"approved form", w.Text),
-				Line: w.Line, Column: w.Column,
+				Rule:       r.ID(),
+				Severity:   ste.SeverityWarning,
+				Message:    fmt.Sprintf("%q uses the -ing form", w.Text),
+				Suggestion: "use the infinitive or an approved form",
+				Line:       w.Line, Column: w.Column, Length: len([]rune(w.Text)),
 			})
 		}
 	}

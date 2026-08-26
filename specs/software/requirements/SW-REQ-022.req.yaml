@@ -1,10 +1,10 @@
 id: SW-REQ-022
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when config_malformed config shall satisfy config_error_returned
+fretish: when config_malformed config shall satisfy config_error_returned & config_error_names_file & config_error_names_key
 description: The config loader shall reject a malformed ste.yaml. The error shall name the file and the invalid key.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,79 @@ informal_verification:
 component: config
 rationale: ""
 tags: []
-variables: []
+variables:
+    - config_malformed
+    - config_error_returned
+    - config_error_names_file
+    - config_error_names_key
 traces:
     satisfies:
         - SYS-REQ-008
+    reviewed_at: "2026-08-26T07:35:34.141282Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:d02e9acb6b576140aa215b63d0c4da34826894a61fd70c8c5d51dad7267ead23
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:afbfdc52a7a8a4d7f8202336679612b932a42a3530e883898e69da44f4c9a390
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:58:08Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:40Z"
+obligation_checklist:
+    - boundary
+    - determinism
+    - error_handling
+    - malformed_input
+    - nil_safety
+obligation_hazards:
+    - class: boundary
+      worst_case: A document at a size or length limit behaves wrong; results are unreliable at the edges.
+      severity: low
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:13Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - malformed_input
+            - error_handling
+            - boundary
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:58:08Z"
@@ -38,3 +94,8 @@ lifecycle:
           to: review
           reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

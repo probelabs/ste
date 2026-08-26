@@ -1,0 +1,9 @@
+id: REVIEW-11
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-011
+decision: approved
+comment: 'Read Clean: fences blank content, inline code and comments blank in place, list markers mark StepLines. Matches list_item_present -> sentence_marked_as_step.'
+citations:
+    - internal/markup/markup.go:12

@@ -18,3 +18,9 @@ variables:
       type: bool
       direction: output
       description: SW rule variable catalog_covers_ste_sections
+no_interface:
+    declared: true
+    reason: In-process rule catalog executed by the engine inside a single package boundary; no cross-component interface exists.
+independence:
+    declared: true
+    reason: Engine execution and catalog stability govern disjoint properties with no shared state variables.

@@ -1,0 +1,9 @@
+id: REVIEW-63
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T08:28:25Z"
+subject: SW-REQ-026
+decision: approved
+comment: 'MC/DC violation-row disposition: the FALSE row is structurally unreachable in a correct build because the cited test drives the violation scenario and fails if the guarantee is not enforced.'
+citations:
+    - internal/report/report_test.go:108

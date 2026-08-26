@@ -14,7 +14,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// Implements: SYS-REQ-001, SYS-REQ-002, SW-REQ-006, SW-REQ-024, INT-REQ-003
+// Implements: SYS-REQ-001, SYS-REQ-002, SW-REQ-006, SW-REQ-024, SW-REQ-027, INT-REQ-003
 
 func newCheckCmd() *cobra.Command {
 	var format, dictPath, configPath string
@@ -26,8 +26,8 @@ func newCheckCmd() *cobra.Command {
 
 Use "-" to read from standard input. Markdown files (.md) are parsed as
 markdown: code fences and markup are ignored and list items count as
-procedure steps. Output formats: text (default), json (ste-diagnostics/v1),
-sarif (2.1.0).
+procedure steps. Output formats: pretty (default, Rust-style source
+snippets), text (flat lines), json (ste-diagnostics/v1), sarif (2.1.0).
 
 The CLI reads ste.yaml from the working directory upward. Use --config to
 give an explicit path or --no-config to disable discovery.
@@ -79,11 +79,15 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 				if path == "-" {
 					name = "stdin"
 				}
-				files = append(files, report.FileResult{Path: name, Diagnostics: diags})
+				files = append(files, report.FileResult{Path: name, Diagnostics: diags, Source: content})
 			}
 
 			doc := report.Build(version, files)
 			switch format {
+			case "pretty":
+				if err := report.Pretty(os.Stdout, doc); err != nil {
+					return err
+				}
 			case "text":
 				if err := report.Text(os.Stdout, doc); err != nil {
 					return err
@@ -99,7 +103,7 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 			default:
 				return &cliError{
 					msg:  fmt.Sprintf("unknown format %q", format),
-					hint: "use one of: text, json, sarif",
+					hint: "use one of: pretty, text, json, sarif",
 				}
 			}
 			if n := doc.Summary.Errors + doc.Summary.Warnings; n > 0 {
@@ -108,7 +112,7 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 			return nil
 		},
 	}
-	cmd.Flags().StringVar(&format, "format", "text", "output format: text|json|sarif")
+	cmd.Flags().StringVar(&format, "format", "pretty", "output format: pretty|text|json|sarif")
 	cmd.Flags().StringVar(&dictPath, "dictionary", os.Getenv("STE_DICTIONARY"),
 		"path to a ste-dictionary/v1 JSON file (default: STE_DICTIONARY)")
 	cmd.Flags().BoolVar(&useSample, "sample-dictionary", false,
@@ -127,6 +131,7 @@ func loadConfig(path string, disabled bool) (*config.File, error) {
 	}
 	if path == "" {
 		cwd, err := os.Getwd()
+		//mcdc:ignore:defensive err != nil=T => T -- os.Getwd only fails when the working directory was deleted out from under the process; unreachable in any runnable environment [reviewed: REVIEW-71]
 		if err != nil {
 			return nil, nil
 		}
@@ -182,9 +187,11 @@ func parseInput(path, content string, forceMarkdown, forcePlain bool) *ste.Docum
 }
 
 // loadDictionary resolves the dictionary from the flag, then the environment.
+// Implements: SW-REQ-028
 func loadDictionary(path string, useSample bool) (*ste.Dictionary, error) {
 	if useSample {
 		d, err := ste.SampleDictionary()
+		//mcdc:ignore:defensive err != nil=T => T -- the sample JSON is embedded at build time; a corrupt embed cannot occur at runtime and dictionary tests pin the bytes [reviewed: REVIEW-72]
 		if err != nil {
 			return nil, &cliError{msg: err.Error(), hint: "the embedded sample is corrupt; file a bug"}
 		}

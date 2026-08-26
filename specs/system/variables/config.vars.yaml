@@ -8,3 +8,6 @@ variables:
       type: bool
       direction: output
       description: Config values applied to the check run
+no_interface:
+    declared: true
+    reason: In-process configuration loader consumed only by the CLI package through plain function calls; no cross-component boundary exists.

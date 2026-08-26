@@ -1,0 +1,9 @@
+id: REVIEW-6
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-006
+decision: approved
+comment: "Read main: exitClean, exitFindings, and exitError are the only exit codes; findingsError maps findings to the findings code and cliError to the error code. Matches the exit_code bound formula."
+citations:
+    - cmd/ste/main.go:3

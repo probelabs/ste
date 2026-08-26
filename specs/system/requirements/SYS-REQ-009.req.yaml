@@ -1,0 +1,87 @@
+id: SYS-REQ-009
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when fix_known report shall satisfy suggestion_shown_with_span
+description: Diagnostics shall carry a fix suggestion when the rule knows one. The pretty renderer shall show the source line, an arrow to the location, and carets under the offending span.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+component: report
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - STK-REQ-001
+    reviewed_at: "2026-08-26T07:35:34.970269Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:a45fcc0a6b9b3fa772dbe6a922497514787c16f71ac02c884441ff8d5a4f5c2d
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:10:01Z"
+        comment: 'v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.'
+        fingerprint: sha256:924a35d70ef2bf1ea7b50b24f794deb426a9706904911fc1d8ad071380ff103d
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:cli
+    created_at: "2026-08-25T06:03:04Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:10:01Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - encoding_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:15Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - encoding_safety
+lifecycle:
+    change_history:
+        - date: "2026-08-25T06:03:04Z"
+          from: draft
+          to: review
+          reason: 'v2.1: suggestions + rust-style rendering'
+          changed_by: human:cli
+        - date: "2026-08-26T12:10:01Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

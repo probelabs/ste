@@ -1,0 +1,9 @@
+id: REVIEW-2
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-002
+decision: approved
+comment: "Read Check: instruction sentences (step or verb-led) cap at Opts.InstructionWords and descriptive sentences at Opts.DescriptiveWords. The word-count formula matches the comparison against the configured limit."
+citations:
+    - internal/rules/sentence_length.go:9

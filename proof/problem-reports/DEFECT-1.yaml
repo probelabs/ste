@@ -1,0 +1,39 @@
+schema_version: 1
+id: DEFECT-1
+title: markup.Clean misses heading markers hidden behind emphasis markers
+introduced_in: inception
+source:
+    type: test_failure
+classification:
+    surface: runtime_code
+    severity: low
+disposition:
+    status: covered_by_requirement
+    owner: agent:kimi
+    requirements:
+        - SW-REQ-011
+    evidence:
+        summary: 'Emphasis removal now runs before heading, list, and blockquote marker detection in markup.Clean (internal/markup/markup.go), so markers wrapped in emphasis no longer leak into validated text. Regression net: property_test.go:TestPropertyMarkupCleanIdempotent (1000 generated documents per run; idempotence plus rune-length and newline preservation oracles) together with the existing markup unit and MC/DC edge tests.'
+        verified_by:
+            - property_test.go:TestPropertyMarkupCleanIdempotent
+    reviewer: human:Leonid Bugaev
+    reviewed_at: "2026-08-26T15:30:00Z"
+root_cause:
+    missing_test_partition: true
+hardening:
+    regression_tests:
+        - property_test.go:TestPropertyMarkupCleanIdempotent
+    sibling_sweep:
+        scope:
+            - internal/markup/
+            - internal/text/
+            - internal/rules/
+        checked_at: "2026-08-26"
+        reviewer: agent:kimi
+        result: clean
+affects:
+    - SW-REQ-011
+history:
+    - at: "2026-08-26T14:19:35Z"
+      by: human:Leonid Bugaev
+      action: created

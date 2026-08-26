@@ -1,0 +1,9 @@
+id: REVIEW-88
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:09Z"
+subject: SW-REQ-022
+decision: approved
+comment: 'MC/DC violation rows are defensive: config tests assert errors naming file and invalid key; a FALSE row means the loader regressed and the witness test fails.'
+citations:
+    - internal/config/config_test.go:1

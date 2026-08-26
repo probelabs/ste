@@ -9,6 +9,7 @@ import (
 
 // Verifies: SW-REQ-004, INT-REQ-002
 
+// reqproof:proptest:skip test helper that builds binaries or writes fixtures on disk; support code, not a property-test subject
 func writeTemp(t *testing.T, content string) string {
 	t.Helper()
 	p := filepath.Join(t.TempDir(), "dict.json")
@@ -18,6 +19,18 @@ func writeTemp(t *testing.T, content string) string {
 	return p
 }
 
+// Verifies: SW-REQ-004, INT-REQ-002
+// MCDC SW-REQ-004: error_names_file=F, error_names_first_bad_entry=F, error_names_wanted_schema=F, file_malformed=F, load_error_returned=F => TRUE [no-action: the successful load proves no error was returned]
+// MCDC INT-REQ-002: entry_lacks_required_field=F, error_names_entry_position=F, error_names_field=F, file_rejected=F, first_bad_entry_stops_load=F => TRUE [no-action: the successful load proves the file was not rejected]
+// SW-REQ-004:determinism:nominal
+// SW-REQ-004:encoding_safety:nominal
+// INT-REQ-002:encoding_safety:nominal
+// INT-REQ-002:malformed_input:nominal
+// STK-REQ-004:error_handling:nominal
+// SW-REQ-004:error_handling:nominal
+// SW-REQ-004:malformed_input:nominal
+// SW-REQ-004:nil_safety:nominal
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestLoadValid(t *testing.T) {
 	p := writeTemp(t, `{"schema":"ste-dictionary/v1","entries":[{"word":"use","part_of_speech":"verb","approved":true}]}`)
 	d, err := Load(p)
@@ -35,6 +48,15 @@ func TestLoadValid(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-004
+// MCDC SW-REQ-004: error_names_file=T, error_names_first_bad_entry=T, error_names_wanted_schema=T, file_malformed=T, load_error_returned=T => TRUE
+//mcdc:ignore:defensive SW-REQ-004: error_names_file=F, error_names_first_bad_entry=F, error_names_wanted_schema=F, file_malformed=T, load_error_returned=F => FALSE -- this test fails if malformed JSON ever loads without an error [reviewed: REVIEW-87]
+//mcdc:ignore:defensive SW-REQ-004: error_names_file=F, error_names_first_bad_entry=T, error_names_wanted_schema=T, file_malformed=T, load_error_returned=T => FALSE -- the file-name assertion fails if a malformed-file error ever omits the path [reviewed: REVIEW-87]
+//mcdc:ignore:defensive SW-REQ-004: error_names_file=T, error_names_first_bad_entry=T, error_names_wanted_schema=T, file_malformed=T, load_error_returned=F => FALSE -- this test fails if malformed JSON ever loads without an error [reviewed: REVIEW-87]
+// SW-REQ-004:malformed_input:negative
+// INT-REQ-002:malformed_input:negative
+// STK-REQ-004:error_handling:negative
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestLoadMalformedJSON(t *testing.T) {
 	p := writeTemp(t, `{not json`)
 	_, err := Load(p)
@@ -46,6 +68,9 @@ func TestLoadMalformedJSON(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-004
+//mcdc:ignore:defensive SW-REQ-004: error_names_file=T, error_names_first_bad_entry=T, error_names_wanted_schema=F, file_malformed=T, load_error_returned=T => FALSE -- this test fails if the error ever omits the wanted schema ste-dictionary/v1 [reviewed: REVIEW-87]
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestLoadWrongSchema(t *testing.T) {
 	p := writeTemp(t, `{"schema":"other/v9","entries":[]}`)
 	_, err := Load(p)
@@ -54,6 +79,15 @@ func TestLoadWrongSchema(t *testing.T) {
 	}
 }
 
+// Verifies: INT-REQ-002, SW-REQ-004
+// MCDC INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=T, error_names_field=T, file_rejected=T, first_bad_entry_stops_load=T => TRUE
+//mcdc:ignore:defensive INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=F, error_names_field=F, file_rejected=F, first_bad_entry_stops_load=F => FALSE -- this test fails if an entry lacking a required field is ever accepted [reviewed: REVIEW-86]
+//mcdc:ignore:defensive INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=F, error_names_field=T, file_rejected=T, first_bad_entry_stops_load=T => FALSE -- the entry 1 assertion fails if the error ever omits the entry position [reviewed: REVIEW-86]
+//mcdc:ignore:defensive INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=T, error_names_field=F, file_rejected=T, first_bad_entry_stops_load=T => FALSE -- the Load entry error always names the missing field; this test fails if that error is ever not returned [reviewed: REVIEW-86]
+//mcdc:ignore:defensive INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=T, error_names_field=T, file_rejected=F, first_bad_entry_stops_load=T => FALSE -- this test fails if a file with a bad entry ever loads without rejection [reviewed: REVIEW-86]
+//mcdc:ignore:defensive INT-REQ-002: entry_lacks_required_field=T, error_names_entry_position=T, error_names_field=T, file_rejected=T, first_bad_entry_stops_load=F => FALSE -- Load returns at the first bad entry; the entry 1 assertion fails if a later entry were ever reported instead [reviewed: REVIEW-86]
+//mcdc:ignore:defensive SW-REQ-004: error_names_file=T, error_names_first_bad_entry=F, error_names_wanted_schema=T, file_malformed=T, load_error_returned=T => FALSE -- the entry 1 assertion fails if the error ever omits the first bad entry [reviewed: REVIEW-87]
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestLoadEntryMissingField(t *testing.T) {
 	p := writeTemp(t, `{"schema":"ste-dictionary/v1","entries":[{"word":"ok","part_of_speech":"noun","approved":true},{"part_of_speech":"verb","approved":true}]}`)
 	_, err := Load(p)
@@ -65,6 +99,9 @@ func TestLoadEntryMissingField(t *testing.T) {
 	}
 }
 
+// SW-REQ-004:error_handling:negative
+// SW-REQ-004:nil_safety:negative
+// SYS-REQ-004:nil_safety:negative
 func TestLoadMissingFile(t *testing.T) {
 	_, err := Load(filepath.Join(t.TempDir(), "nope.json"))
 	if err == nil {
@@ -86,5 +123,13 @@ func TestSampleLoads(t *testing.T) {
 	e, ok := d.Lookup("utilize")
 	if !ok || len(e.Alternatives) == 0 {
 		t.Error("unapproved entry must carry alternatives")
+	}
+}
+
+// SW-REQ-004:empty_input:nominal
+func TestLoadEmptyFile(t *testing.T) {
+	p := writeTemp(t, "")
+	if _, err := Load(p); err == nil {
+		t.Error("empty dictionary file must be rejected")
 	}
 }

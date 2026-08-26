@@ -46,25 +46,27 @@ func (r Numbers) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 		}
 		if first := s.Words[0].Text; unicode.IsDigit(rune(first[0])) {
 			diags = append(diags, ste.Diagnostic{
-				Rule:     r.ID(),
-				Severity: ste.SeverityError,
-				Message: fmt.Sprintf("sentence starts with the numeral %q; "+
-					"write the number in full or rewrite the sentence", first),
-				Line: s.Words[0].Line, Column: s.Words[0].Column,
+				Rule:       r.ID(),
+				Severity:   ste.SeverityError,
+				Message:    fmt.Sprintf("sentence starts with the numeral %q", first),
+				Suggestion: "write the number in full or rewrite the sentence",
+				Line:       s.Words[0].Line, Column: s.Words[0].Column,
+				Length: len([]rune(first)),
 			})
 		}
 		for i, w := range s.Words {
 			if m := digitUnitRe.FindStringSubmatch(w.Text); m != nil {
-				sev := ste.SeverityWarning
-				msg := fmt.Sprintf("put a space between the numeral and the unit in %q", w.Text)
-				if !unitOK(m[2]) {
-					msg = fmt.Sprintf("%q holds the unapproved unit %q; approved units: %s",
-						w.Text, m[2], strings.Join(env.Opts.Units, ", "))
+				d := ste.Diagnostic{
+					Rule: r.ID(), Severity: ste.SeverityWarning,
+					Message:    fmt.Sprintf("put a space between the numeral and the unit in %q", w.Text),
+					Suggestion: fmt.Sprintf("write %q as %q", w.Text, m[1]+" "+m[2]),
+					Line:       w.Line, Column: w.Column, Length: len([]rune(w.Text)),
 				}
-				diags = append(diags, ste.Diagnostic{
-					Rule: r.ID(), Severity: sev,
-					Message: msg, Line: w.Line, Column: w.Column,
-				})
+				if !unitOK(m[2]) {
+					d.Message = fmt.Sprintf("%q holds the unapproved unit %q", w.Text, m[2])
+					d.Suggestion = "use an approved unit: " + strings.Join(env.Opts.Units, ", ")
+				}
+				diags = append(diags, d)
 				continue
 			}
 			// "<numeral> <unit>": flag an unapproved unit candidate.
@@ -72,11 +74,12 @@ func (r Numbers) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				next := s.Words[i+1].Text
 				if looksLikeUnit(next) && !unitOK(next) {
 					diags = append(diags, ste.Diagnostic{
-						Rule:     r.ID(),
-						Severity: ste.SeverityWarning,
-						Message: fmt.Sprintf("unit %q is not in the approved list; approved units: %s",
-							next, strings.Join(env.Opts.Units, ", ")),
-						Line: s.Words[i+1].Line, Column: s.Words[i+1].Column,
+						Rule:       r.ID(),
+						Severity:   ste.SeverityWarning,
+						Message:    fmt.Sprintf("unit %q is not in the approved list", next),
+						Suggestion: "use an approved unit: " + strings.Join(env.Opts.Units, ", "),
+						Line:       s.Words[i+1].Line, Column: s.Words[i+1].Column,
+						Length: len([]rune(next)),
 					})
 				}
 			}
@@ -97,7 +100,7 @@ func isNumeric(w string) bool {
 // looksLikeUnit reports whether a word is a plausible unit: short, letters
 // and degree signs only.
 func looksLikeUnit(w string) bool {
-	if len(w) == 0 || len(w) > 4 {
+	if len(w) == 0 || len(w) > 4 { // proof:domain-exempt: unit heuristic caps units at four letters like mm or kg; STE gives no length bound
 		return false
 	}
 	for _, r := range w {

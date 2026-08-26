@@ -1,10 +1,10 @@
 id: SW-REQ-021
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: rules shall always satisfy paragraph_sentence_count <= max_paragraph_sentences
+fretish: when paragraph_is_descriptive rules shall satisfy paragraph_sentence_count <= max_paragraph_sentences
 description: The paragraph-length rule shall flag a descriptive paragraph with more than 10 sentences.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,73 @@ informal_verification:
 component: rules
 rationale: ""
 tags: []
-variables: []
+variables:
+    - paragraph_is_descriptive
+    - paragraph_sentence_count
+    - max_paragraph_sentences
 traces:
     satisfies:
         - SYS-REQ-007
+    reviewed_at: "2026-08-26T07:35:34.085705Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:d4048591103e9ac86ae209b9402903ff0f2bfe5e6293fa968d91ef15742d632a
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:f3e0ab0c42bf589e1dca7ae431c4ba9333049bd7f6d872154a6d0b4a27947758
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:42Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:58:08Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:40Z"
+obligation_checklist:
+    - determinism
+    - edge_case
+    - empty_input
+    - nil_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: edge_case
+      worst_case: An unusual but valid input combination yields a wrong verdict.
+      severity: low
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:13Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - empty_input
+            - edge_case
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:58:08Z"
@@ -38,3 +88,8 @@ lifecycle:
           to: review
           reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

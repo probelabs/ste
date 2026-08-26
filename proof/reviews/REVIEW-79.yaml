@@ -1,0 +1,9 @@
+id: REVIEW-79
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:29Z"
+subject: SW-REQ-025
+decision: approved
+comment: 'MC/DC violation rows are defensive: suggestion tests assert imperative suggestions naming the replacement; a FALSE row means a rule stopped suggesting and the witness test fails.'
+citations:
+    - internal/rules/rules_test.go:1

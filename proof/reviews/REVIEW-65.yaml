@@ -1,0 +1,9 @@
+id: REVIEW-65
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T09:34:12Z"
+subject: SW-REQ-010
+decision: approved
+comment: 'Code-level MC/DC: in buildSentence the space-skip loop cannot exhaust the buffer (the outer word loop guarantees a non-space rune follows, and trailing whitespace is trimmed before word scanning), so the i<len(cur)=F and i>=len(cur)=T rows are structurally unreachable.'
+citations:
+    - internal/text/text.go:131

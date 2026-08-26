@@ -1,2 +1,8 @@
 # ReqProof local-only state (versionable .proof/ audit objects stay tracked).
 .proof/
+
+# Go coverage profiles (proof tests_pass harness writes cover.out)
+cover.out
+
+# Built CLI binary
+/ste

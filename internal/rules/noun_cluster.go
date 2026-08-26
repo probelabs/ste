@@ -37,7 +37,8 @@ func (r NounCluster) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 					Severity: ste.SeverityWarning,
 					Message: fmt.Sprintf("noun cluster of %d nouns starting at %q; the limit is %d",
 						run, runStart.Text, env.Opts.NounClusterWords),
-					Line: runStart.Line, Column: runStart.Column,
+					Suggestion: "split the cluster: use a preposition or a hyphenated technical name",
+					Line:       runStart.Line, Column: runStart.Column,
 				})
 			}
 			run = 0

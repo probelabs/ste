@@ -1,0 +1,9 @@
+id: REVIEW-77
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:29Z"
+subject: SW-REQ-017
+decision: approved
+comment: 'MC/DC violation rows are defensive: instruction-step tests assert the second imperative verb is flagged; a FALSE row means the rule regressed and the witness test fails.'
+citations:
+    - internal/rules/rules_test.go:1

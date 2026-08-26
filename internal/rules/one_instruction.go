@@ -46,17 +46,19 @@ func (r OneInstruction) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				}
 			}
 			lw := w.Text
+			//mcdc:ignore:defensive len(lw) > 0=F => F -- splitter Words are never empty [reviewed: REVIEW-70]
+			//mcdc:ignore:defensive unicode.IsPunct(rune(lw[0]))=T => T -- splitter Words never start with punctuation: edges are trimmed [reviewed: REVIEW-70]
 			expectVerb = lw == "and" || lw == "then" ||
 				(len(lw) > 0 && unicode.IsPunct(rune(lw[0])))
 			_ = lw
 		}
 		if imperatives > 1 {
 			diags = append(diags, ste.Diagnostic{
-				Rule:     r.ID(),
-				Severity: ste.SeverityWarning,
-				Message: fmt.Sprintf("step holds %d instructions; write one instruction "+
-					"per sentence", imperatives),
-				Line: first.Line, Column: first.Column,
+				Rule:       r.ID(),
+				Severity:   ste.SeverityWarning,
+				Message:    fmt.Sprintf("step holds %d instructions", imperatives),
+				Suggestion: "write one instruction per sentence; split the step",
+				Line:       first.Line, Column: first.Column,
 			})
 		}
 	}

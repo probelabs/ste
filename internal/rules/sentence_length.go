@@ -41,8 +41,10 @@ func (r SentenceLength) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				Severity: ste.SeverityError,
 				Message: fmt.Sprintf("%s sentence has %d words; the limit is %d",
 					kind, len(s.Words), limit),
-				Line:   s.Line,
-				Column: s.Column,
+				Suggestion: "split the sentence into shorter sentences",
+				Line:       s.Line,
+				Column:     s.Column,
+				Length:     len([]rune(s.Text)),
 			})
 		}
 	}

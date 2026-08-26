@@ -8,3 +8,10 @@ variables:
       type: bool
       direction: output
       description: Sentence flagged as procedure step
+    - name: list_marker_blanked
+      type: bool
+      direction: output
+      description: The list marker becomes spaces and the text keeps its column
+no_interface:
+    declared: true
+    reason: In-process markup filtering helper consumed by the parser inside one module; no cross-component boundary exists.

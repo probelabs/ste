@@ -1,0 +1,9 @@
+id: REVIEW-85
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:30Z"
+subject: SW-REQ-026
+decision: approved
+comment: 'MC/DC violation rows are defensive: pretty-renderer tests assert header, caret, and suggestion lines; a FALSE row means the renderer regressed and the witness test fails.'
+citations:
+    - internal/report/report_test.go:1

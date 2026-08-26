@@ -1,0 +1,71 @@
+id: SW-REQ-028
+version: 1
+status: approved
+priority: shall
+category: constraint
+req_type: guarantee
+fretish: cli shall always satisfy cli_calls_only_exported_api & dictionary_loads_through_public_api
+description: The CLI package shall call only the exported API of the root ste package.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+parent: INT-REQ-001
+component: cli
+rationale: Decomposes the cli side of the INT-REQ-001 boundary contract; Go export rules make the violation a compile error.
+tags: []
+variables:
+    - cli_calls_only_exported_api
+    - dictionary_loads_through_public_api
+traces:
+    satisfies:
+        - INT-REQ-001
+        - SYS-REQ-004
+    reviewed_at: "2026-08-26T07:35:34.449352Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:9a2e79f77e1c649eacc1a5cee3d84ef9df36e239fd7c5d411b1d36b471015ddf
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:55:03Z"
+        comment: 'v1.0.0 release approval: API-boundary requirements authored under CHG-1, compile-enforced and witnessed on TestAcceptancePublicAPISurface plus in-process CLI tests; hazard review current against catalog 1.10.0.'
+        fingerprint: sha256:c3aa310cbabd04094fe144df4be026feb2258d393dd5d78863e5acc259b53a87
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-26T06:12:32Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:55:03Z"
+obligation_checklist:
+    - determinism
+hazard_review:
+    reviewed_at: "2026-08-26T06:27:42Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'Local CLI linter: no network, crypto, IPC, auth, or storage domain surface.'
+        - category: scenario
+          disposition: not_applicable
+          rationale: A compile-time package boundary has no runtime input scenarios; Go resolves it at build time.
+        - category: property
+          disposition: reviewed
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: An import-boundary constraint touches no pointers, encodings, or manual memory.
+audit_ignore:
+    - check: under_modeled_requirements_clean
+      reason: Package-wide import boundary invariant witnessed at compile time; the matched cmd/ste decisions are modeled by the sibling CLI behavior requirements SW-REQ-006, SW-REQ-024, and SW-REQ-027, which share the same implementation file. Splitting this one compile-enforced constraint per function would duplicate it without added meaning.

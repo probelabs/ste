@@ -8,3 +8,6 @@ variables:
       type: bool
       direction: output
       description: Markup tokens removed before validation
+no_interface:
+    declared: true
+    reason: In-process markup filtering helper consumed by the parser inside one module; no cross-component boundary exists.

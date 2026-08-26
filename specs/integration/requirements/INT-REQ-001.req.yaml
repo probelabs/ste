@@ -1,10 +1,10 @@
 id: INT-REQ-001
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: cli_api shall always satisfy only_exported_api_used
+fretish: cli_api shall always satisfy only_exported_api_used & root_pkg_free_of_cmd_imports
 description: The CLI shall call only the exported API of the root ste package. The root package shall not import cmd packages.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,83 @@ informal_verification:
 component: cli_api
 rationale: ""
 tags: []
-variables: []
+variables:
+    - only_exported_api_used
+    - root_pkg_free_of_cmd_imports
 traces:
     satisfies:
         - SYS-REQ-004
+    reviewed_at: "2026-08-26T07:35:32.442757Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:13c28c0dfdeed08be6c7a117429e52e7aed1c450b8605954656b17377c344b12
+    components:
+        - cli
+        - api
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T12:10:01Z"
+        comment: 'v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.'
+        fingerprint: sha256:89b145ad64a43f6dae161dbfab48d000e0ad040aa7d64db48a72ac9457d3ace0
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+    gaps_reviewed_at: "2026-08-26T12:22:57.230958Z"
+    gaps_reviewed_by: unknown
+    gap_reviews:
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-001|only_exported_api_used
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
+        - check: decomposition
+          issue_key: decomposition|INT-REQ-001|root_pkg_free_of_cmd_imports
+          reviewer: unknown
+          reason: 'INT-REQ-001/002 variable vocabularies are intentionally narrower than their software refinements: children cover the parent contract through mapped variables (root_free_of_cmd_imports via dataflow_path to cli_api.root_pkg_free_of_cmd_imports; cli_calls_only_exported_api refining only_exported_api_used) and finer-grained software outputs; reviewed, decomposition is complete at the interface level.'
+          reviewed_at: "2026-08-26T12:22:57.230958Z"
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:55Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T12:10:01Z"
+obligation_checklist:
+    - determinism
+    - nil_safety
+obligation_suppressions:
+    - id: nil_safety
+      reason: Structural import constraint verified by static inspection of the public API surface; the requirement has no runtime input, so a nil input cannot occur.
+      suppressed_by: human:Leonid Bugaev
+      suppressed_at: "2026-08-25T18:21:20Z"
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: nil_safety
+      worst_case: A nil dictionary or zero-value input panics the library inside a host process.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:10Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          disposition: reviewed
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - nil_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +98,13 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T12:10:01Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T11:51:39Z comment="v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.")'
+          changed_by: human:Leonid Bugaev

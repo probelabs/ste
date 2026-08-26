@@ -1,0 +1,9 @@
+id: REVIEW-18
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-018
+decision: approved
+comment: 'Read Check: a step whose first word is not a dictionary-approved verb warns. Matches step_without_imperative -> step_flagged.'
+citations:
+    - internal/rules/procedure_step.go:9

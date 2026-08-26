@@ -1,0 +1,9 @@
+id: REVIEW-23
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-023
+decision: approved
+comment: 'Read Apply plus Dictionary.AddTechnicalNames: config names merge as approved noun entries flagged TechnicalName. Matches technical_name_declared -> word_treated_as_approved.'
+citations:
+    - internal/config/config.go:14

@@ -1,0 +1,9 @@
+id: REVIEW-81
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:30Z"
+subject: SW-REQ-010
+decision: approved
+comment: 'MC/DC violation rows are defensive: word-position tests assert 1-based multibyte-correct positions and preserved word text; a FALSE row means the splitter regressed and the witness test fails.'
+citations:
+    - internal/text/text_test.go:1

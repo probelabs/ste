@@ -1,0 +1,9 @@
+id: REVIEW-14
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-014
+decision: approved
+comment: 'Read Check: the banned modal set (shall/should/would/might/could/ought) emits errors with the approved replacement. Matches unapproved_modal -> modal_flagged.'
+citations:
+    - internal/rules/modal_verb.go:10

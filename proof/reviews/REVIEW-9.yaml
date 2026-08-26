@@ -1,0 +1,9 @@
+id: REVIEW-9
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-009
+decision: approved
+comment: 'Read Check: the be-verb set plus -ed suffix emits a warning. Matches be_verb_followed_by_ed_form -> passive_warning_emitted; severity is warning as specified.'
+citations:
+    - internal/rules/passive_voice.go:10

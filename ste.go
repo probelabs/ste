@@ -13,7 +13,7 @@ import (
 	"github.com/probelabs/ste/internal/text"
 )
 
-// Implements: SYS-REQ-004, INT-REQ-001
+// Implements: SYS-REQ-004, INT-REQ-001, SW-REQ-008, SW-REQ-029
 
 // Severity ranks a Diagnostic.
 type Severity int
@@ -58,8 +58,12 @@ type Diagnostic struct {
 	Rule     string   `json:"rule"`
 	Severity Severity `json:"-"`
 	Message  string   `json:"message"`
-	Line     int      `json:"line"`
-	Column   int      `json:"column"`
+	// Suggestion is an imperative fix when the rule knows one.
+	Suggestion string `json:"suggestion,omitempty"`
+	Line       int    `json:"line"`
+	Column     int    `json:"column"`
+	// Length is the span width in runes for caret highlighting (0 = 1).
+	Length int `json:"length,omitempty"`
 }
 
 // Word is one token with its 1-based source position.

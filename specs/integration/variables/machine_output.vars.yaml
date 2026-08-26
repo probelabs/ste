@@ -4,3 +4,22 @@ variables:
       type: bool
       direction: output
       description: JSON schema and exit codes unchanged within a major version
+    - name: json_schema_versioned
+      type: bool
+      direction: output
+      description: JSON output carries the ste-diagnostics/v1 schema marker
+    - name: diagnostics_sorted
+      type: bool
+      direction: output
+      description: Diagnostics serialize in deterministic position order
+    - name: exit_code_convention_followed
+      type: bool
+      direction: output
+      description: Exit codes stay 0 for clean, 1 for findings, 2 for errors
+    - name: json_output_parseable
+      type: bool
+      direction: output
+      description: JSON output parses as one document without extra text
+no_interface:
+    declared: true
+    reason: 'This component is itself an interface contract: INT-REQ-003 specifies the machine output boundary, so no further interface specification applies.'

@@ -1,0 +1,96 @@
+id: SW-REQ-027
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when violation_present cli shall satisfy finding_reported_with_location & finding_includes_line_column & finding_includes_file_path & locations_are_1_based
+description: When a rule reports a violation, the CLI shall print the finding with its rule identifier, severity, message, and source location.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+parent: SYS-REQ-001
+component: cli
+rationale: ""
+tags: []
+variables:
+    - violation_present
+    - finding_reported_with_location
+    - finding_includes_line_column
+    - finding_includes_file_path
+    - locations_are_1_based
+traces:
+    satisfies:
+        - SYS-REQ-001
+    reviewed_at: "2026-08-26T07:35:34.420348Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:7de80b23f61376ece47be70be3c7ce5f1c9fbe063bfe1b0cae37d8bb6930e68f
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:79eb890180d5be667ac7b0a773171d452b0f967bf5c468b80caa83af58304c4d
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-25T07:31:43Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:40Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - error_handling
+    - malformed_input
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: error_handling
+      worst_case: A read or load failure is reported unclearly; the agent cannot decide the next action.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:14Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'Local CLI linter: no network, crypto, IPC, auth, or storage domain surface.'
+        - category: scenario
+          disposition: reviewed
+          applied:
+            - error_handling
+            - malformed_input
+            - empty_input
+        - category: property
+          disposition: reviewed
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: Location reporting formats strings and integers only; no pointers, manual memory, or external encodings.
+lifecycle:
+    change_history:
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

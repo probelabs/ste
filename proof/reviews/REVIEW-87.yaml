@@ -1,0 +1,9 @@
+id: REVIEW-87
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:09Z"
+subject: SW-REQ-004
+decision: approved
+comment: 'MC/DC violation rows are defensive: loader tests assert errors name file, first bad entry, and wanted schema; a FALSE row means the loader regressed and the witness test fails.'
+citations:
+    - internal/dictionary/dictionary_test.go:1

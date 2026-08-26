@@ -1,10 +1,10 @@
 id: INT-REQ-003
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: machine_output shall always satisfy output_contract_stable
+fretish: machine_output shall always satisfy output_contract_stable & json_schema_versioned & diagnostics_sorted & exit_code_convention_followed & json_output_parseable
 description: The machine output contract joins the CLI and its consumers. JSON output shall follow ste-diagnostics/v1. Exit codes shall follow the 0, 1, 2 convention.
 formalization_strategy: fretish
 informal_verification:
@@ -14,23 +14,68 @@ informal_verification:
 component: machine_output
 rationale: ""
 tags: []
-variables: []
+variables:
+    - output_contract_stable
+    - json_schema_versioned
+    - diagnostics_sorted
+    - exit_code_convention_followed
+    - json_output_parseable
 traces:
     satisfies:
         - SYS-REQ-002
+    reviewed_at: "2026-08-26T07:35:32.608218Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
+    components:
+        - cli
+        - report
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:51:39Z"
+        comment: 'v1.0.0 release approval: 47 requirements reviewed end-to-end. Evidence: 183 MC/DC witness rows (0 uncovered), 100 percent code-level MC/DC on matched functions, 210 obligation evidence cells, 10/10 acceptance criteria witnessed by direct acceptance tests, 3/3 integration contracts witnessed, hazard review current against catalog 1.10.0, 103 design reviews on record, zero known issues, zero deferred obligations.'
+        fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
         ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:55Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:29:20Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:51:39Z"
+obligation_checklist:
+    - determinism
+    - encoding_safety
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: encoding_safety
+      worst_case: Invalid encoding crashes validation or silently corrupts positions and output.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:10Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          disposition: reviewed
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          applied:
+            - encoding_safety
 lifecycle:
     change_history:
         - date: "2026-08-24T19:29:20Z"
@@ -38,3 +83,8 @@ lifecycle:
           to: review
           reason: 'skeleton reviewed: matches docs/architecture.md component and stakeholder map'
           changed_by: human:cli
+        - date: "2026-08-26T11:51:39Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev

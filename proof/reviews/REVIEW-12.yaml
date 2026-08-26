@@ -1,0 +1,9 @@
+id: REVIEW-12
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-012
+decision: approved
+comment: "Read Check: consecutive dictionary-or-suffix nouns increment the run; runs above Opts.NounClusterWords flag. Matches the noun_cluster_size bound formula."
+citations:
+    - internal/rules/noun_cluster.go:9

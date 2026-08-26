@@ -25,4 +25,18 @@ variables:
     - name: config_discovery_deterministic
       type: bool
       direction: output
-      description: v2 variable config_discovery_deterministic
+      description: The same inputs always produce the same effective configuration
+    - name: findings_exit_code_is_1
+      type: bool
+      direction: output
+      description: A run with findings exits with code 1
+    - name: finding_includes_file_path
+      type: bool
+      direction: output
+      description: Each reported finding carries its file path
+independence:
+    declared: true
+    reason: Requirements govern distinct CLI behaviors (output routing, exit codes, config discovery, API discipline) with no shared state; each pair constrains disjoint variables by design.
+no_interface:
+    declared: true
+    reason: Command-line entrypoint component; its outward boundaries are specified by the cli_api (INT-REQ-001) and machine_output (INT-REQ-003) interface components, everything else is in-process.

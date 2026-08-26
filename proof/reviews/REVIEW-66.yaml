@@ -1,0 +1,9 @@
+id: REVIEW-66
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T11:52:06Z"
+subject: SW-REQ-004
+decision: approved
+comment: 'Code-level MC/DC: Sample''s json.Unmarshal error branch is unreachable because the sample dictionary is embedded at build time and validated by TestSampleLoads on every run; a corrupt embed is a build-time defect, not a runtime path.'
+citations:
+    - internal/dictionary/dictionary.go:133

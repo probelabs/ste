@@ -11,7 +11,7 @@ import (
 	"github.com/probelabs/ste"
 )
 
-// Implements: SYS-REQ-005, SW-REQ-008, SYS-REQ-007
+// Implements: SYS-REQ-005, SW-REQ-008, SYS-REQ-007, SW-REQ-025
 
 // Catalog returns every rule of the default catalog in stable order. A new
 // rule is added here and in its own file; the engine needs no change.

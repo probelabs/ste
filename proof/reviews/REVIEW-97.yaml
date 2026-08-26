@@ -1,0 +1,9 @@
+id: REVIEW-97
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:48:35Z"
+subject: SW-REQ-025
+decision: approved
+comment: Read the catalog and suggestion producers (approved_words.go, modal_verb.go, abbreviation.go). Suggestions are imperative and name the replacement by construction; the trigger rule_knows_fix matches the Suggestion field being set. Formula conforms.
+citations:
+    - internal/rules/rules.go:14

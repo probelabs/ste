@@ -8,3 +8,17 @@ variables:
       type: bool
       direction: output
       description: Renderer wrote a SARIF document
+    - name: fix_known
+      type: bool
+      direction: input
+      description: The diagnostic carries a suggestion
+    - name: suggestion_shown_with_span
+      type: bool
+      direction: output
+      description: Pretty output shows suggestion and caret span
+no_interface:
+    declared: true
+    reason: In-process renderer package consumed through the ste facade; the machine-readable output contract is specified by the machine_output interface component (INT-REQ-003).
+independence:
+    declared: true
+    reason: JSON and SARIF output requirements govern disjoint formats with no shared state variables.

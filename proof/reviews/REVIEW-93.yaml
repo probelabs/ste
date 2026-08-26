@@ -1,0 +1,9 @@
+id: REVIEW-93
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:10Z"
+subject: INT-REQ-001
+decision: approved
+comment: 'MC/DC violation rows are defensive: the external test package fails to compile if the CLI uses unexported API or the root imports cmd; compile-time guarantee.'
+citations:
+    - acceptance_test.go:1

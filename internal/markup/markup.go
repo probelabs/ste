@@ -56,6 +56,9 @@ func Clean(src string) Result {
 		ln = blankRunes(htmlRe, ln)
 		ln = blankRunes(inlineCodeRe, ln)
 		ln = cleanLinks(ln)
+		// Remove emphasis before line-marker detection so a heading or
+		// list marker wrapped in emphasis is still seen (DEFECT-1).
+		ln = strings.NewReplacer("**", "  ", "__", "  ", "`", " ").Replace(ln)
 		if headingRe.MatchString(ln) {
 			ln = blankMarker(headingRe, ln)
 		}
@@ -66,7 +69,6 @@ func Clean(src string) Result {
 		if blockquotRe.MatchString(ln) {
 			ln = blankMarker(blockquotRe, ln)
 		}
-		ln = strings.NewReplacer("**", "  ", "__", "  ", "`", " ").Replace(ln)
 		lines[i] = ln
 	}
 	return Result{Text: strings.Join(lines, "\n"), StepLines: stepLines}

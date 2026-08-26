@@ -1,0 +1,15 @@
+component: api
+variables:
+    - name: root_free_of_cmd_imports
+      type: bool
+      direction: output
+      description: The root package imports no cmd packages
+      mapping:
+        dataflow_path: cli_api.root_pkg_free_of_cmd_imports
+    - name: root_importable_standalone
+      type: bool
+      direction: output
+      description: The root package imports alone, without cmd packages
+no_interface:
+    declared: true
+    reason: Library facade package; its public surface contract is specified by the cli_api interface component (INT-REQ-001) rather than a separate interface specification.

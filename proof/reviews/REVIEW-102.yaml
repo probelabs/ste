@@ -1,0 +1,9 @@
+id: REVIEW-102
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-26T06:18:42Z"
+subject: SW-REQ-028
+decision: approved
+comment: 'Read cmd/ste: every call into the library uses exported symbols only (ste.Parse, ste.NewValidator, ste.LoadDictionary); the FRETish goal models the build constraint. Formula conforms.'
+citations:
+    - cmd/ste/check.go:17

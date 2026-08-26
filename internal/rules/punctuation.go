@@ -49,11 +49,12 @@ func (r Punctuation) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				sev = ste.SeverityError
 			}
 			diags = append(diags, ste.Diagnostic{
-				Rule:     r.ID(),
-				Severity: sev,
-				Message:  fmt.Sprintf("punctuation mark %q is not approved", string(c)),
-				Line:     s.Line,
-				Column:   s.Column,
+				Rule:       r.ID(),
+				Severity:   sev,
+				Message:    fmt.Sprintf("punctuation mark %q is not approved", string(c)),
+				Suggestion: "remove the mark or rewrite the sentence with approved punctuation",
+				Line:       s.Line,
+				Column:     s.Column,
 			})
 		}
 	}

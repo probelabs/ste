@@ -2,12 +2,11 @@ package rules
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/probelabs/ste"
 )
 
-// Implements: SW-REQ-003
+// Implements: SW-REQ-003, SW-REQ-025
 
 // ApprovedWords flags words that the dictionary does not approve. A word that
 // is in the dictionary as unapproved is an error; the diagnostic names the
@@ -40,16 +39,18 @@ func (r ApprovedWords) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				continue
 			}
 			entry, known := env.Dict.Lookup(w.Text)
+			span := len([]rune(w.Text))
 			switch {
 			case known && !entry.Approved:
-				msg := fmt.Sprintf("%q is not an approved word", w.Text)
-				if len(entry.Alternatives) > 0 {
-					msg += fmt.Sprintf("; use %s", strings.Join(entry.Alternatives, " or "))
-				}
-				diags = append(diags, ste.Diagnostic{
+				d := ste.Diagnostic{
 					Rule: r.ID(), Severity: ste.SeverityError,
-					Message: msg, Line: w.Line, Column: w.Column,
-				})
+					Message: fmt.Sprintf("%q is not an approved word", w.Text),
+					Line:    w.Line, Column: w.Column, Length: span,
+				}
+				if len(entry.Alternatives) > 0 {
+					d.Suggestion = fmt.Sprintf("use %s", quotedOr(entry.Alternatives))
+				}
+				diags = append(diags, d)
 			case !known:
 				if _, approved, resolved := env.Dict.FormApproved(w.Text); resolved && approved {
 					continue // an approved inflected form of a known word
@@ -59,12 +60,25 @@ func (r ApprovedWords) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 					Severity: ste.SeverityWarning,
 					Message: fmt.Sprintf("%q is not in the dictionary; approved words and "+
 						"technical names only", w.Text),
-					Line: w.Line, Column: w.Column,
+					Suggestion: fmt.Sprintf("add %q to the project technical names or replace it", w.Text),
+					Line:       w.Line, Column: w.Column, Length: span,
 				})
 			}
 		}
 	}
 	return diags
+}
+
+// quotedOr joins alternatives as "a" or "b".
+func quotedOr(alts []string) string {
+	out := ""
+	for i, a := range alts {
+		if i > 0 {
+			out += " or "
+		}
+		out += fmt.Sprintf("%q", a)
+	}
+	return out
 }
 
 // skippable reports whether a token is outside word checking: numbers, part

@@ -4,3 +4,6 @@ variables:
       type: bool
       direction: output
       description: Document, Validator, Diagnostic, Dictionary are exported
+no_interface:
+    declared: true
+    reason: Library facade package; its public surface contract is specified by the cli_api interface component (INT-REQ-001) rather than a separate interface specification.

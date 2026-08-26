@@ -16,3 +16,29 @@ variables:
       type: bool
       direction: output
       description: Technical name counts as approved noun
+    - name: config_error_names_file
+      type: bool
+      direction: output
+      description: The config error names the file path
+    - name: config_error_names_key
+      type: bool
+      direction: output
+      description: The config error names the invalid key
+    - name: case_insensitive_dedupe
+      type: bool
+      direction: output
+      description: Technical names merge case-insensitively without duplicate entries
+    - name: technical_names_become_approved_nouns
+      type: bool
+      direction: output
+      description: Merged technical names are approved noun entries
+    - name: technical_names_exempt_from_ing_rule
+      type: bool
+      direction: output
+      description: The ing-form rule accepts a declared technical name
+no_interface:
+    declared: true
+    reason: In-process configuration loader consumed only by the CLI package through plain function calls; no cross-component boundary exists.
+independence:
+    declared: true
+    reason: Config discovery and config-file parsing govern disjoint aspects of configuration with no shared state variables.

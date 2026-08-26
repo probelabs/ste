@@ -1,0 +1,11 @@
+checklist:
+  - id: STK-REQ-001
+    status: done
+  - id: STK-REQ-002
+    status: done
+  - id: STK-REQ-003
+    status: done
+  - id: STK-REQ-004
+    status: done
+  - id: STK-REQ-005
+    status: done

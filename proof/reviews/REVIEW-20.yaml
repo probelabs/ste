@@ -1,0 +1,9 @@
+id: REVIEW-20
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-020
+decision: approved
+comment: 'Read Check and dictionary.FormApproved: stems resolve to the base entry; unlisted forms warn. Matches form_not_listed -> form_flagged.'
+citations:
+    - internal/rules/approved_form.go:9

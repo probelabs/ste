@@ -1,0 +1,9 @@
+id: REVIEW-16
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-016
+decision: approved
+comment: 'Read Check: numeral-first sentences error; numeral+unit without space and unapproved units warn. Matches sentence_starts_with_numeral -> number_start_flagged.'
+citations:
+    - internal/rules/numbers.go:12

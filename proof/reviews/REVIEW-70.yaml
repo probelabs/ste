@@ -1,0 +1,9 @@
+id: REVIEW-70
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T13:15:17Z"
+subject: SW-REQ-017
+decision: approved
+comment: 'Code-level MC/DC: OneInstruction iterates Words produced by the splitter, which are always non-empty and never start with punctuation (edges are trimmed), so len(lw)>0 is constant true and IsPunct(lw[0]) is constant false.'
+citations:
+    - internal/rules/one_instruction.go:49

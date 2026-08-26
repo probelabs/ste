@@ -81,12 +81,7 @@
     },
     {
       "word": "again",
-      "part_of_speech": "preposition",
-      "approved": true
-    },
-    {
-      "word": "again",
-      "part_of_speech": "adverb",
+      "part_of_speech": "preposition/adverb",
       "approved": true
     },
     {
@@ -389,19 +384,11 @@
     },
     {
       "word": "build",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
         "builds",
         "built"
-      ]
-    },
-    {
-      "word": "build",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
-        "builds"
       ]
     },
     {
@@ -483,18 +470,10 @@
     },
     {
       "word": "check",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "checks",
-        "checked"
-      ]
-    },
-    {
-      "word": "check",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "checked",
         "checks"
       ]
     },
@@ -687,6 +666,14 @@
       "approved": true,
       "forms": [
         "costs"
+      ]
+    },
+    {
+      "word": "could",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "can"
       ]
     },
     {
@@ -1203,18 +1190,10 @@
     },
     {
       "word": "flag",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "flags",
-        "flagged"
-      ]
-    },
-    {
-      "word": "flag",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "flagged",
         "flags"
       ]
     },
@@ -1286,18 +1265,10 @@
     },
     {
       "word": "gate",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "gates",
-        "gated"
-      ]
-    },
-    {
-      "word": "gate",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "gated",
         "gates"
       ]
     },
@@ -1770,18 +1741,10 @@
     },
     {
       "word": "list",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "lists",
-        "listed"
-      ]
-    },
-    {
-      "word": "list",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "listed",
         "lists"
       ]
     },
@@ -1933,6 +1896,14 @@
       ]
     },
     {
+      "word": "might",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "may"
+      ]
+    },
+    {
       "word": "minor",
       "part_of_speech": "adjective",
       "approved": true
@@ -2002,18 +1973,10 @@
     },
     {
       "word": "name",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "names",
-        "named"
-      ]
-    },
-    {
-      "word": "name",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "named",
         "names"
       ]
     },
@@ -2034,18 +1997,10 @@
     },
     {
       "word": "need",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "needs",
-        "needed"
-      ]
-    },
-    {
-      "word": "need",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "needed",
         "needs"
       ]
     },
@@ -2151,12 +2106,7 @@
     },
     {
       "word": "off",
-      "part_of_speech": "preposition",
-      "approved": true
-    },
-    {
-      "word": "off",
-      "part_of_speech": "adverb",
+      "part_of_speech": "preposition/adverb",
       "approved": true
     },
     {
@@ -2201,17 +2151,12 @@
     },
     {
       "word": "open",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/adjective",
       "approved": true,
       "forms": [
-        "opens",
-        "opened"
+        "opened",
+        "opens"
       ]
-    },
-    {
-      "word": "open",
-      "part_of_speech": "adjective",
-      "approved": true
     },
     {
       "word": "operate",
@@ -2242,6 +2187,14 @@
       "word": "or",
       "part_of_speech": "conjunction",
       "approved": true
+    },
+    {
+      "word": "ought",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
+      ]
     },
     {
       "word": "our",
@@ -2587,18 +2540,10 @@
     },
     {
       "word": "release",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "releases",
-        "released"
-      ]
-    },
-    {
-      "word": "release",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "released",
         "releases"
       ]
     },
@@ -2686,18 +2631,10 @@
     },
     {
       "word": "review",
-      "part_of_speech": "verb",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
-        "reviews",
-        "reviewed"
-      ]
-    },
-    {
-      "word": "review",
-      "part_of_speech": "noun",
-      "approved": true,
-      "forms": [
+        "reviewed",
         "reviews"
       ]
     },
@@ -2821,15 +2758,7 @@
     },
     {
       "word": "set",
-      "part_of_speech": "verb",
-      "approved": true,
-      "forms": [
-        "sets"
-      ]
-    },
-    {
-      "word": "set",
-      "part_of_speech": "noun",
+      "part_of_speech": "verb/noun",
       "approved": true,
       "forms": [
         "sets"
@@ -2846,6 +2775,14 @@
       "approved": true,
       "forms": [
         "severitys"
+      ]
+    },
+    {
+      "word": "shall",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
       ]
     },
     {
@@ -2866,6 +2803,14 @@
       "word": "short",
       "part_of_speech": "adjective",
       "approved": true
+    },
+    {
+      "word": "should",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
+      ]
     },
     {
       "word": "show",
@@ -2916,12 +2861,7 @@
     },
     {
       "word": "so",
-      "part_of_speech": "conjunction",
-      "approved": true
-    },
-    {
-      "word": "so",
-      "part_of_speech": "adverb",
+      "part_of_speech": "conjunction/adverb",
       "approved": true
     },
     {
@@ -3655,6 +3595,14 @@
       "word": "working",
       "part_of_speech": "adjective",
       "approved": true
+    },
+    {
+      "word": "would",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "will"
+      ]
     },
     {
       "word": "write",

@@ -1,0 +1,9 @@
+id: REVIEW-15
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-015
+decision: approved
+comment: 'Read Check: marks outside Opts.AllowedPunctuation flag; semicolon is always an error. Matches unapproved_punctuation -> punctuation_flagged.'
+citations:
+    - internal/rules/punctuation.go:10

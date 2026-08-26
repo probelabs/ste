@@ -19,6 +19,8 @@ const DiagnosticsSchema = "ste-diagnostics/v1"
 type FileResult struct {
 	Path        string           `json:"path"`
 	Diagnostics []ste.Diagnostic `json:"diagnostics"`
+	// Source is the file content for snippet rendering. Not serialized.
+	Source string `json:"-"`
 }
 
 // Summary aggregates a run.
@@ -58,11 +60,13 @@ func Build(toolVersion string, files []FileResult) Document {
 }
 
 type diagnosticJSON struct {
-	Rule     string `json:"rule"`
-	Severity string `json:"severity"`
-	Message  string `json:"message"`
-	Line     int    `json:"line"`
-	Column   int    `json:"column"`
+	Rule       string `json:"rule"`
+	Severity   string `json:"severity"`
+	Message    string `json:"message"`
+	Suggestion string `json:"suggestion,omitempty"`
+	Line       int    `json:"line"`
+	Column     int    `json:"column"`
+	Length     int    `json:"length,omitempty"`
 }
 
 // marshal files with the severity rendered as a string.
@@ -76,11 +80,13 @@ func (d Document) MarshalJSON() ([]byte, error) {
 		ds := make([]diagnosticJSON, 0, len(f.Diagnostics))
 		for _, diag := range f.Diagnostics {
 			ds = append(ds, diagnosticJSON{
-				Rule:     diag.Rule,
-				Severity: diag.Severity.String(),
-				Message:  diag.Message,
-				Line:     diag.Line,
-				Column:   diag.Column,
+				Rule:       diag.Rule,
+				Severity:   diag.Severity.String(),
+				Message:    diag.Message,
+				Suggestion: diag.Suggestion,
+				Line:       diag.Line,
+				Column:     diag.Column,
+				Length:     diag.Length,
 			})
 		}
 		files = append(files, fileJSON{Path: f.Path, Diagnostics: ds})

@@ -8,8 +8,6 @@ import (
 	"unicode"
 )
 
-// Implements: SW-REQ-001, SW-REQ-010
-
 // abbreviations that end with a period but do not end a sentence.
 var abbreviations = map[string]bool{
 	"e.g": true, "i.e": true, "etc": true, "fig": true,
@@ -40,6 +38,8 @@ type pos struct{ line, col int }
 // by whitespace, or at a blank line. A period that closes a known abbreviation
 // does not end a sentence. stepLines marks lines that start a procedure step;
 // a sentence that starts on such a line is a step. stepLines may be nil.
+//
+// Implements: SW-REQ-001, SW-REQ-010
 func Split(content string, stepLines map[int]bool) []Sentence {
 	var sentences []Sentence
 	line, col := 1, 1
@@ -107,6 +107,8 @@ func Split(content string, stepLines map[int]bool) []Sentence {
 
 // buildSentence assembles a Sentence from raw runes and their positions. It
 // returns nil for whitespace-only buffers.
+//
+// Implements: SW-REQ-010
 func buildSentence(cur []rune, curPos []pos, startLine, startCol, paragraph int, stepLines map[int]bool) *Sentence {
 	// Trim leading and trailing whitespace, keeping positions in sync.
 	lo, hi := 0, len(cur)
@@ -125,9 +127,11 @@ func buildSentence(cur []rune, curPos []pos, startLine, startCol, paragraph int,
 	var words []Word
 	i := 0
 	for i < len(cur) {
+		//mcdc:ignore:defensive i < len(cur)=F => F -- the outer word loop only enters with i < len(cur); trailing whitespace was trimmed above [reviewed: REVIEW-65]
 		for i < len(cur) && unicode.IsSpace(cur[i]) {
 			i++
 		}
+		//mcdc:ignore:defensive i >= len(cur)=T => T -- the space-skip loop cannot exhaust cur: trailing whitespace is trimmed before word scanning [reviewed: REVIEW-65]
 		if i >= len(cur) {
 			break
 		}
@@ -152,6 +156,8 @@ func buildSentence(cur []rune, curPos []pos, startLine, startCol, paragraph int,
 
 // endsWithAbbreviation reports whether the buffer text ends with a known
 // abbreviation such as "e.g.".
+//
+// Implements: SW-REQ-001
 func endsWithAbbreviation(s string) bool {
 	s = strings.TrimRight(s, ".")
 	end := len(s)

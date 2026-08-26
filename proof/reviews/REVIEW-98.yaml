@@ -1,0 +1,9 @@
+id: REVIEW-98
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:48:35Z"
+subject: SW-REQ-026
+decision: approved
+comment: 'Read Pretty: header carries severity, rule, and message; the caret marks the column; suggestions render when known; missing source degrades to a bare finding. The FRETish goals model each branch. Formula conforms.'
+citations:
+    - internal/report/pretty.go:11

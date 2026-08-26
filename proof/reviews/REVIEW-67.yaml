@@ -1,0 +1,9 @@
+id: REVIEW-67
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T13:15:17Z"
+subject: SW-REQ-019
+decision: approved
+comment: 'Code-level MC/DC: the switch arm known && entry.Approved && !entry.Abbreviation cannot see an approved abbreviation (IsApprovedAbbreviation already continued), so the Abbreviation=T side is structurally unreachable.'
+citations:
+    - internal/rules/abbreviation.go:60

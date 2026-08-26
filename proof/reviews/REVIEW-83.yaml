@@ -1,0 +1,9 @@
+id: REVIEW-83
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:30Z"
+subject: SW-REQ-005
+decision: approved
+comment: 'MC/DC violation rows are defensive: JSON schema tests assert severity strings and summary counts; a FALSE row means the renderer regressed and the witness test fails.'
+citations:
+    - internal/report/report_test.go:1

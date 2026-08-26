@@ -1,6 +1,6 @@
 id: SYS-REQ-006
 version: 1
-status: review
+status: approved
 priority: shall
 category: functional
 req_type: guarantee
@@ -18,19 +18,67 @@ variables: []
 traces:
     satisfies:
         - STK-REQ-001
+    reviewed_at: "2026-08-26T07:35:34.848513Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:b70831d46c254ef9ca1b33da47628383ca252a909ea4bc43f850bff56f13b05d
 verification:
     assurance_level: E
     formalization_status: valid
     review:
-        status: pending
-        reviewer: ""
-        reviewed_at: ""
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T16:11:40Z"
+        comment: 'Re-reviewed after child SW-REQ-011 re-approval (DEFECT-1 fix); parent evidence current against the approved child set.'
+        fingerprint: sha256:f2cb6cd16df3d7dbb40ae5656cc2ca1d37d8eb672a24dad0a03f00e106d904e8
         ai_generated: false
+        motivation:
+            kind: defect
+            ref: DEFECT-1
+        motivation_history:
+            - kind: chg
+              ref: CHG-1
+              superseded_at: "2026-08-26T16:11:40Z"
+              superseded_by: human:Leonid Bugaev
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:40Z"
-    last_modified_by: human:cli
-    last_modified_at: "2026-08-24T19:58:08Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T16:11:40Z"
+obligation_checklist:
+    - determinism
+    - empty_input
+    - malformed_input
+obligation_hazards:
+    - class: determinism
+      worst_case: Two identical runs give different results; CI flaps and agents cannot trust exit codes.
+      severity: high
+    - class: empty_input
+      worst_case: An empty file or document crashes the run or yields a nonsense report.
+      severity: low
+    - class: malformed_input
+      worst_case: Malformed input crashes the tool or gives a silently wrong verdict that CI trusts.
+      severity: medium
+hazard_review:
+    reviewed_at: "2026-08-25T20:54:14Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'local CLI linter: no network, crypto, IPC, auth, or storage domain surface'
+        - category: scenario
+          applied:
+            - malformed_input
+            - empty_input
+        - category: property
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: The embedded sample dictionary is a compile-time constant; no runtime pointers, memory, or external encodings.
 lifecycle:
     change_history:
         - date: "2026-08-24T19:58:08Z"
@@ -38,3 +86,13 @@ lifecycle:
           to: review
           reason: 'v2 expansion: full STE coverage, markdown, config, word positions'
           changed_by: human:cli
+        - date: "2026-08-26T12:10:01Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-26T16:11:40Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T12:10:01Z comment="v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.")'
+          changed_by: human:Leonid Bugaev

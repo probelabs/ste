@@ -1,0 +1,68 @@
+id: SW-REQ-029
+version: 1
+status: approved
+priority: shall
+category: constraint
+req_type: guarantee
+fretish: api shall always satisfy root_free_of_cmd_imports & root_importable_standalone
+description: The root ste package shall not import cmd packages.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+parent: INT-REQ-001
+component: api
+rationale: Decomposes the api side of the INT-REQ-001 boundary contract; a root-to-cmd import would be a compile-time import cycle.
+tags: []
+variables:
+    - root_free_of_cmd_imports
+    - root_importable_standalone
+traces:
+    satisfies:
+        - INT-REQ-001
+        - SYS-REQ-004
+    reviewed_at: "2026-08-26T07:35:34.475353Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:c98626165f630c48a05e5fb9533397e76eb68aec6b22a997d5a28532b198fde3
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec reviewer
+        roles:
+            - spec reviewer
+        reviewed_at: "2026-08-26T11:55:03Z"
+        comment: 'v1.0.0 release approval: API-boundary requirements authored under CHG-1, compile-enforced and witnessed on TestAcceptancePublicAPISurface plus in-process CLI tests; hazard review current against catalog 1.10.0.'
+        fingerprint: sha256:a0b77c8c0bd09d7ef4a16fc0f7e59276be5aa3e5cb953c75e74f53e7ab75c01f
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-1
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-26T06:12:32Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-26T11:55:03Z"
+obligation_checklist:
+    - determinism
+hazard_review:
+    reviewed_at: "2026-08-26T06:27:42Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_against_catalog_version: 1.10.0
+    categories:
+        - category: domain
+          disposition: not_applicable
+          rationale: 'Local CLI linter: no network, crypto, IPC, auth, or storage domain surface.'
+        - category: scenario
+          disposition: not_applicable
+          rationale: A compile-time package boundary has no runtime input scenarios; Go resolves it at build time.
+        - category: property
+          disposition: reviewed
+          applied:
+            - determinism
+        - category: structural
+          disposition: not_applicable
+          rationale: An import-boundary constraint touches no pointers, encodings, or manual memory.

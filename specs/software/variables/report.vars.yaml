@@ -8,3 +8,45 @@ variables:
       type: bool
       direction: output
       description: SARIF output matches version 2.1.0
+    - name: pretty_output_complete
+      type: bool
+      direction: output
+      description: Header, arrow, source, carets, help all present
+    - name: severity_written_as_string
+      type: bool
+      direction: output
+      description: Severity prints as a lowercase word in JSON
+    - name: summary_counts_findings
+      type: bool
+      direction: output
+      description: The summary counts files, errors, and warnings
+    - name: one_result_per_finding
+      type: bool
+      direction: output
+      description: Each finding becomes one SARIF result
+    - name: severity_mapped_to_sarif_level
+      type: bool
+      direction: output
+      description: Severity maps to the SARIF level word
+    - name: caret_marks_column
+      type: bool
+      direction: output
+      description: The pretty snippet underlines the finding span with carets at its column
+    - name: suggestion_rendered_when_known
+      type: bool
+      direction: output
+      description: The pretty output prints the fix suggestion as a help line when the rule knows one
+    - name: missing_source_degrades_gracefully
+      type: bool
+      direction: output
+      description: Pretty output omits the snippet when the source line is unavailable
+    - name: header_has_severity_rule_message
+      type: bool
+      direction: output
+      description: The pretty header line carries severity, rule id, and message
+no_interface:
+    declared: true
+    reason: In-process renderer package consumed through the ste facade; the machine-readable output contract is specified by the machine_output interface component (INT-REQ-003).
+independence:
+    declared: true
+    reason: JSON, SARIF, and pretty renderers govern disjoint output shapes with no shared state; each constrains only its own format and cannot contradict the others.

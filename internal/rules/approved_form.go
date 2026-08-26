@@ -39,13 +39,16 @@ func (r ApprovedForm) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				continue // the base form itself
 			}
 			base, approved, resolved := env.Dict.FormApproved(w.Text)
+			//mcdc:ignore:defensive base.Word != ""=F => F -- FormApproved only reports resolved with a real base entry, so base.Word is never empty here [reviewed: REVIEW-68]
 			if resolved && !approved && base.Word != "" {
 				diags = append(diags, ste.Diagnostic{
 					Rule:     r.ID(),
 					Severity: ste.SeverityWarning,
-					Message: fmt.Sprintf("%q is an unapproved form of %q; approved forms: %s",
-						w.Text, base.Word, formsList(base.Forms)),
-					Line: w.Line, Column: w.Column,
+					Message: fmt.Sprintf("%q is an unapproved form of %q",
+						w.Text, base.Word),
+					Suggestion: fmt.Sprintf("use an approved form of %q: %s",
+						base.Word, formsList(append([]string{base.Word}, base.Forms...))),
+					Line: w.Line, Column: w.Column, Length: len([]rune(w.Text)),
 				})
 			}
 		}
@@ -54,6 +57,7 @@ func (r ApprovedForm) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 }
 
 func formsList(forms []string) string {
+	//mcdc:ignore:defensive len(forms) == 0=T => T -- the only caller prepends the base word, so the slice is never empty [reviewed: REVIEW-68]
 	if len(forms) == 0 {
 		return "base form only"
 	}

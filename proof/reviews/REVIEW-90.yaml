@@ -1,0 +1,9 @@
+id: REVIEW-90
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:10Z"
+subject: SW-REQ-006
+decision: approved
+comment: 'MC/DC violation rows are defensive: exit-code tests assert the 0/1/2 convention and stderr error lines; a FALSE row means the CLI regressed and the witness test fails.'
+citations:
+    - cmd/ste/main_test.go:1

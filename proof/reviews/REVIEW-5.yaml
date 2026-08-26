@@ -1,0 +1,9 @@
+id: REVIEW-5
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-005
+decision: approved
+comment: 'Read Document.MarshalJSON: every diagnostic serializes rule, severity, message, line, column under schema ste-diagnostics/v1. Matches json_output_schema_valid.'
+citations:
+    - internal/report/report.go:13

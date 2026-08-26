@@ -1,0 +1,10 @@
+id: REVIEW-96
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:48:35Z"
+subject: SW-REQ-010
+decision: approved
+comment: Re-read Split and the word builder. Word positions are 1-based rune-accurate, word text preserved with edge punctuation trimmed; the FRETish goals match the code path. Supersedes drifted citation in REVIEW-10.
+citations:
+    - internal/text/text.go:42
+    - internal/text/text.go:111

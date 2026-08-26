@@ -1,0 +1,9 @@
+id: REVIEW-82
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:30:30Z"
+subject: SW-REQ-011
+decision: approved
+comment: 'MC/DC violation rows are defensive: list-step tests assert markers are blanked and sentences marked as steps; a FALSE row means the lexer regressed and the witness test fails.'
+citations:
+    - internal/markup/markup_test.go:1

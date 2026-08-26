@@ -1,0 +1,9 @@
+id: REVIEW-68
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T13:15:17Z"
+subject: SW-REQ-020
+decision: approved
+comment: 'Code-level MC/DC: FormApproved only reports resolved=T with a real base entry, so base.Word is never empty at the flag site; formsList is only ever called with the base word prepended, so len(forms)==0 cannot occur.'
+citations:
+    - internal/rules/approved_form.go:42

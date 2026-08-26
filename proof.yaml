@@ -56,6 +56,10 @@ project:
         build: go test ./... -run '^$'
         test: go test ./...
         lint: go vet ./...
+        tests:
+            go:
+                language: go
+                command: go test -coverprofile=../cover.out -coverpkg=./... ./...
     verification_scope:
         include:
             - '**'
@@ -86,8 +90,10 @@ project:
             min_condition_percent: 100
             targets:
                 - id: go-package
+                  enabled: true
                   language: go
                   scope: ./...
+                  test_command: go
                   test_packages: ./...
         property_fixtures_exist:
             enabled: true

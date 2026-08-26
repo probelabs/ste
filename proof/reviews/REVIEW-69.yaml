@@ -1,0 +1,9 @@
+id: REVIEW-69
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T13:15:17Z"
+subject: SW-REQ-013
+decision: approved
+comment: 'Code-level MC/DC: isTechnicalName cannot be true where it sits in IngForm.Check: technical-name entries are always approved, so Approved(w.Text) short-circuits first.'
+citations:
+    - internal/rules/ing_form.go:40

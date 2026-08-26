@@ -1,0 +1,9 @@
+id: REVIEW-13
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-24T20:24:27Z"
+subject: SW-REQ-013
+decision: approved
+comment: 'Read Check: -ing words skip dictionary-approved and technical names, else warn. Matches ing_word_unapproved -> ing_form_flagged.'
+citations:
+    - internal/rules/ing_form.go:10

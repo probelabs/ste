@@ -1,0 +1,9 @@
+id: REVIEW-86
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-25T20:31:09Z"
+subject: INT-REQ-002
+decision: approved
+comment: 'MC/DC violation rows are defensive: dictionary format tests assert rejection naming field and entry position; a FALSE row means the loader regressed and the witness test fails.'
+citations:
+    - internal/dictionary/dictionary_test.go:1

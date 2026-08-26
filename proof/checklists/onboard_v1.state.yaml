@@ -1,8 +1,96 @@
 checklist: onboard_v1
-updated_at: "2026-08-24T20:00:56Z"
+updated_at: "2026-08-26T19:58:50Z"
 steps:
-    init:
+    ac-sweep:
         status: confirmed
+        confirmed_at: "2026-08-26T11:07:18Z"
+        confirmed_by: agent
+        note: All 10 acceptance criteria across 5 STK reqs reviewed (acceptance_review disposition recorded) and witnessed by direct acceptance tests; acceptance_criteria_witnessed and acceptance_witness_quality green.
+        scope_key: .
+        check_results:
+            - id: acceptance_criteria_witnessed
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+            - id: acceptance_witness_quality
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    annotations-heavy:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:10:18Z"
+        confirmed_by: agent
+        note: 'MC/DC and obligation evidence complete: 177 spec-side witness rows, 0 uncovered; code-level MC/DC 100 percent decisions and conditions; 210 obligation evidence cells covered; mcdc_coverage, obligation_evidence_complete, obligation_witness_grounded green.'
+        scope_key: .
+        check_results:
+            - id: annotation_validity
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+            - id: obligation_witness_grounded
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    coverage:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:10:56Z"
+        confirmed_by: agent
+        note: 'Coverage measured and logged: go test coverprofile via proof.yaml, code MC/DC measured with proof mcdc code measure; orphan_code_clean and orphan_tests_clean green; every test carries Verifies or acceptance binding.'
+        verify_result:
+            exit_code: 0
+            passed: true
+            at: "2026-08-26T11:10:56Z"
+            output: |
+                Verification scope: include=**
+
+
+                Requirements: 47 total
+
+                  ━━━ IMPLEMENTATION ━━━
+                    ✓ orphan_code_clean              119/119 code functions traced  (0ms)
+                    ✓ orphan_tests_clean             204 test functions scanned, 0 orphans  (0ms)
+
+                  Errors: 0  Warnings: 0
+
+                Help: proof help audit
+                  Cache: 2 hits / 0 fresh (computed in 716ms)
+        scope_key: .
+        check_results:
+            - id: code_mcdc_measure
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    debt-standing:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:13:08Z"
+        confirmed_by: agent
+        note: 'Debt hygiene verified: zero known issues, zero deferred obligations, zero capability-gap ignores; one documented waiver (SW-REQ-028 under_modeled audit-ignore with rationale); continuous pipeline handed off to CI workflow running proof audit on every push.'
+        check_results:
+            - id: known_issues_reviewed
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+            - id: waivers_reviewed
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    hazard:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:09:22Z"
+        confirmed_by: agent
+        note: 'Hazard review current: all 47 reqs reviewed against catalog 1.10.0 with per-category dispositions (domain/scenario/property/structural); spec_lint_hazard_review_current green.'
+        scope_key: .
+        check_results:
+            - id: spec_lint_hazard_consequence
+              status: info
+              at: "2026-08-26T19:58:45Z"
+    history-mine:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:11:56Z"
+        confirmed_by: agent
+        note: 'Recent commits mined: history is greenfield feature development (rule catalog, reporters, CLI, CI). Behavior changes are captured as requirements (47 reqs) and FRETish amendments, not undocumented fixes; no DEFECT-class problem reports arose. Future fixes will go through proof problem-report.'
+        check_results:
+            - id: problem_reports_reviewed
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+            - id: change_evidence_complete
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    init:
+        status: not_applicable
         confirmed_at: "2026-08-24T19:26:05Z"
         confirmed_by: agent
         verify_result:
@@ -17,12 +105,22 @@ steps:
               status: pass
               at: "2026-08-24T19:26:05Z"
     research:
-        status: confirmed
+        status: not_applicable
         confirmed_at: "2026-08-24T19:27:17Z"
         confirmed_by: agent
         note: 'Stakeholders: writer, agent, ci, integrator, maintainer. Components: api(root ste), internal/text, internal/dictionary, internal/rules, internal/report, cmd/ste. Boundaries: cli-api, dict-format, machine-output. Map in docs/architecture.md.'
-    skeleton:
+    residual:
         status: confirmed
+        confirmed_at: "2026-08-26T11:09:42Z"
+        confirmed_by: agent
+        note: 'Residual themes dispositioned: determinism high-severity class now campaignized as vector V-determinism; no known issues or deferred obligations outstanding; debt board empty.'
+        scope_key: .
+        check_results:
+            - id: residual_kill_hygiene
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    skeleton:
+        status: not_applicable
         confirmed_at: "2026-08-24T19:32:45Z"
         confirmed_by: agent
         note: '21 reqs: 5 STK, 5 SYS, 8 SW, 3 INT. All linked, review status, FRETish with typed vars (20-word limit, exit codes 0-2). Exit audit checks green.'
@@ -41,22 +139,40 @@ steps:
               at: "2026-08-24T19:32:45Z"
     spec-review-1:
         status: confirmed
-        confirmed_at: "2026-08-24T20:00:56Z"
+        confirmed_at: "2026-08-26T12:17:48Z"
         confirmed_by: agent
-        note: 40 reqs reviewed for level/ambiguity; spec lints, ambiguity_reviewed, decomposition_reviewed green; obligations declared on 5 STKs.
+        note: 'Re-confirmed after CHG-1 hardening batch: structure and ambiguity review re-run over the amended spec set (47 reqs); spec lint and formalization quality checks green.'
         check_results:
             - id: spec_lint_decomposition_adds_refinement
               status: pass
-              at: "2026-08-24T20:00:56Z"
+              at: "2026-08-26T19:58:45Z"
             - id: spec_lint_formalization_quality
               status: pass
-              at: "2026-08-24T20:00:56Z"
+              at: "2026-08-26T19:58:45Z"
             - id: solver_modeling_opportunity
               status: pass
-              at: "2026-08-24T20:00:56Z"
+              at: "2026-08-26T19:58:45Z"
             - id: under_modeled_requirements_clean
               status: pass
-              at: "2026-08-24T20:00:56Z"
+              at: "2026-08-26T19:58:45Z"
+    spec-review-2:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:06:16Z"
+        confirmed_by: agent
+        note: 'Deep pass with trace graph done: cross_component_clean, decomposition_reviewed, l1/l2/system_requirements_linked, ac_inverse_coverage all green; SW-REQ-028/029 created to close the INT-REQ-001 decomposition gap; suspect links reviewed to zero.'
+        check_results:
+            - id: spec_lint_spec_conformance_review_grounded
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+            - id: software_formalization_complete
+              status: pass
+              at: "2026-08-26T19:58:45Z"
+    surface-matrix:
+        status: confirmed
+        confirmed_at: "2026-08-26T11:06:51Z"
+        confirmed_by: agent
+        note: 'Surface coverage reviewed: no proof/surfaces declarations needed for this CLI/library; the sensitive entry points (check command, public API, dictionary load) are covered by interface reqs INT-REQ-001/002/003 with integration witnesses; surface_coverage check passes as no-op.'
+        scope_key: .
     traces-light:
         status: confirmed
         confirmed_at: "2026-08-24T19:42:48Z"
@@ -66,10 +182,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-24T19:42:48Z"
+              at: "2026-08-26T19:58:45Z"
             - id: orphan_code_clean
               status: pass
-              at: "2026-08-24T19:42:48Z"
+              at: "2026-08-26T19:58:45Z"
     variables:
         status: confirmed
         confirmed_at: "2026-08-24T19:42:48Z"
@@ -78,10 +194,10 @@ steps:
         check_results:
             - id: variable_orphans_clean
               status: pass
-              at: "2026-08-24T19:42:48Z"
+              at: "2026-08-26T19:58:45Z"
             - id: variables_declared
               status: pass
-              at: "2026-08-24T19:42:48Z"
+              at: "2026-08-26T19:58:45Z"
             - id: variable_drift
               status: pass
-              at: "2026-08-24T19:42:48Z"
+              at: "2026-08-26T19:58:45Z"
