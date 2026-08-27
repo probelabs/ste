@@ -1,0 +1,14 @@
+id: CHG-2
+type: feature
+title: Embedded Issue 9 dictionary as default
+intent: Ship the ASD-STE100 Issue 9 dictionary embedded in the binary as the default. The approved-words rule then works with no setup. --dictionary and STE_DICTIONARY override it; --no-dictionary turns the dictionary rules off.
+readiness_policy:
+    require_requirements_reviewed: true
+    require_tests: false
+    require_docs: false
+    require_no_suspect_links: true
+status: active
+history:
+    - at: "2026-08-26T20:48:49Z"
+      by: human:Leonid Bugaev
+      action: created

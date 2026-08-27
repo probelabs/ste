@@ -1,0 +1,53 @@
+id: SW-REQ-030
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when no_dictionary_flag_given cli shall satisfy dictionary_rules_disabled
+description: The --no-dictionary flag shall turn the dictionary-based rules off for the run.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+parent: INT-REQ-002
+component: cli
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - INT-REQ-002
+        - SYS-REQ-011
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec-reviewer
+        roles:
+            - spec-reviewer
+        reviewed_at: "2026-08-27T06:32:54Z"
+        comment: 'CHG-2: embedded Issue 9 dictionary as CLI default. Witnessed by TestLoadDictionaryMCDC (no-dictionary, default-embedded, override, bad-file rows) and TestCheckNoDictionary note tests; 100 percent code MC/DC on loadDictionary and loadEmbedded.'
+        fingerprint: sha256:6e56dbf67cba8e34abdcae4efc9175bc499cc5c6cf234db4b4e4f71934b93d30
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-2
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-26T20:49:54Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-27T07:38:45Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-27T06:32:54Z"
+          from: draft
+          to: review
+          reason: '[CHG-2] CHG-2 dictionary default cohort ready for review'
+          changed_by: human:Leonid Bugaev
+audit_ignore:
+    - check: under_modeled_requirements_clean
+      reason: Load-order guard for one flag; the matched decisions belong to sibling CLI behavior requirements that share check.go (SW-REQ-006, SW-REQ-024, SW-REQ-027, SW-REQ-028), which already model those branches.

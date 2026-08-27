@@ -1,0 +1,61 @@
+id: SW-REQ-031
+version: 1
+status: approved
+priority: shall
+category: functional
+req_type: guarantee
+fretish: when dictionary_flag_given cli shall satisfy dictionary_loads_through_public_api
+description: A dictionary file from --dictionary or STE_DICTIONARY shall override the embedded dictionary.
+formalization_strategy: fretish
+informal_verification:
+    method: ""
+    evidence: ""
+    verified: false
+parent: INT-REQ-002
+component: cli
+rationale: ""
+tags: []
+variables: []
+traces:
+    satisfies:
+        - INT-REQ-002
+        - SYS-REQ-011
+verification:
+    assurance_level: E
+    formalization_status: valid
+    review:
+        status: approved
+        reviewer: human:Leonid Bugaev
+        role: spec-reviewer
+        roles:
+            - spec-reviewer
+        reviewed_at: "2026-08-27T06:32:54Z"
+        comment: 'CHG-2: embedded Issue 9 dictionary as CLI default. Witnessed by TestLoadDictionaryMCDC (no-dictionary, default-embedded, override, bad-file rows) and TestCheckNoDictionary note tests; 100 percent code MC/DC on loadDictionary and loadEmbedded.'
+        fingerprint: sha256:4f1545223e4a7242af60647ca51a576f77fb871e10a5b3d1fbe872b5ce58d7b2
+        ai_generated: false
+        motivation:
+            kind: chg
+            ref: CHG-2
+    gaps_reviewed_at: "2026-08-27T07:47:12.976224Z"
+    gaps_reviewed_by: unknown
+    gap_reviews:
+        - check: ambiguity
+          issue_key: ambiguity|cli|SW-REQ-028|SW-REQ-031
+          reviewer: unknown
+          reason: 'SW-REQ-028 constrains API discipline (dictionary access only through exported root API); SW-REQ-031 constrains flag behavior (a user file overrides the embedded default). The shared variable is intentional: the override path is the API-discipline witness.'
+          reviewed_at: "2026-08-27T07:47:12.976224Z"
+history:
+    created_by: human:Leonid Bugaev
+    created_at: "2026-08-26T20:49:55Z"
+    last_modified_by: human:Leonid Bugaev
+    last_modified_at: "2026-08-27T07:38:45Z"
+lifecycle:
+    change_history:
+        - date: "2026-08-27T06:32:54Z"
+          from: draft
+          to: review
+          reason: '[CHG-2] CHG-2 dictionary default cohort ready for review'
+          changed_by: human:Leonid Bugaev
+audit_ignore:
+    - check: under_modeled_requirements_clean
+      reason: Single override branch in loadDictionary; the matched decisions belong to sibling CLI behavior requirements that share check.go (SW-REQ-006, SW-REQ-024, SW-REQ-027, SW-REQ-028), which already model those branches.

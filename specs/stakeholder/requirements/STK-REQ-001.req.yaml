@@ -22,26 +22,31 @@ verification:
     review:
         status: approved
         reviewer: human:Leonid Bugaev
-        role: spec reviewer
+        role: product-owner
         roles:
             - spec reviewer
-        reviewed_at: "2026-08-26T16:13:59Z"
-        comment: 'Re-reviewed after SYS-REQ-006 re-approval (DEFECT-1 markup fix); stakeholder evidence current against the approved child set.'
+            - product-owner
+        reviewed_at: "2026-08-27T08:09:43Z"
+        comment: 'Re-review after CHG-2: AC-001 derived_reqs lists SYS-REQ-011; children SYS-REQ-001 and SYS-REQ-011 current; acceptance intent unchanged.'
         fingerprint: sha256:274a86b0848611dab74a19cf486e04c22e0536caa38ec2261c42e47462e9b7d6
         ai_generated: false
         motivation:
-            kind: defect
-            ref: DEFECT-1
+            kind: chg
+            ref: CHG-2
         motivation_history:
             - kind: chg
               ref: CHG-1
               superseded_at: "2026-08-26T16:13:59Z"
               superseded_by: human:Leonid Bugaev
+            - kind: defect
+              ref: DEFECT-1
+              superseded_at: "2026-08-27T08:01:03Z"
+              superseded_by: human:Leonid Bugaev
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:27:44Z"
     last_modified_by: human:Leonid Bugaev
-    last_modified_at: "2026-08-26T16:13:59Z"
+    last_modified_at: "2026-08-27T08:09:43Z"
 obligation_checklist:
     - boundary
     - determinism
@@ -90,6 +95,7 @@ stakeholder:
             - SYS-REQ-007
             - SYS-REQ-008
             - SYS-REQ-009
+            - SYS-REQ-011
         - id: AC-002
           text: A writer fixes the text. The writer runs the command again. The command reports no violations.
           verification_method: test
@@ -116,4 +122,14 @@ lifecycle:
           from: approved
           to: approved
           reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T12:15:57Z comment="v1.0.0 release approval: stakeholder needs re-reviewed against the current approved child set after the CHG-1 hardening batch; acceptance criteria 10/10 witnessed by direct acceptance tests.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-27T08:01:03Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T16:13:59Z comment="Re-reviewed after SYS-REQ-006 re-approval (DEFECT-1 markup fix); stakeholder evidence current against the approved child set.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-27T08:09:43Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="product-owner" reviewer="human:Leonid Bugaev" at=2026-08-27T08:01:03Z comment="Re-review after CHG-2: AC-001 derived_reqs now lists SYS-REQ-011 (embedded dictionary default); acceptance intent unchanged.")'
           changed_by: human:Leonid Bugaev

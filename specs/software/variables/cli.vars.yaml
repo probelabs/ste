@@ -73,6 +73,22 @@ variables:
       type: bool
       direction: output
       description: Reported line and column numbers start at 1
+    - name: no_dictionary_flag_given
+      type: bool
+      direction: input
+      description: The user passes --no-dictionary to disable dictionary-based rules
+    - name: dictionary_flag_given
+      type: bool
+      direction: input
+      description: The user passes --dictionary or sets STE_DICTIONARY
+    - name: embedded_dictionary_loaded
+      type: bool
+      direction: output
+      description: The CLI loads the embedded ASD-STE100 Issue 9 dictionary
+    - name: dictionary_rules_disabled
+      type: bool
+      direction: output
+      description: Dictionary-based rules are off for the run
 independence:
     declared: true
     reason: Requirements govern distinct CLI behaviors (output routing, exit codes, config discovery, API discipline) with no shared state; each pair constrains disjoint variables by design.

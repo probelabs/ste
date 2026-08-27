@@ -27,21 +27,27 @@ verification:
     review:
         status: approved
         reviewer: human:Leonid Bugaev
-        role: spec reviewer
+        role: system-owner
         roles:
             - spec reviewer
-        reviewed_at: "2026-08-26T12:10:01Z"
-        comment: 'v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.'
+            - system-owner
+        reviewed_at: "2026-08-27T08:09:43Z"
+        comment: 'Re-review after CHG-2: child INT-REQ-002 re-approved with the extended decomposition; SYS-REQ-001 intent unchanged.'
         fingerprint: sha256:35cf65ea085d5b72ee95d51fee6de9e9d18f337a9ce11acde4968152e3effffa
         ai_generated: false
         motivation:
             kind: chg
-            ref: CHG-1
+            ref: CHG-2
+        motivation_history:
+            - kind: chg
+              ref: CHG-1
+              superseded_at: "2026-08-27T08:09:43Z"
+              superseded_by: human:Leonid Bugaev
 history:
     created_by: human:cli
     created_at: "2026-08-24T19:28:42Z"
     last_modified_by: human:Leonid Bugaev
-    last_modified_at: "2026-08-26T12:10:01Z"
+    last_modified_at: "2026-08-27T08:09:43Z"
 obligation_checklist:
     - determinism
     - empty_input
@@ -91,4 +97,9 @@ lifecycle:
           from: approved
           to: approved
           reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-25T19:39:17Z comment="Full-campaign review: FRETish verified, hazards graded, 100%% spec MC/DC rows witnessed, 100%% code MC/DC, obligation evidence complete (199 cells), acceptance tests witnessed. Reviews REVIEW-1..72 on record.")'
+          changed_by: human:Leonid Bugaev
+        - date: "2026-08-27T08:09:43Z"
+          from: approved
+          to: approved
+          reason: 're-approve (prior: role="spec reviewer" reviewer="human:Leonid Bugaev" at=2026-08-26T12:10:01Z comment="v1.0.0 release approval: parent requirements re-reviewed after children approvals (plan-of-record ordering); decomposition 3/3 complete, all evidence current.")'
           changed_by: human:Leonid Bugaev

@@ -93,6 +93,7 @@ func TestAcceptanceSTKPublicAPIStable(t *testing.T) {
 	var _ func(string) *ste.Document = ste.Parse
 	var _ func(string) *ste.Document = ste.ParseMarkdown
 	var _ func() (*ste.Dictionary, error) = ste.SampleDictionary
+	var _ func() (*ste.Dictionary, error) = ste.FullDictionary
 	var _ func(string) (*ste.Dictionary, error) = ste.LoadDictionary
 	var _ func() ste.Options = ste.DefaultOptions
 	var _ func(*ste.Env, ...ste.Rule) *ste.Validator = ste.NewValidator

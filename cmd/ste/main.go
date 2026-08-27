@@ -11,7 +11,7 @@ import (
 )
 
 // version is set with -ldflags "-X main.version=...".
-var version = "1.0.0"
+var version = "1.1.0"
 
 // Exit codes are the machine contract. Do not change them lightly.
 const (
@@ -70,9 +70,10 @@ The CLI is built for scripts and AI agents:
   - exit codes are stable: 0 clean, 1 findings, 2 execution error
   - errors on stderr name the next action after "hint:"
 
-The official ASD-STE100 dictionary is licensed by ASD and is NOT shipped.
-Supply your own file with --dictionary or STE_DICTIONARY. Without a
-dictionary the approved-words rule is disabled.`,
+An ASD-STE100 Issue 9 dictionary ships embedded and is the default
+(see THIRD_PARTY_NOTICES.md for provenance and attribution). Override it
+with --dictionary or STE_DICTIONARY, or pass --no-dictionary to disable
+the dictionary-based rules.`,
 	}
 	root.AddCommand(
 		newCheckCmd(),

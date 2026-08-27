@@ -43,6 +43,7 @@ technical_names:
   - workflow
   - workflow's
   - pre-1.0
+  - Issue
 rules:
   disable: []
   severity: {}

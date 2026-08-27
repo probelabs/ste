@@ -1,5 +1,5 @@
 checklist: onboard_v1
-updated_at: "2026-08-26T19:58:50Z"
+updated_at: "2026-08-27T08:10:08Z"
 steps:
     ac-sweep:
         status: confirmed
@@ -10,10 +10,10 @@ steps:
         check_results:
             - id: acceptance_criteria_witnessed
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: acceptance_witness_quality
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     annotations-heavy:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:18Z"
@@ -23,10 +23,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: obligation_witness_grounded
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     coverage:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:56Z"
@@ -54,7 +54,7 @@ steps:
         check_results:
             - id: code_mcdc_measure
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     debt-standing:
         status: confirmed
         confirmed_at: "2026-08-26T11:13:08Z"
@@ -63,10 +63,10 @@ steps:
         check_results:
             - id: known_issues_reviewed
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: waivers_reviewed
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     hazard:
         status: confirmed
         confirmed_at: "2026-08-26T11:09:22Z"
@@ -76,7 +76,7 @@ steps:
         check_results:
             - id: spec_lint_hazard_consequence
               status: info
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     history-mine:
         status: confirmed
         confirmed_at: "2026-08-26T11:11:56Z"
@@ -85,10 +85,10 @@ steps:
         check_results:
             - id: problem_reports_reviewed
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: change_evidence_complete
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     init:
         status: not_applicable
         confirmed_at: "2026-08-24T19:26:05Z"
@@ -118,7 +118,7 @@ steps:
         check_results:
             - id: residual_kill_hygiene
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     skeleton:
         status: not_applicable
         confirmed_at: "2026-08-24T19:32:45Z"
@@ -139,34 +139,34 @@ steps:
               at: "2026-08-24T19:32:45Z"
     spec-review-1:
         status: confirmed
-        confirmed_at: "2026-08-26T12:17:48Z"
+        confirmed_at: "2026-08-27T07:58:41Z"
         confirmed_by: agent
-        note: 'Re-confirmed after CHG-1 hardening batch: structure and ambiguity review re-run over the amended spec set (47 reqs); spec lint and formalization quality checks green.'
+        note: 'CHG-2 cohort: SW-REQ-030/031/032 + SYS-REQ-011 authored, structure and ambiguity reviewed; ambiguity pair SW-REQ-028/031 dispositioned with recorded review'
         check_results:
             - id: spec_lint_decomposition_adds_refinement
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: spec_lint_formalization_quality
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: solver_modeling_opportunity
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: under_modeled_requirements_clean
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     spec-review-2:
         status: confirmed
-        confirmed_at: "2026-08-26T11:06:16Z"
+        confirmed_at: "2026-08-27T07:58:43Z"
         confirmed_by: agent
-        note: 'Deep pass with trace graph done: cross_component_clean, decomposition_reviewed, l1/l2/system_requirements_linked, ac_inverse_coverage all green; SW-REQ-028/029 created to close the INT-REQ-001 decomposition gap; suspect links reviewed to zero.'
+        note: 'CHG-2 deep pass: traces to INT-REQ-002 and SYS-REQ-011 wired, AC-001 derived_reqs updated, spec-conformance reviews REVIEW-104/105/108 on record with grounded citations'
         check_results:
             - id: spec_lint_spec_conformance_review_grounded
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: software_formalization_complete
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     surface-matrix:
         status: confirmed
         confirmed_at: "2026-08-26T11:06:51Z"
@@ -182,10 +182,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: orphan_code_clean
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
     variables:
         status: confirmed
         confirmed_at: "2026-08-24T19:42:48Z"
@@ -194,10 +194,10 @@ steps:
         check_results:
             - id: variable_orphans_clean
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: variables_declared
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"
             - id: variable_drift
               status: pass
-              at: "2026-08-26T19:58:45Z"
+              at: "2026-08-27T08:10:03Z"

@@ -103,6 +103,13 @@ func SampleDictionary() (*Dictionary, error) {
 	return dictionary.Sample()
 }
 
+// FullDictionary returns the embedded ASD-STE100 Issue 9 dictionary. It is
+// the default dictionary of the CLI. See THIRD_PARTY_NOTICES.md for
+// provenance and attribution.
+func FullDictionary() (*Dictionary, error) {
+	return dictionary.Full()
+}
+
 // Options tune the rule catalog. The zero value is invalid; use
 // DefaultOptions.
 type Options struct {

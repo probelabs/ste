@@ -1,47 +1,47 @@
 schema_version: 1
 branch: main
-generated_at: "2026-08-26T16:09:43Z"
+generated_at: "2026-08-27T07:56:10Z"
 reviews:
     - requirement: INT-REQ-001
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:13c28c0dfdeed08be6c7a117429e52e7aed1c450b8605954656b17377c344b12
       approval_fingerprint: sha256:89b145ad64a43f6dae161dbfab48d000e0ad040aa7d64db48a72ac9457d3ace0
-      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: INT-REQ-002
       artifact: internal/dictionary/dictionary.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:6857c0381bfd2f310c2f9ad39139491a5dc27f4f8ada522bba52555d73e39d17
       approval_fingerprint: sha256:aa05aed4ff7061d39d17147c9bbd7bf7833ee3ffe168b660bced46fbaa041f90
-      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:bffa47796467428ca999afa9608968d7eb4da6516d799a11c9c2b58d272289f3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: INT-REQ-003
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
       approval_fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: INT-REQ-003
       artifact: cmd/ste/main.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
       approval_fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
-      artifact_fingerprint: sha256:94ef747e53c3fb7615202e3bdb0f7aa9b54d824035ceb55cc79920f9d91289a6
-      reviewed_at: "2026-08-26T16:09:43Z"
+      artifact_fingerprint: sha256:7fcc3edb85611c24c8814b5d64073f0a4fb7dd715e2906798b521cbc2602bfb2
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-001
       artifact: internal/text/text.go
       decision: no-authored-change
@@ -76,12 +76,12 @@ reviews:
       artifact: internal/dictionary/dictionary.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:88088234323960002f612bb6277ca9b7d8926997620b1d1e39a1de8ef07863f6
       approval_fingerprint: sha256:370c9bdc6cbe0aa396c481c36637fa0c44ba5c6f8f8e5e527f2b263f650ba18f
-      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:bffa47796467428ca999afa9608968d7eb4da6516d799a11c9c2b58d272289f3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-005
       artifact: internal/report/report.go
       decision: no-authored-change
@@ -96,22 +96,22 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:6628a651a4e33b1a6b865c98b9127ce072eb876d6f7fe27f0dba776c67fa0c0f
       approval_fingerprint: sha256:1d1bd820ceb65f6c32617102ee82fd14fd7aef3101148fc3f256f77e875d96fe
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-006
       artifact: cmd/ste/main.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: DEFECT-1 markup fix (emphasis removal reordered before marker detection) matches SW-REQ-011 intent and carries a property-test regression net; version stamp in main.go is release bookkeeping, no behavior change.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:6628a651a4e33b1a6b865c98b9127ce072eb876d6f7fe27f0dba776c67fa0c0f
       approval_fingerprint: sha256:1d1bd820ceb65f6c32617102ee82fd14fd7aef3101148fc3f256f77e875d96fe
-      artifact_fingerprint: sha256:94ef747e53c3fb7615202e3bdb0f7aa9b54d824035ceb55cc79920f9d91289a6
-      reviewed_at: "2026-08-26T16:09:43Z"
+      artifact_fingerprint: sha256:7fcc3edb85611c24c8814b5d64073f0a4fb7dd715e2906798b521cbc2602bfb2
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-007
       artifact: internal/report/report.go
       decision: no-authored-change
@@ -136,12 +136,12 @@ reviews:
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
       approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
-      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-009
       artifact: internal/rules/passive_voice.go
       decision: no-authored-change
@@ -276,22 +276,22 @@ reviews:
       artifact: internal/dictionary/dictionary.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:58f0a090cd4a00f579db6e7abecbff20a19e3a99481549fe75b504900ef63738
       approval_fingerprint: sha256:bbfc367e0d18df588fcd43dd7ea08bf82500ef7e9fddc5841c2f9143ccb353dd
-      artifact_fingerprint: sha256:c0cd3296e86defca0661e0ff790dc1bd32c92ff4a654ceddf0bc209a224fa145
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:bffa47796467428ca999afa9608968d7eb4da6516d799a11c9c2b58d272289f3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-024
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:beef27ab4e8ee297cecb875a4c669922ffb4aa6450c80e68d1dbc929780fe73f
       approval_fingerprint: sha256:04a7d1cdd7da2f65c71f1fbf40899417292130c388705f06b836183c8d256d3b
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-025
       artifact: internal/rules/approved_words.go
       decision: no-authored-change
@@ -326,62 +326,92 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:7de80b23f61376ece47be70be3c7ce5f1c9fbe063bfe1b0cae37d8bb6930e68f
       approval_fingerprint: sha256:79eb890180d5be667ac7b0a773171d452b0f967bf5c468b80caa83af58304c4d
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-028
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:9a2e79f77e1c649eacc1a5cee3d84ef9df36e239fd7c5d411b1d36b471015ddf
       approval_fingerprint: sha256:c3aa310cbabd04094fe144df4be026feb2258d393dd5d78863e5acc259b53a87
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SW-REQ-029
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:c98626165f630c48a05e5fb9533397e76eb68aec6b22a997d5a28532b198fde3
       approval_fingerprint: sha256:a0b77c8c0bd09d7ef4a16fc0f7e59276be5aa3e5cb953c75e74f53e7ab75c01f
-      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
+      reviewed_at: "2026-08-27T06:35:12Z"
+    - requirement: SW-REQ-030
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      base: origin/main
+      requirement_fingerprint: sha256:45263d622c9ba3b6a1719b59845333cca08cdba8714d903b4041ecd56c3a3cdf
+      approval_fingerprint: sha256:d679dd2a3496537e092c6f7f767e7acde40455a148fd7194ce4b4fed3c3bde43
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T07:56:10Z"
+    - requirement: SW-REQ-031
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      base: origin/main
+      requirement_fingerprint: sha256:a23643a26a6f52bcbcfe323cc3a64c7e475ca44b020cf040fd772a0ec6850ff6
+      approval_fingerprint: sha256:852473d6bafbd2c5c9a9066307449dac7ef986ae196c71ebaa25b1f7c0875a29
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T07:56:10Z"
+    - requirement: SW-REQ-032
+      artifact: cmd/ste/check.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      base: origin/main
+      requirement_fingerprint: sha256:2053522d4fe141b0e6ff5fbd5b7b90b6a56eb01375f35833e175d261eb53625a
+      approval_fingerprint: sha256:a49af32bff5f00e65a5a39a4af80a97408e854a023df458217e7d18008e897eb
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T07:56:10Z"
     - requirement: SYS-REQ-001
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: SYS-REQ-001 FRETish narrowed to the coarse system-level guarantee (location + file path); line/column and 1-based refinements remain owned by SW-REQ-027. No code change accompanied the spec amendment.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:cdbef9bdd0c96951535abca7196b7a984cafc183921bf1a23acb41f03de1de97
       approval_fingerprint: sha256:35cf65ea085d5b72ee95d51fee6de9e9d18f337a9ce11acde4968152e3effffa
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T12:17:47Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SYS-REQ-002
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: SYS-REQ-001/002 FRETish strengthened to formalize location and exit-code outputs already guaranteed by the implementation and witnessed on TestExitClean/TestExitFindings; no code change accompanied the spec amendment, implementation intent remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:09779849bd61ba93f612e0aca9314184b8a2fb4763c776ec22275af0064815cf
       approval_fingerprint: sha256:ee84103c560a66bb1b0f58495633cc62d083543b1d65e5234b0ab3bce083010f
-      artifact_fingerprint: sha256:83e17a9d57ba20c3bd5a52392e01865784ad4426f2125113eee80933d1a506e5
-      reviewed_at: "2026-08-26T11:44:46Z"
+      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SYS-REQ-004
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
       base: origin/main
       requirement_fingerprint: sha256:d198029ce1d5c2ab40a5c28b68a850db5c0754d60f6b0c384172fa501fbf0b4e
       approval_fingerprint: sha256:9b15b843ef7f7ff071aa24a203ab1db446620f86538a23b0d07938d1e978d4ea
-      artifact_fingerprint: sha256:5ec2bf84d9ef8b3603994b4d9870dfad22373c37c753a73be53ff55927e5b1f6
-      reviewed_at: "2026-08-26T11:18:08Z"
+      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
+      reviewed_at: "2026-08-27T06:35:12Z"
     - requirement: SYS-REQ-005
       artifact: internal/rules/rules.go
       decision: no-authored-change

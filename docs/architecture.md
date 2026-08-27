@@ -40,9 +40,10 @@ exit codes are stable. Error messages name the next action.
 Run `ste rules` for the live catalog. Rules that decide from the dictionary
 emit errors. Rules that use a heuristic emit warnings.
 
-## Dictionary license
+## Dictionary data
 
-ASD licenses the official ASD-STE100 dictionary. This project does not ship
-it. Users supply a licensed dictionary in the ste-dictionary/v1 format. A
-starter dictionary ships for demos and tests. It holds common approved words.
-It is not the official dictionary.
+An ASD-STE100 Issue 9 dictionary ships with the CLI and needs no flag.
+`THIRD_PARTY_NOTICES.md` names the source and the terms for the data. Users
+can supply a dictionary file in the ste-dictionary/v1 format. A sample
+dictionary ships for demos and tests. It holds common approved words. It is
+not the Issue 9 dictionary.

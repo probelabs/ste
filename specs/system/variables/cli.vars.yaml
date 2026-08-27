@@ -34,6 +34,18 @@ variables:
       type: bool
       direction: output
       description: Each reported finding carries its file path
+    - name: embedded_dictionary_default
+      type: bool
+      direction: output
+      description: The embedded Issue 9 dictionary is the default dictionary
+    - name: dictionary_override_supported
+      type: bool
+      direction: output
+      description: A user dictionary file overrides the embedded one
+    - name: dictionary_disable_supported
+      type: bool
+      direction: output
+      description: A flag disables the dictionary-based rules
 independence:
     declared: true
     reason: Requirements govern distinct CLI behaviors (output routing, exit codes, config discovery, API discipline) with no shared state; each pair constrains disjoint variables by design.

@@ -131,33 +131,33 @@ func TestCheckDictionaryLoadError(t *testing.T) {
 
 func TestCheckNoDictionaryNoteOnTextFormat(t *testing.T) {
 	src := writeFile(t, "doc.md", "Remove the valve.\n")
-	_, stderr, err := execCheck(t, src, "--format", "text", "--no-config")
+	_, stderr, err := execCheck(t, src, "--format", "text", "--no-config", "--no-dictionary")
 	if err != nil {
 		t.Fatalf("clean run: %v", err)
 	}
-	if !strings.Contains(stderr, "no dictionary given") {
-		t.Errorf("stderr must note the missing dictionary: %q", stderr)
+	if !strings.Contains(stderr, "dictionary disabled") {
+		t.Errorf("stderr must note the disabled dictionary: %q", stderr)
 	}
 }
 
 func TestCheckNoDictionarySilentOnPrettyFormat(t *testing.T) {
 	src := writeFile(t, "doc.md", "Remove the valve.\n")
-	_, stderr, err := execCheck(t, src, "--format", "pretty", "--no-config")
+	_, stderr, err := execCheck(t, src, "--format", "pretty", "--no-config", "--no-dictionary")
 	if err != nil {
 		t.Fatalf("clean run: %v", err)
 	}
-	if strings.Contains(stderr, "no dictionary given") {
+	if strings.Contains(stderr, "dictionary disabled") {
 		t.Errorf("pretty format must not print the dictionary note: %q", stderr)
 	}
 }
 
 func TestCheckDictionaryWithTextFormatNoNote(t *testing.T) {
-	src := writeFile(t, "doc.md", "Remove the valve.\n")
-	_, stderr, err := execCheck(t, src, "--format", "text", "--no-config", "--sample-dictionary")
+	src := writeFile(t, "doc.md", "Remove the component.\n")
+	_, stderr, err := execCheck(t, src, "--format", "text", "--no-config")
 	if err != nil {
 		t.Fatalf("clean run: %v", err)
 	}
-	if strings.Contains(stderr, "no dictionary given") {
+	if strings.Contains(stderr, "dictionary disabled") {
 		t.Errorf("dictionary present, note must not print: %q", stderr)
 	}
 }
@@ -426,32 +426,64 @@ func TestParseInputMCDC(t *testing.T) {
 
 // --- loadDictionary (check.go:190-208) ---
 
+// Verifies: SW-REQ-028, SW-REQ-030, SW-REQ-031, SW-REQ-032, SYS-REQ-011
 func TestLoadDictionaryMCDC(t *testing.T) {
 	t.Run("sample", func(t *testing.T) {
-		d, err := loadDictionary("", true)
+		d, err := loadDictionary("", true, false)
 		if d == nil || err != nil {
 			t.Errorf("sample: got %v, %v", d, err)
 		}
 	})
-	t.Run("no path", func(t *testing.T) {
-		d, err := loadDictionary("", false)
+	t.Run("no dictionary flag", func(t *testing.T) {
+		// MCDC SW-REQ-030: dictionary_rules_disabled=T, no_dictionary_flag_given=T => TRUE
+		d, err := loadDictionary("", false, true)
 		if d != nil || err != nil {
-			t.Errorf("no path: got %v, %v", d, err)
+			t.Errorf("no dictionary: got %v, %v", d, err)
+		}
+	})
+	t.Run("no dictionary wins over sample", func(t *testing.T) {
+		d, err := loadDictionary("", true, true)
+		if d != nil || err != nil {
+			t.Errorf("no dictionary over sample: got %v, %v", d, err)
+		}
+	})
+	t.Run("default embedded", func(t *testing.T) {
+		// MCDC SW-REQ-030: dictionary_rules_disabled=F, no_dictionary_flag_given=F => TRUE [no-action: this subtest asserts a live dictionary loads, so dictionary rules stay enabled when the flag is absent]
+		// MCDC SW-REQ-031: dictionary_flag_given=F, dictionary_loads_through_public_api=F => TRUE [no-action: this subtest passes no path, so the file-loading branch cannot run; the assertion proves the embedded dictionary answered instead]
+		// MCDC SW-REQ-032: embedded_dictionary_loaded=T => TRUE
+		// MCDC SYS-REQ-011: dictionary_disable_supported=T, dictionary_override_supported=T, embedded_dictionary_default=T => TRUE
+		d, err := loadDictionary("", false, false)
+		if d == nil || err != nil {
+			t.Fatalf("default embedded: got %v, %v", d, err)
+		}
+		if d.Len() < 1800 {
+			t.Errorf("embedded Issue 9 dictionary too small: %d entries", d.Len())
 		}
 	})
 	t.Run("bad file", func(t *testing.T) {
 		p := writeFile(t, "bad.json", "{bad")
-		if _, err := loadDictionary(p, false); err == nil {
+		if _, err := loadDictionary(p, false, false); err == nil {
 			t.Error("bad file: want error")
 		}
 	})
 	t.Run("valid file", func(t *testing.T) {
-		d, err := loadDictionary(sampleDictPath, false)
+		// MCDC SW-REQ-031: dictionary_flag_given=T, dictionary_loads_through_public_api=T => TRUE
+		d, err := loadDictionary(sampleDictPath, false, false)
 		if d == nil || err != nil {
 			t.Errorf("valid file: got %v, %v", d, err)
 		}
 	})
 }
+
+// Violation-row dispositions for the dictionary-resolution requirements. Each
+// names the subtest above that fails if the violation ever becomes reachable.
+//
+//mcdc:ignore:defensive SW-REQ-030: dictionary_rules_disabled=F, no_dictionary_flag_given=T => FALSE -- the no-dictionary-flag subtest fails if --no-dictionary ever returns a live dictionary [reviewed: REVIEW-104]
+//mcdc:ignore:defensive SW-REQ-031: dictionary_flag_given=T, dictionary_loads_through_public_api=F => FALSE -- check.go:215 reaches files only through the exported ste.LoadDictionary; the valid-file subtest fails if that path breaks [reviewed: REVIEW-105]
+//mcdc:ignore:defensive SW-REQ-032: embedded_dictionary_loaded=F => FALSE -- the default-embedded subtest fails if the embedded dictionary ever stops loading [reviewed: REVIEW-108]
+//mcdc:ignore:defensive SYS-REQ-011: dictionary_disable_supported=F, dictionary_override_supported=T, embedded_dictionary_default=T => FALSE -- the no-dictionary-flag subtest fails if the disable path breaks [reviewed: REVIEW-104]
+//mcdc:ignore:defensive SYS-REQ-011: dictionary_disable_supported=T, dictionary_override_supported=F, embedded_dictionary_default=T => FALSE -- the valid-file subtest fails if the override path breaks [reviewed: REVIEW-105]
+//mcdc:ignore:defensive SYS-REQ-011: dictionary_disable_supported=T, dictionary_override_supported=T, embedded_dictionary_default=F => FALSE -- the default-embedded subtest fails if the embedded default breaks [reviewed: REVIEW-108]
 
 // --- readInput (check.go:213-230) ---
 

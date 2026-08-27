@@ -1,0 +1,9 @@
+id: REVIEW-104
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-27T06:58:47Z"
+subject: SW-REQ-030
+decision: approved
+comment: 'FRETish when no_dictionary_flag_given cli shall satisfy dictionary_rules_disabled models the noDict branch at check.go:196 exactly: the flag short-circuits to a nil dictionary before the sample and default branches, and rules.go:68 skips dictionary rules on a nil dict. No silent precondition: noDict wins over every other flag, which TestLoadDictionaryMCDC/no_dictionary_wins_over_sample witnesses.'
+citations:
+    - cmd/ste/check.go:196

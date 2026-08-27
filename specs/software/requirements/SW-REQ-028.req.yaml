@@ -41,6 +41,14 @@ verification:
         motivation:
             kind: chg
             ref: CHG-1
+    gaps_reviewed_at: "2026-08-27T07:47:12.976224Z"
+    gaps_reviewed_by: unknown
+    gap_reviews:
+        - check: ambiguity
+          issue_key: ambiguity|cli|SW-REQ-028|SW-REQ-031
+          reviewer: unknown
+          reason: 'SW-REQ-028 constrains API discipline (dictionary access only through exported root API); SW-REQ-031 constrains flag behavior (a user file overrides the embedded default). The shared variable is intentional: the override path is the API-discipline witness.'
+          reviewed_at: "2026-08-27T07:47:12.976224Z"
 history:
     created_by: human:Leonid Bugaev
     created_at: "2026-08-26T06:12:32Z"

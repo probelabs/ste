@@ -18,7 +18,7 @@ import (
 
 func newCheckCmd() *cobra.Command {
 	var format, dictPath, configPath string
-	var useSample, noConfig, forceMarkdown, forcePlain bool
+	var useSample, noDict, noConfig, forceMarkdown, forcePlain bool
 	cmd := &cobra.Command{
 		Use:   "check <file>...",
 		Short: "Check files against ASD-STE100 rules",
@@ -49,12 +49,12 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 				disabled, severityOverrides = cfg.Apply(&opts)
 			}
 
-			dict, err := loadDictionary(dictPath, useSample)
+			dict, err := loadDictionary(dictPath, useSample, noDict)
 			if err != nil {
 				return err
 			}
 			if dict == nil && format == "text" {
-				fmt.Fprintln(os.Stderr, "note: no dictionary given; dictionary-based rules are disabled")
+				fmt.Fprintln(os.Stderr, "note: dictionary disabled; dictionary-based rules are off")
 			}
 			if dict != nil && cfg != nil {
 				dict.AddTechnicalNames(cfg.TechnicalNames)
@@ -114,9 +114,11 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 	}
 	cmd.Flags().StringVar(&format, "format", "pretty", "output format: pretty|text|json|sarif")
 	cmd.Flags().StringVar(&dictPath, "dictionary", os.Getenv("STE_DICTIONARY"),
-		"path to a ste-dictionary/v1 JSON file (default: STE_DICTIONARY)")
+		"path to a ste-dictionary/v1 JSON file (default: embedded Issue 9 dictionary)")
 	cmd.Flags().BoolVar(&useSample, "sample-dictionary", false,
 		"use the embedded sample dictionary (demos and tests only)")
+	cmd.Flags().BoolVar(&noDict, "no-dictionary", false,
+		"disable dictionary-based rules")
 	cmd.Flags().StringVar(&configPath, "config", "", "path to ste.yaml (default: discover upward)")
 	cmd.Flags().BoolVar(&noConfig, "no-config", false, "do not read any ste.yaml")
 	cmd.Flags().BoolVar(&forceMarkdown, "markdown", false, "parse input as markdown")
@@ -186,9 +188,14 @@ func parseInput(path, content string, forceMarkdown, forcePlain bool) *ste.Docum
 	return ste.Parse(content)
 }
 
-// loadDictionary resolves the dictionary from the flag, then the environment.
-// Implements: SW-REQ-028
-func loadDictionary(path string, useSample bool) (*ste.Dictionary, error) {
+// loadDictionary resolves the dictionary: --no-dictionary disables it,
+// --sample-dictionary picks the sample, --dictionary/STE_DICTIONARY picks a
+// file, and the embedded Issue 9 dictionary is the default.
+// Implements: SW-REQ-028, SW-REQ-030, SW-REQ-031, SW-REQ-032
+func loadDictionary(path string, useSample, noDict bool) (*ste.Dictionary, error) {
+	if noDict {
+		return nil, nil
+	}
 	if useSample {
 		d, err := ste.SampleDictionary()
 		//mcdc:ignore:defensive err != nil=T => T -- the sample JSON is embedded at build time; a corrupt embed cannot occur at runtime and dictionary tests pin the bytes [reviewed: REVIEW-72]
@@ -198,7 +205,12 @@ func loadDictionary(path string, useSample bool) (*ste.Dictionary, error) {
 		return d, nil
 	}
 	if path == "" {
-		return nil, nil
+		d, err := ste.FullDictionary()
+		//mcdc:ignore:defensive err != nil=T => T -- the Issue 9 JSON is embedded at build time; a corrupt embed cannot occur at runtime and dictionary tests pin the bytes [reviewed: REVIEW-72]
+		if err != nil {
+			return nil, &cliError{msg: err.Error(), hint: "the embedded dictionary is corrupt; file a bug"}
+		}
+		return d, nil
 	}
 	d, err := ste.LoadDictionary(path)
 	if err != nil {

@@ -126,6 +126,31 @@ func TestSampleLoads(t *testing.T) {
 	}
 }
 
+// TestFullLoads pins the embedded ASD-STE100 Issue 9 dictionary: size, an
+// approved word with inflections, and an unapproved word with alternatives.
+func TestFullLoads(t *testing.T) {
+	d, err := Full()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d.Len() < 1800 {
+		t.Errorf("Issue 9 dictionary too small: %d entries", d.Len())
+	}
+	if !d.Approved("remove") {
+		t.Error("remove must be approved in Issue 9")
+	}
+	if e, ok := d.Lookup("remove"); !ok || len(e.Forms) == 0 {
+		t.Error("approved verb must carry inflections")
+	}
+	if d.Approved("utilize") {
+		t.Error("utilize must be unapproved in Issue 9")
+	}
+	e, ok := d.Lookup("utilize")
+	if !ok || len(e.Alternatives) == 0 {
+		t.Error("unapproved entry must carry alternatives")
+	}
+}
+
 // SW-REQ-004:empty_input:nominal
 func TestLoadEmptyFile(t *testing.T) {
 	p := writeTemp(t, "")

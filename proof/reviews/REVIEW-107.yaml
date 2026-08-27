@@ -1,0 +1,9 @@
+id: REVIEW-107
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-27T07:07:40Z"
+subject: SW-REQ-032
+decision: approved
+comment: 'FRETish cli shall always satisfy embedded_dictionary_loaded holds through the default branch at check.go:207-208: with no flag and no path the CLI loads the embedded Issue 9 dictionary through the exported ste.FullDictionary, backed by the go:embed in internal/dictionary/dictionary.go. The unconditional wording matches the code because the conditional exits sit above this branch. Witnessed by TestLoadDictionaryMCDC/default_embedded and TestFullLoads.'
+citations:
+    - cmd/ste/check.go:207

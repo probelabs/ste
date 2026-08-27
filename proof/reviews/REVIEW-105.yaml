@@ -1,0 +1,9 @@
+id: REVIEW-105
+kind: spec_conformance
+reviewer: human:unknown
+reviewed_at: "2026-08-27T07:00:56Z"
+subject: SW-REQ-031
+decision: approved
+comment: 'FRETish when dictionary_flag_given cli shall satisfy dictionary_loads_through_public_api models the file branch at check.go:215: a non-empty path goes through the exported ste.LoadDictionary, never a private loader. The branch sits after the noDict and sample guards, so an explicit file overrides the embedded default as the description states. Witnessed by TestLoadDictionaryMCDC/valid_file and bad_file.'
+citations:
+    - cmd/ste/check.go:215

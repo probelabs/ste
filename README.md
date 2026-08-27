@@ -4,10 +4,10 @@
 Go library and a CLI. The CLI is AI-native. Each command can emit JSON. The
 exit codes are stable. Error messages name the next action.
 
-> ASD licenses the official ASD-STE100 dictionary. This project does not ship
-> it. Supply your licensed dictionary as a `ste-dictionary/v1` JSON file with
-> `--dictionary` or `STE_DICTIONARY`. A starter dictionary ships for demos and
-> tests. Use `--sample-dictionary` to enable it.
+> An ASD-STE100 Issue 9 dictionary ships with the CLI and needs no flag.
+> `THIRD_PARTY_NOTICES.md` names the source and the terms for the data. Supply your own file with `--dictionary` or `STE_DICTIONARY`. Use
+> `--no-dictionary` to turn the dictionary rules off. A sample dictionary
+> stays for demos and tests: `--sample-dictionary`.
 
 ## Install
 
@@ -63,11 +63,13 @@ emit warnings.
 ## Library
 
 ```go
-dict, _ := ste.LoadDictionary("ste.json")
+dict, _ := ste.FullDictionary() // embedded Issue 9 dictionary
 env := &ste.Env{Dict: dict, Opts: ste.DefaultOptions()}
 v := ste.NewValidator(env, rules.Catalog()...)
 diags := v.Validate(ste.ParseMarkdown("Remove the valve."))
 ```
+
+`ste.LoadDictionary(path)` reads a `ste-dictionary/v1` file.
 
 ## Dictionary format (`ste-dictionary/v1`)
 
@@ -87,7 +89,7 @@ diags := v.Validate(ste.ParseMarkdown("Remove the valve."))
 
 Requirements and verification use [ReqProof](https://github.com/probelabs/reqproof).
 The specs live in `specs/`. The code carries `Implements:` and `Verifies:`
-annotations. `proof audit` is the project health gate: 195 checks, zero
+annotations. `proof audit` is the project health gate: 209 checks, zero
 errors, zero warnings. The tests check the parser, the rules, and the output
 formats.
 

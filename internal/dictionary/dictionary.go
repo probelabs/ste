@@ -1,7 +1,7 @@
 // Package dictionary loads and queries an ASD-STE100 approved-word dictionary
-// in the ste-dictionary/v1 JSON format. The official ASD dictionary is
-// licensed; users supply their own file. A small sample dictionary ships for
-// tests and demos.
+// in the ste-dictionary/v1 JSON format. An ASD-STE100 Issue 9 dictionary is
+// embedded as the default (see THIRD_PARTY_NOTICES.md); users can supply
+// their own file. A small sample dictionary ships for tests and demos.
 package dictionary
 
 import (
@@ -127,19 +127,46 @@ func (d *Dictionary) IsVerb(word string) bool {
 //go:embed sample.json
 var sampleJSON []byte
 
-// Sample returns the embedded sample dictionary.
-func Sample() (*Dictionary, error) {
+// fullJSON is the embedded ASD-STE100 Issue 9 dictionary, converted to
+// ste-dictionary/v1 from the extraction published by
+// github.com/sourdough-bread/asd-ste100-checker. See THIRD_PARTY_NOTICES.md.
+//
+//go:embed ste100.json
+var fullJSON []byte
+
+// loadEmbedded parses an embedded dictionary file.
+func loadEmbedded(data []byte, name string) (*Dictionary, error) {
 	var f fileFormat
-	//mcdc:ignore:defensive err != nil=T => T -- sampleJSON is embedded at build time; a corrupt embed cannot occur at runtime and TestSampleLoads pins the bytes [reviewed: REVIEW-66]
-	if err := json.Unmarshal(sampleJSON, &f); err != nil {
-		return nil, fmt.Errorf("embedded sample dictionary: %w", err)
+	//mcdc:ignore:defensive err != nil=T => T -- the JSON is embedded at build time; a corrupt embed cannot occur at runtime and dictionary tests pin the bytes [reviewed: REVIEW-66]
+	if err := json.Unmarshal(data, &f); err != nil {
+		return nil, fmt.Errorf("embedded %s dictionary: %w", name, err)
 	}
 	d := &Dictionary{entries: make(map[string]Entry, len(f.Entries))}
-	for _, e := range f.Entries {
-		d.entries[strings.ToLower(e.Word)] = e
+	for i, e := range f.Entries {
+		//mcdc:ignore:defensive e.Word == ""=T, e.PartOfSpeech == ""=T => T -- the embedded JSON is validated at conversion time and pinned by TestFullLoads and TestSampleLoads; a bad entry cannot occur at runtime [reviewed: REVIEW-66]
+		if e.Word == "" || e.PartOfSpeech == "" {
+			return nil, fmt.Errorf("embedded %s dictionary: entry %d lacks word or part_of_speech", name, i)
+		}
+		key := strings.ToLower(e.Word)
+		if prev, dup := d.entries[key]; dup {
+			e = mergeEntries(prev, e)
+			d.count--
+		}
+		d.entries[key] = e
 	}
-	d.count = len(f.Entries)
+	d.count = len(d.entries)
 	return d, nil
+}
+
+// Sample returns the embedded sample dictionary.
+func Sample() (*Dictionary, error) {
+	return loadEmbedded(sampleJSON, "sample")
+}
+
+// Full returns the embedded ASD-STE100 Issue 9 dictionary. It is the default
+// dictionary for the CLI.
+func Full() (*Dictionary, error) {
+	return loadEmbedded(fullJSON, "ste100")
 }
 
 // Implements: SW-REQ-023
