@@ -150,6 +150,73 @@ func TestApprovedForm(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormRegularPluralOfApprovedNounOK(t *testing.T) {
+	// STE convention: a regular plural of an approved noun stays
+	// acceptable even when the entry does not list it. Sample dictionary:
+	// "entry" lists only "entrys" and "status" lists no forms.
+	for _, src := range []string{"Update the entries.", "Check the statuses."} {
+		for _, diag := range check(t, ApprovedForm{}, src) {
+			if strings.Contains(diag.Message, "entries") || strings.Contains(diag.Message, "statuses") {
+				t.Fatalf("regular plural of an approved noun must not be flagged: %s: %v", src, diag)
+			}
+		}
+	}
+	// Full Issue-9 dictionary: noun entries carry no plural forms at all,
+	// so every regular noun plural would be flagged without the convention.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	for _, src := range []string{"Compare the values.", "Compare the names.", "Compare the modes."} {
+		for _, diag := range (ApprovedForm{}).Check(ste.Parse(src), env) {
+			if strings.Contains(diag.Message, "values") || strings.Contains(diag.Message, "names") ||
+				strings.Contains(diag.Message, "modes") {
+				t.Fatalf("regular plural of an approved noun must not be flagged: %s: %v", src, diag)
+			}
+		}
+	}
+}
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormVerbFormOfVerbOnlyEntryStillFlagged(t *testing.T) {
+	// "activates" is an unapproved VERB form of "activate" (a verb-only
+	// entry): the noun-plural convention must not extend to it.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	found := false
+	for _, diag := range (ApprovedForm{}).Check(ste.Parse("The parser activates the mode."), env) {
+		if strings.Contains(diag.Message, "activates") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("unapproved verb form must stay flagged, got no diagnostic")
+	}
+}
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormIrregularPluralNotSilentlyApproved(t *testing.T) {
+	// "children" resolves to no entry: acceptance is morphological
+	// (s/es/ies with an approved-noun singular), so the rule must stay
+	// silent about it exactly as before — never manufacture an approval.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	if got := (ApprovedForm{}).Check(ste.Parse("The children update the map."), env); len(got) != 0 {
+		t.Fatalf("irregular plural must stay outside the rule, got %v", got)
+	}
+}
+
 // Verifies: SW-REQ-019
 // MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T => TRUE
 // MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
