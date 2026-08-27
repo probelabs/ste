@@ -1,5 +1,5 @@
 checklist: onboard_v1
-updated_at: "2026-08-27T13:17:35Z"
+updated_at: "2026-08-27T14:59:26Z"
 steps:
     ac-sweep:
         status: confirmed
@@ -10,10 +10,10 @@ steps:
         check_results:
             - id: acceptance_criteria_witnessed
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: acceptance_witness_quality
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     annotations-heavy:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:18Z"
@@ -23,10 +23,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: obligation_witness_grounded
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     coverage:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:56Z"
@@ -54,7 +54,7 @@ steps:
         check_results:
             - id: code_mcdc_measure
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     debt-standing:
         status: confirmed
         confirmed_at: "2026-08-26T11:13:08Z"
@@ -63,10 +63,10 @@ steps:
         check_results:
             - id: known_issues_reviewed
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: waivers_reviewed
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     hazard:
         status: confirmed
         confirmed_at: "2026-08-26T11:09:22Z"
@@ -76,7 +76,7 @@ steps:
         check_results:
             - id: spec_lint_hazard_consequence
               status: info
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     history-mine:
         status: confirmed
         confirmed_at: "2026-08-26T11:11:56Z"
@@ -85,10 +85,10 @@ steps:
         check_results:
             - id: problem_reports_reviewed
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: change_evidence_complete
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     init:
         status: not_applicable
         confirmed_at: "2026-08-24T19:26:05Z"
@@ -118,7 +118,7 @@ steps:
         check_results:
             - id: residual_kill_hygiene
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     skeleton:
         status: not_applicable
         confirmed_at: "2026-08-24T19:32:45Z"
@@ -145,16 +145,16 @@ steps:
         check_results:
             - id: spec_lint_decomposition_adds_refinement
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: spec_lint_formalization_quality
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: solver_modeling_opportunity
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: under_modeled_requirements_clean
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     spec-review-2:
         status: confirmed
         confirmed_at: "2026-08-27T07:58:43Z"
@@ -163,10 +163,10 @@ steps:
         check_results:
             - id: spec_lint_spec_conformance_review_grounded
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: software_formalization_complete
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     surface-matrix:
         status: confirmed
         confirmed_at: "2026-08-26T11:06:51Z"
@@ -182,10 +182,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: orphan_code_clean
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
     variables:
         status: confirmed
         confirmed_at: "2026-08-24T19:42:48Z"
@@ -194,10 +194,10 @@ steps:
         check_results:
             - id: variable_orphans_clean
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: variables_declared
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"
             - id: variable_drift
               status: pass
-              at: "2026-08-27T13:17:28Z"
+              at: "2026-08-27T14:59:18Z"

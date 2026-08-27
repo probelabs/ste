@@ -1,19 +1,44 @@
 # ste: the ASD-STE100 validator
 
-`ste` validates text against ASD-STE100 Simplified Technical English. It is a
-Go library and a CLI. The CLI is AI-native. Each command can emit JSON. The
-exit codes are stable. Error messages name the next action.
+`ste` validates text against ASD-STE100 Simplified Technical English. Two
+forms ship from one spec: a Go CLI and library, and a `Node.js` CLI and
+library with zero `dependencies`. Both are AI-native. Each command can emit
+JSON. The exit codes are stable. Error messages name the next action.
 
-> An ASD-STE100 Issue 9 dictionary ships with the CLI and needs no flag.
+> An ASD-STE100 Issue 9 dictionary ships with each CLI and needs no flag.
 > `THIRD_PARTY_NOTICES.md` names the source and the terms for the data. Supply your own file with `--dictionary` or `STE_DICTIONARY`. Use
 > `--no-dictionary` to turn the dictionary rules off. A sample dictionary
 > stays for demos and tests: `--sample-dictionary`.
 
 ## Install
 
+Go CLI:
+
 ```sh
 go install github.com/probelabs/ste/cmd/ste@latest
 ```
+
+`Node.js` CLI, from npm or from GitHub:
+
+```sh
+npm install -g @probelabs/ste        # from the npm registry
+npm install -g github:probelabs/ste  # from GitHub
+```
+
+Go library:
+
+```go
+import "github.com/probelabs/ste"
+```
+
+`Node.js` library:
+
+```js
+const ste = require("@probelabs/ste");
+```
+
+The `Node.js` form needs `Node.js` version `18` or more. It has no
+`dependencies`.
 
 ## Use
 
@@ -25,6 +50,13 @@ ste check --format text docs/*.md            # one line for each finding
 cat procedure.txt | ste check -              # read from stdin
 ste rules                                    # list the rule catalog
 ste dictionary inspect my-dictionary.json    # validate a dictionary file
+```
+
+The `Node.js` CLI is the same command:
+
+```sh
+node node/bin/ste.js check manual.md
+npx @probelabs/ste check manual.md
 ```
 
 Exit codes: `0` no findings, `1` findings, `2` execution error. Errors on
@@ -62,6 +94,8 @@ emit warnings.
 
 ## Library
 
+Go:
+
 ```go
 dict, _ := ste.FullDictionary() // embedded Issue 9 dictionary
 env := &ste.Env{Dict: dict, Opts: ste.DefaultOptions()}
@@ -69,32 +103,71 @@ v := ste.NewValidator(env, rules.Catalog()...)
 diags := v.Validate(ste.ParseMarkdown("Remove the valve."))
 ```
 
-`ste.LoadDictionary(path)` reads a `ste-dictionary/v1` file.
+`Node.js`:
+
+```js
+const ste = require("@probelabs/ste");
+const { catalog } = require("@probelabs/ste/node/src/rules/rules.js");
+
+const dict = ste.fullDictionary(); // embedded Issue 9 dictionary
+const v = ste.newValidator(
+  { dict, opts: ste.defaultOptions() },
+  ...catalog()
+);
+const diags = v.validate(ste.parseMarkdown("Remove the valve."));
+```
+
+Each library reads a `ste-dictionary/v1` file: `ste.LoadDictionary(path)` in
+Go, `ste.loadDictionary(path)` in `Node.js`.
 
 ## Two forms of one spec
 
 The project holds the same spec in two forms: the Go source in `ste.go`,
 `cmd/ste/`, and `internal/`, and a `Node.js` form in `node/`. Both give the
 same rule catalog, the same message text, the same exit code set, and the
-same output format set.
+same output format set. The embedded dictionary is the same data.
 
-The `node/` form is a [ReqProof](https://github.com/probelabs/reqproof)
-`Mirror`. Eight `Mirror` files in `proof/mirrors/` link each Go
-component to its `node/` `target`. Each `Mirror` keeps the full `verification ledger`
-of the source: the `Implements:` and `Verifies:` annotation text, the
-`MC/DC` `witness` rows, and the `obligation evidence`.
-`proof mirror status` is the `parity` report for each
-`Mirror`, and `proof audit --check mirror_complete` stops a `target` that
-`drops` a `cell` the source holds.
+The `Node.js` form is a [ReqProof](https://github.com/probelabs/reqproof)
+`Mirror` of the Go source, and the release gate holds the `parity`. The next
+section shows how.
+
+## Verification with `proof`
+
+This project uses [ReqProof](https://github.com/probelabs/reqproof) for the
+specs, the verification, and the release gate:
+
+- Keep the specs in `specs/`, in `four-layer` form: stakeholder, system,
+  `software`, and interface requirements. Each requirement carries a formal
+  `FRETish` sentence, not prose alone.
+- Map the code to the requirements with `Implements:` and `Verifies:`
+  annotation text on each `function` and each test.
+- Keep `MC/DC` `witness` rows for the `decision logic` of each requirement.
+  Make each `mcdc:ignore:defensive` row a reviewed item.
+- Map each Go component to its `node/` `target` with one of the eight
+  `Mirror` files in `proof/mirrors/`.
+- Keep the full `verification ledger` of the source in each `Mirror`:
+  `implements`, `verifies`, `obligation evidence`, `MC/DC` `witness`, and
+  `known-issue` `cell` sets.
+- Run `proof audit` as the release gate: 209 checks, zero errors, zero
+  warnings. The gate has `mirror_complete`, so a `target` that `drops` a
+  `cell` the source holds fails the gate.
 
 ```sh
-node node/bin/ste.js check manual.md     # the Node.js CLI
-node --test node/test/*.test.js          # the Node.js test suite
-proof mirror status                      # parity view, all mirrors
+proof status                 # requirement coverage
+proof mirror status          # Go -> Node.js parity, all mirrors
+proof audit --no-cache       # the release gate: 0 errors, 0 warnings
 ```
 
-The `node/` directory has no `dependencies`. It needs `Node.js` version `18` or
-more. The embedded dictionary ships as data in `node/data/`.
+The tool checks its own prose. `scripts/dogfood.sh` runs `ste` on this
+`README`, the architecture document, and the specs with the sample
+dictionary, and the run must stay clean.
+
+```sh
+go test ./...                      # Go test suite
+node --test node/test/*.test.js    # Node.js test suite
+proof validate
+./scripts/dogfood.sh
+```
 
 ## Dictionary format (`ste-dictionary/v1`)
 
@@ -110,22 +183,6 @@ more. The embedded dictionary ships as data in `node/data/`.
 }
 ```
 
-## Development
-
-Requirements and verification use [ReqProof](https://github.com/probelabs/reqproof).
-The specs live in `specs/`. The code carries `Implements:` and `Verifies:`
-annotations. `proof audit` is the project health gate: 209 checks, zero
-errors, zero warnings. The tests check the parser, the rules, and the output
-formats.
-
-```sh
-go test ./...
-node --test node/test/*.test.js
-proof validate
-proof status
-proof mirror status
-./scripts/dogfood.sh   # the tool checks its own docs and specs
-```
 ## License
 
 MIT. ASD-STE100 is a specification of ASD. This project has no affiliation

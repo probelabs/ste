@@ -1,20 +1,20 @@
 {
   "name": "@probelabs/ste",
   "version": "1.2.0",
-  "description": "ASD-STE100 Simplified Technical English validator — Node.js port of the ste CLI and library",
+  "description": "ASD-STE100 Simplified Technical English validator — CLI and library, Node.js port of the Go implementation",
   "license": "MIT",
   "type": "commonjs",
-  "main": "src/index.js",
+  "main": "node/src/index.js",
   "bin": {
-    "ste": "bin/ste.js"
+    "ste": "node/bin/ste.js"
   },
   "files": [
-    "bin/",
-    "src/",
-    "data/"
+    "node/bin/",
+    "node/src/",
+    "node/data/"
   ],
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test node/test/*.test.js"
   },
   "engines": {
     "node": ">=18"

@@ -44,6 +44,12 @@ technical_names:
   - workflow's
   - pre-1.0
   - Issue
+  - Node.js
+  - Node
+  - npm
+  - npx
+  - JavaScript
+  - CommonJS
 rules:
   disable: []
   severity: {}
