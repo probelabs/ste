@@ -71,6 +71,31 @@ diags := v.Validate(ste.ParseMarkdown("Remove the valve."))
 
 `ste.LoadDictionary(path)` reads a `ste-dictionary/v1` file.
 
+## Two forms of one spec
+
+The project holds the same spec in two forms: the Go source in `ste.go`,
+`cmd/ste/`, and `internal/`, and a `Node.js` form in `node/`. Both give the
+same rule catalog, the same message text, the same exit code set, and the
+same output format set.
+
+The `node/` form is a [ReqProof](https://github.com/probelabs/reqproof)
+`Mirror`. Eight `Mirror` files in `proof/mirrors/` link each Go
+component to its `node/` `target`. Each `Mirror` keeps the full `verification ledger`
+of the source: the `Implements:` and `Verifies:` annotation text, the
+`MC/DC` `witness` rows, and the `obligation evidence`.
+`proof mirror status` is the `parity` report for each
+`Mirror`, and `proof audit --check mirror_complete` stops a `target` that
+`drops` a `cell` the source holds.
+
+```sh
+node node/bin/ste.js check manual.md     # the Node.js CLI
+node --test node/test/*.test.js          # the Node.js test suite
+proof mirror status                      # parity view, all mirrors
+```
+
+The `node/` directory has no `dependencies`. It needs `Node.js` version `18` or
+more. The embedded dictionary ships as data in `node/data/`.
+
 ## Dictionary format (`ste-dictionary/v1`)
 
 ```json
@@ -95,11 +120,12 @@ formats.
 
 ```sh
 go test ./...
+node --test node/test/*.test.js
 proof validate
 proof status
+proof mirror status
 ./scripts/dogfood.sh   # the tool checks its own docs and specs
 ```
-
 ## License
 
 MIT. ASD-STE100 is a specification of ASD. This project has no affiliation

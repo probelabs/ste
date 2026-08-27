@@ -1,0 +1,27 @@
+schema_version: 1
+id: MIR-6
+title: 'rules engine: Go -> Node.js'
+status: in_progress
+authority: source
+source:
+    paths:
+        - internal/rules/
+    name: Go
+    language: go
+target:
+    paths:
+        - node/src/rules/
+        - node/test/rules.test.js
+    name: Node.js
+    language: javascript
+requirements:
+    mode: auto
+tracking: ste-node-port
+lifecycle:
+    created_at: "2026-08-27T10:26:54Z"
+    change_history:
+        - date: "2026-08-27T10:26:54Z"
+          from: ""
+          to: in_progress
+          reason: created via `proof mirror add`
+          changed_by: human:Leonid Bugaev

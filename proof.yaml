@@ -60,6 +60,9 @@ project:
             go:
                 language: go
                 command: go test -coverprofile=../cover.out -coverpkg=./... ./...
+            node:
+                language: javascript
+                command: node --test node/test/*.test.js
     verification_scope:
         include:
             - '**'

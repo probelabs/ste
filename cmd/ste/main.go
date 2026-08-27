@@ -11,7 +11,7 @@ import (
 )
 
 // version is set with -ldflags "-X main.version=...".
-var version = "1.1.0"
+var version = "1.2.0"
 
 // Exit codes are the machine contract. Do not change them lightly.
 const (

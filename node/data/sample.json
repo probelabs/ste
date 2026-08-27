@@ -1,0 +1,3653 @@
+{
+  "schema": "ste-dictionary/v1",
+  "note": "Starter dictionary: an unofficial subset of common approved words for demos, tests, and bootstrapping. It is NOT the licensed ASD-STE100 dictionary.",
+  "entries": [
+    {
+      "word": "a",
+      "part_of_speech": "article",
+      "approved": true
+    },
+    {
+      "word": "abbreviation",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "abbreviations"
+      ]
+    },
+    {
+      "word": "about",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "above",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "accept",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "accepts",
+        "accepted"
+      ]
+    },
+    {
+      "word": "across",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "action",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "actions"
+      ]
+    },
+    {
+      "word": "active",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "add",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "adds",
+        "added"
+      ]
+    },
+    {
+      "word": "affiliate",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "affiliation",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "affiliations"
+      ]
+    },
+    {
+      "word": "after",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "again",
+      "part_of_speech": "preposition/adverb",
+      "approved": true
+    },
+    {
+      "word": "against",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "agent",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "agents"
+      ]
+    },
+    {
+      "word": "all",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "alone",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "along",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "also",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "alternative",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "alternatives"
+      ]
+    },
+    {
+      "word": "although",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "always",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "am",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "among",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "an",
+      "part_of_speech": "article",
+      "approved": true
+    },
+    {
+      "word": "and",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "annotation",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "annotations"
+      ]
+    },
+    {
+      "word": "any",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "apply",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "applies",
+        "applied"
+      ]
+    },
+    {
+      "word": "approved",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "architecture",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "architectures"
+      ]
+    },
+    {
+      "word": "archive",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "archives"
+      ]
+    },
+    {
+      "word": "are",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "around",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "artefact",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "artefacts"
+      ]
+    },
+    {
+      "word": "artifact",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "artifacts"
+      ]
+    },
+    {
+      "word": "as",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "at",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "audit",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "audits"
+      ]
+    },
+    {
+      "word": "automatically",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "available",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "aware",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "baseline",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "baselines"
+      ]
+    },
+    {
+      "word": "basis",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "basiss"
+      ]
+    },
+    {
+      "word": "be",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "because",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "become",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "becomes"
+      ]
+    },
+    {
+      "word": "been",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "before",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "behavior",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "behaviors"
+      ]
+    },
+    {
+      "word": "behaviour",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "behaviours"
+      ]
+    },
+    {
+      "word": "behind",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "being",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "below",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "between",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "beyond",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "boolean",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "booleans"
+      ]
+    },
+    {
+      "word": "both",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "boundary",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "boundarys"
+      ]
+    },
+    {
+      "word": "break",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "breaks",
+        "breakd"
+      ]
+    },
+    {
+      "word": "breaks",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "broken",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "build",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "builds",
+        "built"
+      ]
+    },
+    {
+      "word": "but",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "button",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "buttons"
+      ]
+    },
+    {
+      "word": "by",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "call",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "calls",
+        "called"
+      ]
+    },
+    {
+      "word": "can",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "cannot",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "carefully",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "carry",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "carries",
+        "carried"
+      ]
+    },
+    {
+      "word": "catalog",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "catalogs"
+      ]
+    },
+    {
+      "word": "cause",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "causes",
+        "caused"
+      ]
+    },
+    {
+      "word": "change",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "changes",
+        "changed"
+      ]
+    },
+    {
+      "word": "check",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "checked",
+        "checks"
+      ]
+    },
+    {
+      "word": "checker",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "checkers"
+      ]
+    },
+    {
+      "word": "clean",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "close",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "closes",
+        "closed"
+      ]
+    },
+    {
+      "word": "closed",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "cluster",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "clusters"
+      ]
+    },
+    {
+      "word": "code",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "codes"
+      ]
+    },
+    {
+      "word": "colon",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "colons"
+      ]
+    },
+    {
+      "word": "column",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "columns"
+      ]
+    },
+    {
+      "word": "come",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "comes"
+      ]
+    },
+    {
+      "word": "comma",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "commas"
+      ]
+    },
+    {
+      "word": "command",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "commands"
+      ]
+    },
+    {
+      "word": "comment",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "comments"
+      ]
+    },
+    {
+      "word": "common",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "compliant",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "component",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "components"
+      ]
+    },
+    {
+      "word": "config",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "configs"
+      ]
+    },
+    {
+      "word": "configuration",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "configurations"
+      ]
+    },
+    {
+      "word": "consecutive",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "consume",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "consumes",
+        "consumed"
+      ]
+    },
+    {
+      "word": "consumer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "consumers"
+      ]
+    },
+    {
+      "word": "contain",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "contains",
+        "contained"
+      ]
+    },
+    {
+      "word": "continue",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "continues",
+        "continued"
+      ]
+    },
+    {
+      "word": "contract",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "contracts"
+      ]
+    },
+    {
+      "word": "correct",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "correctly",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "cost",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "costs"
+      ]
+    },
+    {
+      "word": "could",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "can"
+      ]
+    },
+    {
+      "word": "count",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "counts",
+        "counted"
+      ]
+    },
+    {
+      "word": "counted",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "cover",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "covers",
+        "covered"
+      ]
+    },
+    {
+      "word": "criterion",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "criterions"
+      ]
+    },
+    {
+      "word": "cross-component",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "current",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "data",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "datas"
+      ]
+    },
+    {
+      "word": "decide",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "decides",
+        "decided"
+      ]
+    },
+    {
+      "word": "declare",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "declares",
+        "declared"
+      ]
+    },
+    {
+      "word": "decrease",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "decreases",
+        "decreased"
+      ]
+    },
+    {
+      "word": "demo",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "demos"
+      ]
+    },
+    {
+      "word": "descriptive",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "detect",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "detects",
+        "detected"
+      ]
+    },
+    {
+      "word": "detection",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "detections"
+      ]
+    },
+    {
+      "word": "deterministic",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "developer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "developers"
+      ]
+    },
+    {
+      "word": "development",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "developments"
+      ]
+    },
+    {
+      "word": "diagnostic",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "diagnostics"
+      ]
+    },
+    {
+      "word": "dictionary",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "dictionarys"
+      ]
+    },
+    {
+      "word": "did",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "different",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "directly",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "directory",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "directorys"
+      ]
+    },
+    {
+      "word": "disable",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "disables",
+        "disabled"
+      ]
+    },
+    {
+      "word": "discovery",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "discoverys"
+      ]
+    },
+    {
+      "word": "do",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "does",
+        "did"
+      ]
+    },
+    {
+      "word": "document",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "documents"
+      ]
+    },
+    {
+      "word": "documentation",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "documentations"
+      ]
+    },
+    {
+      "word": "does",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "down",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "during",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "e.g.",
+      "part_of_speech": "adverb",
+      "approved": false,
+      "abbreviation": true,
+      "alternatives": [
+        "for example"
+      ]
+    },
+    {
+      "word": "each",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "early",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "eight",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "else",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "embed",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "embeds",
+        "embedd"
+      ]
+    },
+    {
+      "word": "embedded",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "embedding",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "embeddings"
+      ]
+    },
+    {
+      "word": "emit",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "emits",
+        "emitted"
+      ]
+    },
+    {
+      "word": "empty",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "enable",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "enables",
+        "enabled"
+      ]
+    },
+    {
+      "word": "end",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "ends"
+      ]
+    },
+    {
+      "word": "endorse",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "endorses",
+        "endorsed"
+      ]
+    },
+    {
+      "word": "engine",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "engines"
+      ]
+    },
+    {
+      "word": "engineer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "engineers"
+      ]
+    },
+    {
+      "word": "english",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "englishs"
+      ]
+    },
+    {
+      "word": "entry",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "entrys"
+      ]
+    },
+    {
+      "word": "environment",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "environments"
+      ]
+    },
+    {
+      "word": "error",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "errors"
+      ]
+    },
+    {
+      "word": "every",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "examine",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "examines",
+        "examined"
+      ]
+    },
+    {
+      "word": "example",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "examples"
+      ]
+    },
+    {
+      "word": "execute",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "executes",
+        "executed"
+      ]
+    },
+    {
+      "word": "execution",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "executions"
+      ]
+    },
+    {
+      "word": "exit",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "exits"
+      ]
+    },
+    {
+      "word": "extend",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "extends",
+        "extended"
+      ]
+    },
+    {
+      "word": "external",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "fail",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "fails",
+        "failed"
+      ]
+    },
+    {
+      "word": "fallback",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "fallbacks"
+      ]
+    },
+    {
+      "word": "false",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "fence",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "fences"
+      ]
+    },
+    {
+      "word": "few",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "fewer",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "file",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "files"
+      ]
+    },
+    {
+      "word": "find",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "finds",
+        "found"
+      ]
+    },
+    {
+      "word": "finding",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "findings"
+      ]
+    },
+    {
+      "word": "fine",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "first",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "five",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "fix",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "fixes",
+        "fixed"
+      ]
+    },
+    {
+      "word": "flag",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "flagged",
+        "flags"
+      ]
+    },
+    {
+      "word": "flow",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "flows"
+      ]
+    },
+    {
+      "word": "follow",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "follows",
+        "followed"
+      ]
+    },
+    {
+      "word": "for",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "form",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "forms"
+      ]
+    },
+    {
+      "word": "formal",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "format",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "formats"
+      ]
+    },
+    {
+      "word": "four",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "from",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "front",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "fronts"
+      ]
+    },
+    {
+      "word": "full",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "gate",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "gated",
+        "gates"
+      ]
+    },
+    {
+      "word": "genuinely",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "get",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "gets"
+      ]
+    },
+    {
+      "word": "give",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "gives",
+        "given"
+      ]
+    },
+    {
+      "word": "go",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "goes",
+        "gone"
+      ]
+    },
+    {
+      "word": "green",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "group",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "groups"
+      ]
+    },
+    {
+      "word": "had",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "has",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "have",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "has",
+        "had"
+      ]
+    },
+    {
+      "word": "he",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "heading",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "headings"
+      ]
+    },
+    {
+      "word": "health",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "healths"
+      ]
+    },
+    {
+      "word": "her",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "here",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "heuristic",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "hint",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "hints"
+      ]
+    },
+    {
+      "word": "his",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "hold",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "holds"
+      ]
+    },
+    {
+      "word": "holds",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "honest",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "how",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "human",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "hyphen",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "hyphens"
+      ]
+    },
+    {
+      "word": "i",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "i.e.",
+      "part_of_speech": "adverb",
+      "approved": false,
+      "abbreviation": true,
+      "alternatives": [
+        "that is"
+      ]
+    },
+    {
+      "word": "id",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "ids"
+      ]
+    },
+    {
+      "word": "if",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "ignore",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "ignores",
+        "ignored"
+      ]
+    },
+    {
+      "word": "impossible",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "in",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "include",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "includes",
+        "included"
+      ]
+    },
+    {
+      "word": "incorrect",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "incorrectly",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "increase",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "increases",
+        "increased"
+      ]
+    },
+    {
+      "word": "ingest",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "ingests",
+        "ingested"
+      ]
+    },
+    {
+      "word": "inline",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "input",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "inputs"
+      ]
+    },
+    {
+      "word": "install",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "installs",
+        "installed"
+      ]
+    },
+    {
+      "word": "instruction",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "instructions"
+      ]
+    },
+    {
+      "word": "integer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "integers"
+      ]
+    },
+    {
+      "word": "interface",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "interfaces"
+      ]
+    },
+    {
+      "word": "internal",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "into",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "invalid",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "is",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "it",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "item",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "items"
+      ]
+    },
+    {
+      "word": "its",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "job",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "jobs"
+      ]
+    },
+    {
+      "word": "keep",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "keeps"
+      ]
+    },
+    {
+      "word": "key",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "keys"
+      ]
+    },
+    {
+      "word": "know",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "knows",
+        "known"
+      ]
+    },
+    {
+      "word": "known",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "large",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "last",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "late",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "least",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "leave",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "leaves",
+        "left"
+      ]
+    },
+    {
+      "word": "less",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "let",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "letter",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "letters"
+      ]
+    },
+    {
+      "word": "letters",
+      "part_of_speech": "noun",
+      "approved": true
+    },
+    {
+      "word": "level",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "levels"
+      ]
+    },
+    {
+      "word": "leverage",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "use"
+      ],
+      "note": "Use USE."
+    },
+    {
+      "word": "library",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "librarys"
+      ]
+    },
+    {
+      "word": "license",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "licenses"
+      ]
+    },
+    {
+      "word": "licensed",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "limit",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "limits"
+      ]
+    },
+    {
+      "word": "line",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "lines"
+      ]
+    },
+    {
+      "word": "link",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "links"
+      ]
+    },
+    {
+      "word": "list",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "listed",
+        "lists"
+      ]
+    },
+    {
+      "word": "live",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "load",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "loads",
+        "loaded"
+      ]
+    },
+    {
+      "word": "local",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "location",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "locations"
+      ]
+    },
+    {
+      "word": "long",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "look",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "looks"
+      ]
+    },
+    {
+      "word": "lower",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "lowers",
+        "lowered"
+      ]
+    },
+    {
+      "word": "machine",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "maintainer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "maintainers"
+      ]
+    },
+    {
+      "word": "major",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "make",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "makes",
+        "made"
+      ]
+    },
+    {
+      "word": "malformed",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "manually",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "many",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "map",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "maps",
+        "mapped"
+      ]
+    },
+    {
+      "word": "mark",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "marks",
+        "marked"
+      ]
+    },
+    {
+      "word": "marker",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "markers"
+      ]
+    },
+    {
+      "word": "may",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "meaning",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "meanings"
+      ]
+    },
+    {
+      "word": "merge",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "merges",
+        "merged"
+      ]
+    },
+    {
+      "word": "message",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "messages"
+      ]
+    },
+    {
+      "word": "might",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "may"
+      ]
+    },
+    {
+      "word": "minor",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "mode",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "modes"
+      ]
+    },
+    {
+      "word": "modification",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "modifications"
+      ]
+    },
+    {
+      "word": "module",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "modules"
+      ]
+    },
+    {
+      "word": "more",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "most",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "move",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "moves",
+        "moved"
+      ]
+    },
+    {
+      "word": "much",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "multiple",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "must",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "my",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "name",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "named",
+        "names"
+      ]
+    },
+    {
+      "word": "native",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "near",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "necessary",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "need",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "needed",
+        "needs"
+      ]
+    },
+    {
+      "word": "never",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "new",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "next",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "nine",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "no",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "non-compliant",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "none",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "not",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "note",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "notes"
+      ]
+    },
+    {
+      "word": "noun",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "nouns"
+      ]
+    },
+    {
+      "word": "now",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "number",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "numbers"
+      ]
+    },
+    {
+      "word": "numeral",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "numerals"
+      ]
+    },
+    {
+      "word": "obey",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "obeys",
+        "obeyed"
+      ]
+    },
+    {
+      "word": "occur",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "occurs",
+        "occurred"
+      ]
+    },
+    {
+      "word": "of",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "off",
+      "part_of_speech": "preposition/adverb",
+      "approved": true
+    },
+    {
+      "word": "official",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "often",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "old",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "on",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "once",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "one",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "only",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "onto",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "open",
+      "part_of_speech": "verb/adjective",
+      "approved": true,
+      "forms": [
+        "opened",
+        "opens"
+      ]
+    },
+    {
+      "word": "operate",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "operates",
+        "operated"
+      ]
+    },
+    {
+      "word": "operator",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "operators"
+      ]
+    },
+    {
+      "word": "option",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "options"
+      ]
+    },
+    {
+      "word": "or",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "ought",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
+      ]
+    },
+    {
+      "word": "our",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "out",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "outcome",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "outcomes"
+      ]
+    },
+    {
+      "word": "output",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "outputs"
+      ]
+    },
+    {
+      "word": "over",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "overlay",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "overlays"
+      ]
+    },
+    {
+      "word": "override",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "overrides",
+        "overridden"
+      ]
+    },
+    {
+      "word": "own",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "package",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "packages"
+      ]
+    },
+    {
+      "word": "paragraph",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "paragraphs"
+      ]
+    },
+    {
+      "word": "parse",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "parses",
+        "parsed"
+      ]
+    },
+    {
+      "word": "parser",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "parsers"
+      ]
+    },
+    {
+      "word": "part",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "parts"
+      ]
+    },
+    {
+      "word": "pass",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "passes",
+        "passed"
+      ]
+    },
+    {
+      "word": "passive",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "path",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "paths"
+      ]
+    },
+    {
+      "word": "per",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "period",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "periods"
+      ]
+    },
+    {
+      "word": "permit",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "permits",
+        "permitted"
+      ]
+    },
+    {
+      "word": "persona",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "personas"
+      ]
+    },
+    {
+      "word": "pipeline",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "pipelines"
+      ]
+    },
+    {
+      "word": "plain",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "point",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "points"
+      ]
+    },
+    {
+      "word": "possible",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "power",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "powers"
+      ]
+    },
+    {
+      "word": "press",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "presses",
+        "pressed"
+      ]
+    },
+    {
+      "word": "pressure",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "pressures"
+      ]
+    },
+    {
+      "word": "prevent",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "prevents",
+        "prevented"
+      ]
+    },
+    {
+      "word": "primary",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "private",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "procedure",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "procedures"
+      ]
+    },
+    {
+      "word": "produce",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "produces",
+        "produced"
+      ]
+    },
+    {
+      "word": "project",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "projects"
+      ]
+    },
+    {
+      "word": "prose",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "proses"
+      ]
+    },
+    {
+      "word": "public",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "push",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "pushes",
+        "pushed"
+      ]
+    },
+    {
+      "word": "put",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "puts"
+      ]
+    },
+    {
+      "word": "reach",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "reaches",
+        "reached"
+      ]
+    },
+    {
+      "word": "read",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "reads"
+      ]
+    },
+    {
+      "word": "readable",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "real",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "receive",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "receives",
+        "received"
+      ]
+    },
+    {
+      "word": "refer",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "refers",
+        "referred"
+      ]
+    },
+    {
+      "word": "register",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "registers",
+        "registered"
+      ]
+    },
+    {
+      "word": "registration",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "registrations"
+      ]
+    },
+    {
+      "word": "reject",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "rejects",
+        "rejected"
+      ]
+    },
+    {
+      "word": "release",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "released",
+        "releases"
+      ]
+    },
+    {
+      "word": "remain",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "remains",
+        "remained"
+      ]
+    },
+    {
+      "word": "remote",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "remove",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "removes",
+        "removed"
+      ]
+    },
+    {
+      "word": "render",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "renders"
+      ]
+    },
+    {
+      "word": "report",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "reports",
+        "reported"
+      ]
+    },
+    {
+      "word": "require",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "requires",
+        "required"
+      ]
+    },
+    {
+      "word": "requirement",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "requirements"
+      ]
+    },
+    {
+      "word": "responsibility",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "responsibilitys"
+      ]
+    },
+    {
+      "word": "result",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "results"
+      ]
+    },
+    {
+      "word": "return",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "returns",
+        "returned"
+      ]
+    },
+    {
+      "word": "review",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "reviewed",
+        "reviews"
+      ]
+    },
+    {
+      "word": "row",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "rows"
+      ]
+    },
+    {
+      "word": "rule",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "rules"
+      ]
+    },
+    {
+      "word": "run",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "runs"
+      ]
+    },
+    {
+      "word": "safe",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "same",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "sample",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "samples"
+      ]
+    },
+    {
+      "word": "say",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "says",
+        "said"
+      ]
+    },
+    {
+      "word": "scanning",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "scannings"
+      ]
+    },
+    {
+      "word": "schema",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "schemas"
+      ]
+    },
+    {
+      "word": "section",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "sections"
+      ]
+    },
+    {
+      "word": "see",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "sees",
+        "seen"
+      ]
+    },
+    {
+      "word": "send",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "sends",
+        "sent"
+      ]
+    },
+    {
+      "word": "sentence",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "sentences"
+      ]
+    },
+    {
+      "word": "serve",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "serves",
+        "served"
+      ]
+    },
+    {
+      "word": "service",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "services"
+      ]
+    },
+    {
+      "word": "set",
+      "part_of_speech": "verb/noun",
+      "approved": true,
+      "forms": [
+        "sets"
+      ]
+    },
+    {
+      "word": "seven",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "severity",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "severitys"
+      ]
+    },
+    {
+      "word": "shall",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
+      ]
+    },
+    {
+      "word": "she",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "ship",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "ships",
+        "shipped"
+      ]
+    },
+    {
+      "word": "short",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "should",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "must"
+      ]
+    },
+    {
+      "word": "show",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "shows",
+        "shown"
+      ]
+    },
+    {
+      "word": "sign",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "signs"
+      ]
+    },
+    {
+      "word": "simplified",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "since",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "single",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "six",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "slowly",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "small",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "so",
+      "part_of_speech": "conjunction/adverb",
+      "approved": true
+    },
+    {
+      "word": "some",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "source",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "sources"
+      ]
+    },
+    {
+      "word": "space",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "spaces"
+      ]
+    },
+    {
+      "word": "spec",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "specs"
+      ]
+    },
+    {
+      "word": "specification",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "specifications"
+      ]
+    },
+    {
+      "word": "speech",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "speechs"
+      ]
+    },
+    {
+      "word": "split",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "splits"
+      ]
+    },
+    {
+      "word": "stable",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "stage",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "stages"
+      ]
+    },
+    {
+      "word": "stakeholder",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "stakeholders"
+      ]
+    },
+    {
+      "word": "standard",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "start",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "starts",
+        "started"
+      ]
+    },
+    {
+      "word": "starter",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "starters"
+      ]
+    },
+    {
+      "word": "status",
+      "part_of_speech": "noun",
+      "approved": true
+    },
+    {
+      "word": "stay",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "stays",
+        "stayed"
+      ]
+    },
+    {
+      "word": "step",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "steps"
+      ]
+    },
+    {
+      "word": "stop",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "stops",
+        "stopped"
+      ]
+    },
+    {
+      "word": "story",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "storys"
+      ]
+    },
+    {
+      "word": "strict",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "string",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "strings"
+      ]
+    },
+    {
+      "word": "structured",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "subset",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "subsets"
+      ]
+    },
+    {
+      "word": "substitute",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "substitutes",
+        "substituted"
+      ]
+    },
+    {
+      "word": "such",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "summary",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "summarys"
+      ]
+    },
+    {
+      "word": "supply",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "supplies",
+        "supplied"
+      ]
+    },
+    {
+      "word": "sure",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "switch",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "switchs"
+      ]
+    },
+    {
+      "word": "system",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "systems"
+      ]
+    },
+    {
+      "word": "table",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "tables"
+      ]
+    },
+    {
+      "word": "take",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "takes",
+        "taken"
+      ]
+    },
+    {
+      "word": "technical",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "tell",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "tells",
+        "told"
+      ]
+    },
+    {
+      "word": "template",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "templates"
+      ]
+    },
+    {
+      "word": "ten",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "term",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "terms"
+      ]
+    },
+    {
+      "word": "terms",
+      "part_of_speech": "noun",
+      "approved": true
+    },
+    {
+      "word": "test",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "tests"
+      ]
+    },
+    {
+      "word": "text",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "texts"
+      ]
+    },
+    {
+      "word": "than",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "that",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "the",
+      "part_of_speech": "article",
+      "approved": true
+    },
+    {
+      "word": "their",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "them",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "then",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "there",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "these",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "they",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "thing",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "things"
+      ]
+    },
+    {
+      "word": "think",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "thinks"
+      ]
+    },
+    {
+      "word": "this",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "those",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "though",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "three",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "through",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "to",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "together",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "token",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "tokens"
+      ]
+    },
+    {
+      "word": "too",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "tool",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "tools"
+      ]
+    },
+    {
+      "word": "toward",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "trace",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "traces"
+      ]
+    },
+    {
+      "word": "treat",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "treats",
+        "treated"
+      ]
+    },
+    {
+      "word": "true",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "try",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "tries",
+        "tried"
+      ]
+    },
+    {
+      "word": "turn",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "turns"
+      ]
+    },
+    {
+      "word": "twice",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "two",
+      "part_of_speech": "number",
+      "approved": true
+    },
+    {
+      "word": "type",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "types"
+      ]
+    },
+    {
+      "word": "unapproved",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "under",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "unit",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "units"
+      ]
+    },
+    {
+      "word": "unknown",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "unless",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "until",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "up",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "upon",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "upward",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "upwards",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "us",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "use",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "uses",
+        "used"
+      ]
+    },
+    {
+      "word": "user",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "users"
+      ]
+    },
+    {
+      "word": "users",
+      "part_of_speech": "noun",
+      "approved": true
+    },
+    {
+      "word": "utilize",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "use"
+      ],
+      "note": "Use USE."
+    },
+    {
+      "word": "valid",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "validate",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "validates",
+        "validated"
+      ]
+    },
+    {
+      "word": "validator",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "validators"
+      ]
+    },
+    {
+      "word": "value",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "values"
+      ]
+    },
+    {
+      "word": "valve",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "valves"
+      ]
+    },
+    {
+      "word": "verb",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "verbs"
+      ]
+    },
+    {
+      "word": "verification",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "verifications"
+      ]
+    },
+    {
+      "word": "version",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "versions"
+      ]
+    },
+    {
+      "word": "very",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "violation",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "violations"
+      ]
+    },
+    {
+      "word": "voice",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "voices"
+      ]
+    },
+    {
+      "word": "warning",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "warnings"
+      ]
+    },
+    {
+      "word": "was",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "we",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "were",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "when",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "where",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "which",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "while",
+      "part_of_speech": "conjunction",
+      "approved": true
+    },
+    {
+      "word": "who",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "why",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "will",
+      "part_of_speech": "verb",
+      "approved": true
+    },
+    {
+      "word": "with",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "within",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "without",
+      "part_of_speech": "preposition",
+      "approved": true
+    },
+    {
+      "word": "word",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "words"
+      ]
+    },
+    {
+      "word": "work",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "works",
+        "worked"
+      ]
+    },
+    {
+      "word": "working",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "would",
+      "part_of_speech": "verb",
+      "approved": false,
+      "alternatives": [
+        "will"
+      ]
+    },
+    {
+      "word": "write",
+      "part_of_speech": "verb",
+      "approved": true,
+      "forms": [
+        "writes",
+        "written"
+      ]
+    },
+    {
+      "word": "writer",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "writers"
+      ]
+    },
+    {
+      "word": "writing",
+      "part_of_speech": "noun",
+      "approved": true,
+      "forms": [
+        "writings"
+      ]
+    },
+    {
+      "word": "yes",
+      "part_of_speech": "adverb",
+      "approved": true
+    },
+    {
+      "word": "you",
+      "part_of_speech": "pronoun",
+      "approved": true
+    },
+    {
+      "word": "your",
+      "part_of_speech": "adjective",
+      "approved": true
+    },
+    {
+      "word": "zero",
+      "part_of_speech": "number",
+      "approved": true
+    }
+  ]
+}

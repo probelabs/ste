@@ -1,0 +1,29 @@
+{
+  "name": "@probelabs/ste",
+  "version": "1.2.0",
+  "description": "ASD-STE100 Simplified Technical English validator — Node.js port of the ste CLI and library",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": {
+    "ste": "bin/ste.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "asd-ste100",
+    "simplified-technical-english",
+    "ste100",
+    "lint",
+    "technical-writing"
+  ]
+}

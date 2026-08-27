@@ -1,0 +1,27 @@
+schema_version: 1
+id: MIR-2
+title: 'markup component: Go -> Node.js'
+status: in_progress
+authority: source
+source:
+    paths:
+        - internal/markup/
+    name: Go
+    language: go
+target:
+    paths:
+        - node/src/markup.js
+        - node/test/markup.test.js
+    name: Node.js
+    language: javascript
+requirements:
+    mode: auto
+tracking: ste-node-port
+lifecycle:
+    created_at: "2026-08-27T10:08:37Z"
+    change_history:
+        - date: "2026-08-27T10:08:37Z"
+          from: ""
+          to: in_progress
+          reason: created via `proof mirror add`
+          changed_by: human:Leonid Bugaev
