@@ -110,3 +110,44 @@ func TestValidateSortTiebreaks(t *testing.T) {
 		}
 	}
 }
+
+func TestMergeEntriesReplacesAndAdds(t *testing.T) {
+	d, err := FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := d.Len()
+	// "may" ships approved; the overlay decision replaces the whole entry.
+	err = d.MergeEntries(
+		Entry{Word: "may", PartOfSpeech: "verb", Approved: false,
+			Alternatives: []string{"state the condition directly"}},
+		Entry{Word: "flurbify", PartOfSpeech: "noun", Approved: false},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, ok := d.Lookup("may")
+	if !ok || e.Approved || len(e.Alternatives) != 1 ||
+		e.Alternatives[0] != "state the condition directly" {
+		t.Fatalf("overlay must replace the shipped entry wholesale, got %+v (known=%v)", e, ok)
+	}
+	if e, ok := d.Lookup("flurbify"); !ok || e.Approved {
+		t.Fatalf("overlay must add absent words, got %+v (known=%v)", e, ok)
+	}
+	if d.Len() != before+1 {
+		t.Fatalf("Len after merge = %d, want %d (one new word)", d.Len(), before+1)
+	}
+}
+
+func TestMergeEntriesValidation(t *testing.T) {
+	d, err := SampleDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := d.MergeEntries(Entry{Word: "x"}); err == nil {
+		t.Fatal("entry without part_of_speech must fail")
+	}
+	if err := d.MergeEntries(Entry{PartOfSpeech: "noun"}); err == nil {
+		t.Fatal("entry without word must fail")
+	}
+}

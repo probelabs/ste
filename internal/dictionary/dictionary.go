@@ -169,7 +169,26 @@ func Full() (*Dictionary, error) {
 	return loadEmbedded(fullJSON, "ste100")
 }
 
+// MergeEntries overlays entries onto the dictionary, replacing the entry of
+// every overlaid word. An overlay is a project decision about a word: it wins
+// over the shipped entry wholesale, so alternatives and forms of the replaced
+// entry do not survive. A word absent from the dictionary is added. Each
+// entry needs a word and a part of speech, like dictionary files do.
+//
 // Implements: SW-REQ-023
+func (d *Dictionary) MergeEntries(entries ...Entry) error {
+	for i, e := range entries {
+		if e.Word == "" || e.PartOfSpeech == "" {
+			return fmt.Errorf("overlay entry %d lacks word or part_of_speech", i)
+		}
+		key := strings.ToLower(e.Word)
+		if _, exists := d.entries[key]; !exists {
+			d.count++
+		}
+		d.entries[key] = e
+	}
+	return nil
+}
 
 // AddTechnicalNames merges project technical names into the dictionary as
 // approved noun entries. A name that already exists keeps its entry.

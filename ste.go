@@ -93,6 +93,12 @@ func ParseMarkdown(source string) *Document {
 // Dictionary is the approved-word dictionary type.
 type Dictionary = dictionary.Dictionary
 
+// Entry is one dictionary word: its part of speech, approval status, approved
+// alternatives, and approved inflected forms. Hosts build entries in memory
+// to overlay project vocabulary on a loaded dictionary; see
+// Dictionary.MergeEntries.
+type Entry = dictionary.Entry
+
 // LoadDictionary reads a ste-dictionary/v1 JSON dictionary file.
 func LoadDictionary(path string) (*Dictionary, error) {
 	return dictionary.Load(path)
