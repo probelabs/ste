@@ -76,6 +76,26 @@ func Load(path string) (*Dictionary, error) {
 	return d, nil
 }
 
+// MergeFile reads a ste-dictionary/v1 JSON file and overlays its entries onto
+// the dictionary: each file entry replaces the entry of its word, and absent
+// words are added. It is the merge loader for domain dictionaries that extend
+// the shipped vocabulary. A malformed file returns an error that names the
+// file and the first invalid entry; the dictionary is unchanged.
+func (d *Dictionary) MergeFile(path string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("dictionary %s: %w", path, err)
+	}
+	var f fileFormat
+	if err := json.Unmarshal(data, &f); err != nil {
+		return fmt.Errorf("dictionary %s: invalid JSON: %w", path, err)
+	}
+	if f.Schema != Schema {
+		return fmt.Errorf("dictionary %s: schema is %q, want %q", path, f.Schema, Schema)
+	}
+	return d.MergeEntries(f.Entries...)
+}
+
 // mergeEntries combines two entries for one word.
 func mergeEntries(a, b Entry) Entry {
 	out := a
