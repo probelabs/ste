@@ -3,6 +3,7 @@ package ste_test
 // Acceptance tests for the library-level stakeholder criteria.
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/probelabs/ste"
@@ -97,4 +98,30 @@ func TestAcceptanceSTKPublicAPIStable(t *testing.T) {
 	var _ func(string) (*ste.Dictionary, error) = ste.LoadDictionary
 	var _ func() ste.Options = ste.DefaultOptions
 	var _ func(*ste.Env, ...ste.Rule) *ste.Validator = ste.NewValidator
+}
+
+// Verifies: SW-REQ-008, SW-REQ-003, SW-REQ-013, SW-REQ-020
+// (calibration FP cluster 3: one finding per token per word-form rule family)
+// The word-form rules (approved-words, approved-form, ing-form) describe one
+// defect — a word outside its approved dictionary entry — from three angles.
+// The engine keeps a single finding per token for the family; at equal
+// severity the most specific rule wins.
+// reqproof:proptest:skip example-based calibration regression witness
+func TestAcceptanceOneWordFormFindingPerToken(t *testing.T) {
+	dict, _ := ste.SampleDictionary()
+	env := &ste.Env{Dict: dict, Opts: ste.DefaultOptions()}
+	v := ste.NewValidator(env, rules.Catalog()...)
+	diags := v.Validate(ste.Parse("The engine keeps ingesting events."))
+	var found []ste.Diagnostic
+	for _, d := range diags {
+		if strings.Contains(d.Message, "ingesting") {
+			found = append(found, d)
+		}
+	}
+	if len(found) != 1 {
+		t.Fatalf("got %d findings for the token ingesting, want 1: %v", len(found), diags)
+	}
+	if found[0].Rule != "approved-form" {
+		t.Fatalf("kept finding rule = %q, want approved-form (names the base entry and its approved forms)", found[0].Rule)
+	}
 }

@@ -13,6 +13,11 @@ import (
 // list. Dictionary entries declare their approved forms; a form that resolves
 // to an approved base but is not listed is a warning.
 //
+// An inflection whose BASE is unapproved or unknown is not a form finding:
+// the base word family is already the approved-words rule's report, and a
+// second finding for the same defect is double reporting. Only an approved
+// base with an unlisted form is reported here.
+//
 // STE convention: a REGULAR plural of an approved noun stays acceptable even
 // when the entry does not list it. Entries that declare explicit plural Forms
 // keep matching first (Dictionary.FormApproved); unlisted regular plurals are
@@ -49,7 +54,9 @@ func (r ApprovedForm) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 			}
 			base, approved, resolved := env.Dict.FormApproved(w.Text)
 			//mcdc:ignore:defensive base.Word != ""=F => F -- FormApproved only reports resolved with a real base entry, so base.Word is never empty here [reviewed: REVIEW-68]
-			if resolved && !approved && base.Word != "" {
+			// The base must be an approved word: an unapproved base family is
+			// the approved-words rule's report, not a second finding here.
+			if resolved && !approved && base.Approved && base.Word != "" {
 				if pluralOfApprovedNoun(env.Dict, w.Text) {
 					continue // regular plural of an approved noun: acceptable
 				}

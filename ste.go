@@ -172,12 +172,16 @@ func NewValidator(env *Env, rules ...Rule) *Validator {
 }
 
 // Validate runs every registered rule and returns diagnostics sorted by
-// source position, then rule id. The result is deterministic.
+// source position, then rule id. The result is deterministic. Findings of the
+// word-form rule family (approved-words, approved-form, ing-form) are folded
+// to one per token: they describe a single defect — a word outside its
+// approved dictionary entry — from three angles.
 func (v *Validator) Validate(d *Document) []Diagnostic {
 	var diags []Diagnostic
 	for _, r := range v.rules {
 		diags = append(diags, r.Check(d, v.env)...)
 	}
+	diags = dedupeWordForms(diags)
 	sort.SliceStable(diags, func(i, j int) bool {
 		if diags[i].Line != diags[j].Line {
 			return diags[i].Line < diags[j].Line
@@ -188,4 +192,57 @@ func (v *Validator) Validate(d *Document) []Diagnostic {
 		return diags[i].Rule < diags[j].Rule
 	})
 	return diags
+}
+
+// wordFormRank ranks the word-form rules by specificity. approved-form names
+// the base entry and its approved forms, ing-form names the -ing form,
+// approved-words is the generic dictionary report. Rules outside the family
+// have rank 0 and never fold.
+var wordFormRank = map[string]int{
+	"approved-form":  3,
+	"ing-form":       2,
+	"approved-words": 1,
+}
+
+// betterWordForm orders two family findings: higher severity first (an error
+// outweighs a warning), then the more specific rule.
+func betterWordForm(a, b Diagnostic) bool {
+	if a.Severity != b.Severity {
+		return a.Severity < b.Severity
+	}
+	return wordFormRank[a.Rule] > wordFormRank[b.Rule]
+}
+
+// dedupeWordForms keeps a single word-form finding per token (same line and
+// column). Calibration on a requirements corpus showed one -ing token
+// reported three times by the family. The first finding of a position wins
+// ties, so the fold is deterministic.
+func dedupeWordForms(diags []Diagnostic) []Diagnostic {
+	type at struct{ line, col int }
+	drop := make([]bool, len(diags))
+	kept := make(map[at]int)
+	for i, d := range diags {
+		if wordFormRank[d.Rule] == 0 {
+			continue
+		}
+		k := at{d.Line, d.Column}
+		j, ok := kept[k]
+		if !ok {
+			kept[k] = i
+			continue
+		}
+		if betterWordForm(d, diags[j]) {
+			drop[j] = true
+			kept[k] = i
+		} else {
+			drop[i] = true
+		}
+	}
+	out := make([]Diagnostic, 0, len(diags))
+	for i, d := range diags {
+		if !drop[i] {
+			out = append(out, d)
+		}
+	}
+	return out
 }

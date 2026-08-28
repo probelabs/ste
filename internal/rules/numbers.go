@@ -40,6 +40,7 @@ func (r Numbers) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 		}
 		return false
 	}
+	lines := strings.Split(d.Source, "\n") // source layout for context lookups
 	for _, s := range d.Sentences {
 		if len(s.Words) == 0 {
 			continue
@@ -72,7 +73,7 @@ func (r Numbers) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 			// "<numeral> <unit>": flag an unapproved unit candidate.
 			if isNumeric(w.Text) && i+1 < len(s.Words) {
 				next := s.Words[i+1].Text
-				if looksLikeUnit(next) && !unitOK(next) {
+				if looksLikeUnit(next) && !unitOK(next) && unitCandidate(env, lines, s, i) {
 					diags = append(diags, ste.Diagnostic{
 						Rule:       r.ID(),
 						Severity:   ste.SeverityWarning,
@@ -86,6 +87,55 @@ func (r Numbers) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 		}
 	}
 	return diags
+}
+
+// unitCandidate reports whether the word after a numeral is a plausible unit
+// symbol rather than an ordinary word. Two guards keep plain words out of the
+// unapproved-unit report:
+//
+//   - Dictionary evidence: a word the dictionary knows — as an entry, as a
+//     declared form ("has" for "have"), or through a strippable stem ("keys"
+//     for "key") — is an English word, not a unit symbol. Approved units are
+//     symbols handled by Env.Opts.Units, never dictionary entries.
+//   - Enumeration context: a numeral whose source text runs directly into ","
+//     or ")" is a list item or a parenthetical reference ("0, 1, or 17",
+//     "section 3.3.2)"), not a quantity, so the next word is not its unit.
+//
+// proof:domain-exempt: unit heuristics are the library's guess at ASD-STE100
+// approved units; the standard names no word-class test.
+func unitCandidate(env *ste.Env, lines []string, s ste.Sentence, i int) bool {
+	if isPlainWord(env.Dict, s.Words[i+1].Text) {
+		return false
+	}
+	return !numeralEndsListPunct(lines, s.Words[i])
+}
+
+// isPlainWord reports whether the dictionary knows the word as an English
+// word: an entry, a declared form of one, or an inflection of one. Without a
+// dictionary nothing is provable and the guard stays open.
+func isPlainWord(dict *ste.Dictionary, w string) bool {
+	if dict == nil {
+		return false
+	}
+	if _, ok := dict.Lookup(w); ok {
+		return true
+	}
+	if _, _, resolved := dict.FormApproved(w); resolved {
+		return true
+	}
+	return dict.KnowsForm(w)
+}
+
+// numeralEndsListPunct reports whether the source character right after the
+// numeral token is "," or ")". Positions are 1-based; the token text is
+// trimmed of punctuation, so the checked offset is the trimmed length.
+func numeralEndsListPunct(lines []string, w ste.Word) bool {
+	if w.Line < 1 || w.Line > len(lines) {
+		return false
+	}
+	runes := []rune(lines[w.Line-1])
+	pos := w.Column - 1 + len([]rune(w.Text))
+	return pos >= 0 && pos < len(runes) && (runes[pos] == ',' || runes[pos] == ')')
 }
 
 func isNumeric(w string) bool {
