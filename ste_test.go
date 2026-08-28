@@ -190,3 +190,19 @@ func TestMergeFileOverlaysOntoFull(t *testing.T) {
 		t.Fatal("missing file must fail")
 	}
 }
+
+func TestParseStepsMarksStepSentences(t *testing.T) {
+	d := ParseSteps("Verify the flag; update the ledger.\n\nRecord the result.\n",
+		map[int]bool{1: true})
+	if len(d.Sentences) != 2 {
+		t.Fatalf("sentences = %d, want 2", len(d.Sentences))
+	}
+	if !d.Sentences[0].Step || d.Sentences[1].Step {
+		t.Fatalf("step flags = %v/%v, want true/false (marked line only)",
+			d.Sentences[0].Step, d.Sentences[1].Step)
+	}
+	// Positions stay source-relative: line 3, the word after the newline.
+	if d.Sentences[1].Line != 3 {
+		t.Fatalf("second sentence line = %d, want 3", d.Sentences[1].Line)
+	}
+}

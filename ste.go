@@ -83,6 +83,15 @@ func Parse(source string) *Document {
 	return &Document{Source: source, Sentences: text.Split(source, nil)}
 }
 
+// ParseSteps splits plain source text into sentences, marking sentences that
+// start on one of the given 1-based lines as procedure steps. Hosts whose
+// fields are procedure-shaped (acceptance-criterion text governed as one
+// instruction per step) mark every line, which scopes the imperative rules
+// the way a list-item document would. Positions refer to the source.
+func ParseSteps(source string, stepLines map[int]bool) *Document {
+	return &Document{Source: source, Sentences: text.Split(source, stepLines)}
+}
+
 // ParseMarkdown strips markdown syntax, then splits into sentences. List
 // items become procedure steps. Positions refer to the original source.
 func ParseMarkdown(source string) *Document {
