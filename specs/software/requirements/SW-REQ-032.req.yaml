@@ -20,6 +20,9 @@ traces:
     satisfies:
         - INT-REQ-002
         - SYS-REQ-011
+    reviewed_at: "2026-08-28T16:02:01.295105Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:2053522d4fe141b0e6ff5fbd5b7b90b6a56eb01375f35833e175d261eb53625a
 verification:
     assurance_level: E
     formalization_status: valid

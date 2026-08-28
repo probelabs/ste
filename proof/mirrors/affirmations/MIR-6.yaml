@@ -1,0 +1,7 @@
+schema_version: 1
+mirror_id: MIR-6
+source_digest: sha256:3b0d53af534df800aa13bee00924293962886509684797123e0f27f3ceb36812
+target_digest: sha256:34b090359f02c39dbf6fbbf33193c5482475aee1185e0291a3b0a4e05c2bd5ce
+reviewer: human:Leonid Bugaev
+reason: 'Reviewed drift: approved-form plural exception added to Go (pluralOfApprovedNoun/regularNounSingulars) and ported to Node with identical semantics; 3 witness tests ported both sides; go test and node --test both green. Current content is the accepted baseline.'
+affirmed_at: "2026-08-28T16:05:55Z"

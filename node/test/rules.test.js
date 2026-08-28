@@ -15,7 +15,7 @@ const path = require("path");
 
 const { split } = require("../src/text.js");
 const markup = require("../src/markup.js");
-const { load, sample } = require("../src/dictionary.js");
+const { load, sample, full } = require("../src/dictionary.js");
 const engine = require("../src/rules/rules.js");
 const { ApprovedWords } = require("../src/rules/approved_words.js");
 const { ApprovedForm } = require("../src/rules/approved_form.js");
@@ -162,7 +162,7 @@ test("TestApprovedWordsUnknown", () => {
 
 // Verifies: SW-REQ-003, SW-REQ-020
 // MCDC SW-REQ-003: alternatives_listed=F, error_diagnostic_emitted=F, technical_names_skipped=F, word_not_approved=F => TRUE [no-action: the zero-diagnostic assertion proves no error was emitted]
-// MCDC SW-REQ-020: form_flagged=F, form_not_listed=F => TRUE [no-action: the zero-diagnostic assertion proves no form was flagged]
+// MCDC SW-REQ-020: form_flagged=F, form_not_listed=F, plural_of_approved_noun=F => TRUE [no-action: the zero-diagnostic assertion proves no form was flagged]
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 test("TestApprovedWordsApprovedFormOK", () => {
   // "removed" is a listed form of "remove": no finding.
@@ -184,8 +184,8 @@ test("TestApprovedWordsNilDictionary", () => {
 });
 
 // Verifies: SW-REQ-020
-// MCDC SW-REQ-020: form_flagged=T, form_not_listed=T => TRUE
-//mcdc:ignore:defensive SW-REQ-020: form_flagged=F, form_not_listed=T => FALSE -- this test fails if an unlisted inflected form ever passes unflagged [reviewed: REVIEW-57]
+// MCDC SW-REQ-020: form_flagged=T, form_not_listed=T, plural_of_approved_noun=F => TRUE
+//mcdc:ignore:defensive SW-REQ-020: form_flagged=F, form_not_listed=T, plural_of_approved_noun=F => FALSE -- this test fails if an unlisted inflected form ever passes unflagged [reviewed: REVIEW-57]
 // SW-REQ-020:edge_case:nominal
 // SW-REQ-020:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -194,6 +194,60 @@ test("TestApprovedForm", () => {
   const diags = check(ApprovedForm, "Turn the valve. Turned the valve.");
   assert.equal(diags.length, 1, `got ${diags.length} diagnostics, want 1: ${JSON.stringify(diags)}`);
   assert.ok(diags[0].message.includes("Turned") && diags[0].message.includes("turn"), `message = ${JSON.stringify(diags[0].message)}`);
+});
+
+// Verifies: SW-REQ-020
+// MCDC SW-REQ-020: form_flagged=F, form_not_listed=T, plural_of_approved_noun=T => TRUE
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+test("TestApprovedFormRegularPluralOfApprovedNounOK", () => {
+  // STE convention: a regular plural of an approved noun stays
+  // acceptable even when the entry does not list it. Sample dictionary:
+  // "entry" lists only "entrys" and "status" lists no forms.
+  for (const src of ["Update the entries.", "Check the statuses."]) {
+    for (const diag of check(ApprovedForm, src)) {
+      assert.ok(!diag.message.includes("entries") && !diag.message.includes("statuses"),
+        `regular plural of an approved noun must not be flagged: ${src}: ${JSON.stringify(diag)}`);
+    }
+  }
+  // Full Issue-9 dictionary: noun entries carry no plural forms at all,
+  // so every regular noun plural would be flagged without the convention.
+  const d = full();
+  const env = { dict: d, opts: defaultOptions() };
+  for (const src of ["Compare the values.", "Compare the names.", "Compare the modes."]) {
+    for (const diag of new ApprovedForm().check(parse(src), env)) {
+      assert.ok(!diag.message.includes("values") && !diag.message.includes("names") &&
+        !diag.message.includes("modes"),
+        `regular plural of an approved noun must not be flagged: ${src}: ${JSON.stringify(diag)}`);
+    }
+  }
+});
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+test("TestApprovedFormVerbFormOfVerbOnlyEntryStillFlagged", () => {
+  // "activates" is an unapproved VERB form of "activate" (a verb-only
+  // entry): the noun-plural convention must not extend to it.
+  const d = full();
+  const env = { dict: d, opts: defaultOptions() };
+  let found = false;
+  for (const diag of new ApprovedForm().check(parse("The parser activates the mode."), env)) {
+    if (diag.message.includes("activates")) {
+      found = true;
+    }
+  }
+  assert.ok(found, "unapproved verb form must stay flagged, got no diagnostic");
+});
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+test("TestApprovedFormIrregularPluralNotSilentlyApproved", () => {
+  // "children" resolves to no entry: acceptance is morphological
+  // (s/es/ies with an approved-noun singular), so the rule must stay
+  // silent about it exactly as before — never manufacture an approval.
+  const d = full();
+  const env = { dict: d, opts: defaultOptions() };
+  const got = new ApprovedForm().check(parse("The children update the map."), env);
+  assert.equal(got.length, 0, `irregular plural must stay outside the rule, got ${JSON.stringify(got)}`);
 });
 
 // Verifies: SW-REQ-019

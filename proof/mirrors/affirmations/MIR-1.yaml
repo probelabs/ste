@@ -1,0 +1,7 @@
+schema_version: 1
+mirror_id: MIR-1
+source_digest: sha256:ca6cbf42515a982239c7db5e5322de985f8fa15c3b09c01c466715933736d176
+target_digest: sha256:188c933e26aa0f21e8a833ead985485990e4166749c95f9c6462f0bd1837d2ff
+reviewer: human:Leonid Bugaev
+reason: 'Baseline: dual-implementation release v1.2.0, both sides verified and released together'
+affirmed_at: "2026-08-28T13:16:25Z"

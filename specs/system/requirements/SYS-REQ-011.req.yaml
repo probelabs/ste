@@ -19,6 +19,9 @@ variables: []
 traces:
     satisfies:
         - STK-REQ-001
+    reviewed_at: "2026-08-28T16:02:01.313137Z"
+    reviewed_by: human:Leonid Bugaev
+    reviewed_fingerprint: sha256:1ea909fc361808a8abf3b7e9d119cbf3c8036ff6dfe50d466a77356a33f18cc1
 verification:
     assurance_level: E
     formalization_status: valid

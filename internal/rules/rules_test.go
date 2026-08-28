@@ -109,7 +109,7 @@ func TestApprovedWordsUnknown(t *testing.T) {
 
 // Verifies: SW-REQ-003, SW-REQ-020
 // MCDC SW-REQ-003: alternatives_listed=F, error_diagnostic_emitted=F, technical_names_skipped=F, word_not_approved=F => TRUE [no-action: the zero-diagnostic assertion proves no error was emitted]
-// MCDC SW-REQ-020: form_flagged=F, form_not_listed=F => TRUE [no-action: the zero-diagnostic assertion proves no form was flagged]
+// MCDC SW-REQ-020: form_flagged=F, form_not_listed=F, plural_of_approved_noun=F => TRUE [no-action: the zero-diagnostic assertion proves no form was flagged]
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestApprovedWordsApprovedFormOK(t *testing.T) {
 	// "removed" is a listed form of "remove": no finding.
@@ -134,8 +134,8 @@ func TestApprovedWordsNilDictionary(t *testing.T) {
 }
 
 // Verifies: SW-REQ-020
-// MCDC SW-REQ-020: form_flagged=T, form_not_listed=T => TRUE
-//mcdc:ignore:defensive SW-REQ-020: form_flagged=F, form_not_listed=T => FALSE -- this test fails if an unlisted inflected form ever passes unflagged [reviewed: REVIEW-57]
+// MCDC SW-REQ-020: form_flagged=T, form_not_listed=T, plural_of_approved_noun=F => TRUE
+//mcdc:ignore:defensive SW-REQ-020: form_flagged=F, form_not_listed=T, plural_of_approved_noun=F => FALSE -- this test fails if an unlisted inflected form ever passes unflagged [reviewed: REVIEW-57]
 // SW-REQ-020:edge_case:nominal
 // SW-REQ-020:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -151,6 +151,7 @@ func TestApprovedForm(t *testing.T) {
 }
 
 // Verifies: SW-REQ-020
+// MCDC SW-REQ-020: form_flagged=F, form_not_listed=T, plural_of_approved_noun=T => TRUE
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestApprovedFormRegularPluralOfApprovedNounOK(t *testing.T) {
 	// STE convention: a regular plural of an approved noun stays

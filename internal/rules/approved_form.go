@@ -109,11 +109,11 @@ func pluralOfApprovedNoun(dict *ste.Dictionary, word string) bool {
 func regularNounSingulars(word string) []string {
 	w := strings.ToLower(word)
 	switch {
-	case strings.HasSuffix(w, "ies") && len(w) >= 4:
+	case strings.HasSuffix(w, "ies") && len(w) >= 4: // proof:domain-exempt: plural strip quality guard rejects degenerate one-letter stems like ies itself; a morphology heuristic, not a spec domain
 		return []string{w[:len(w)-3] + "y"}
-	case strings.HasSuffix(w, "es") && len(w) >= 3:
+	case strings.HasSuffix(w, "es") && len(w) >= 3: // proof:domain-exempt: plural strip quality guard rejects degenerate empty stems like es itself; a morphology heuristic, not a spec domain
 		return []string{w[:len(w)-2], w[:len(w)-1]}
-	case strings.HasSuffix(w, "s") && !strings.HasSuffix(w, "ss") && len(w) >= 3:
+	case strings.HasSuffix(w, "s") && !strings.HasSuffix(w, "ss") && len(w) >= 3: // proof:domain-exempt: plural strip quality guard rejects degenerate empty stems like s itself; a morphology heuristic, not a spec domain
 		return []string{w[:len(w)-1]}
 	}
 	return nil

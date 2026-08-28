@@ -196,9 +196,13 @@ variables:
       type: bool
       direction: output
       description: The engine carries the suggestion on the diagnostic
-no_interface:
-    declared: true
-    reason: In-process rule catalog executed by the engine inside a single package boundary; rules are plain Go values behind the Rule interface, no cross-component interface exists.
+    - name: plural_of_approved_noun
+      type: bool
+      direction: input
+      description: word is a regular plural whose singular is an approved noun entry
 independence:
     declared: true
     reason: Each STE rule constrains an independent textual property (sentence length, voice, approved words, punctuation, and so on); rules share no state and cannot contradict by construction.
+no_interface:
+    declared: true
+    reason: In-process rule catalog executed by the engine inside a single package boundary; rules are plain Go values behind the Rule interface, no cross-component interface exists.

@@ -399,3 +399,79 @@ func TestCatalogRulesNilDictionary(t *testing.T) {
 		}
 	}
 }
+
+// Edge vectors for the regular-plural strip: each guard condition proven
+// independently (suffix match, ss guard, length floors), plus the
+// approved-noun confirmation in pluralOfApprovedNoun.
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestRegularNounSingularsEdges(t *testing.T) {
+	// ies strip: entries -> entry.
+	if got := regularNounSingulars("entries"); len(got) != 1 || got[0] != "entry" {
+		t.Errorf("regularNounSingulars(entries) = %v", got)
+	}
+	// ies length floor: "ies" itself fails the ies guard, then falls into
+	// the es strip (i, ie).
+	if got := regularNounSingulars("ies"); len(got) != 2 || got[0] != "i" || got[1] != "ie" {
+		t.Errorf("regularNounSingulars(ies) = %v", got)
+	}
+	// es strip: two candidates, stem then stem+e.
+	if got := regularNounSingulars("statuses"); len(got) != 2 || got[0] != "status" || got[1] != "statuse" {
+		t.Errorf("regularNounSingulars(statuses) = %v", got)
+	}
+	// es length floor: "es" alone has no stem.
+	if got := regularNounSingulars("es"); len(got) != 0 {
+		t.Errorf("regularNounSingulars(es) = %v, want no candidates", got)
+	}
+	// Plain s strip: bolts -> bolt. A word ending in "es" takes the es
+	// branch first: values -> valu, value.
+	if got := regularNounSingulars("bolts"); len(got) != 1 || got[0] != "bolt" {
+		t.Errorf("regularNounSingulars(bolts) = %v", got)
+	}
+	if got := regularNounSingulars("values"); len(got) != 2 || got[0] != "valu" || got[1] != "value" {
+		t.Errorf("regularNounSingulars(values) = %v", got)
+	}
+	// ss guard: "class" is not a plural.
+	if got := regularNounSingulars("class"); len(got) != 0 {
+		t.Errorf("regularNounSingulars(class) = %v, want no candidates", got)
+	}
+	// Plain s length floor: "as" keeps its stem too short to strip.
+	if got := regularNounSingulars("as"); len(got) != 0 {
+		t.Errorf("regularNounSingulars(as) = %v, want no candidates", got)
+	}
+	// No s suffix at all: "valve" produces no candidates.
+	if got := regularNounSingulars("valve"); len(got) != 0 {
+		t.Errorf("regularNounSingulars(valve) = %v, want no candidates", got)
+	}
+}
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestPluralOfApprovedNounEdges(t *testing.T) {
+	// Singular missing from the dictionary: lookup fails.
+	d := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"widget","part_of_speech":"noun","approved":true}
+	]}`)
+	if pluralOfApprovedNoun(d, "frobnicates") {
+		t.Error("unknown singular must not pass")
+	}
+	// Singular known but not approved.
+	d2 := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"gizmo","part_of_speech":"noun","approved":false}
+	]}`)
+	if pluralOfApprovedNoun(d2, "gizmos") {
+		t.Error("unapproved singular must not pass")
+	}
+	// Singular approved but not a noun.
+	d3 := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"activate","part_of_speech":"verb","approved":true}
+	]}`)
+	if pluralOfApprovedNoun(d3, "activates") {
+		t.Error("approved verb singular must not pass for a plural")
+	}
+	// Singular approved noun: passes.
+	if !pluralOfApprovedNoun(d, "widgets") {
+		t.Error("approved noun plural must pass")
+	}
+}

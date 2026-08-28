@@ -4,8 +4,8 @@ status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when form_not_listed rules shall satisfy form_flagged
-description: The approved-form rule shall flag a word form that the dictionary entry does not list. Dictionary entries declare their approved forms.
+fretish: when form_not_listed and not plural_of_approved_noun rules shall satisfy form_flagged
+description: The approved-form rule shall flag a word form that the dictionary entry does not list. Dictionary entries declare their approved forms. A regular plural of an approved noun stays acceptable even when the entry does not list it.
 formalization_strategy: fretish
 informal_verification:
     method: ""
@@ -18,9 +18,9 @@ variables: []
 traces:
     satisfies:
         - SYS-REQ-007
-    reviewed_at: "2026-08-26T07:35:33.997245Z"
+    reviewed_at: "2026-08-28T16:02:01.033941Z"
     reviewed_by: human:Leonid Bugaev
-    reviewed_fingerprint: sha256:2b89cdf16e9fd0477bc7dbde7e0415012bd5e3b7558bc7b6167ace3da4b4ccb8
+    reviewed_fingerprint: sha256:441f2042c113a0145243509c502040133cfba5c509441f82162969797927f896
 verification:
     assurance_level: E
     formalization_status: valid
@@ -41,7 +41,7 @@ history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:42Z"
     last_modified_by: human:Leonid Bugaev
-    last_modified_at: "2026-08-26T11:51:40Z"
+    last_modified_at: "2026-08-28T14:51:58Z"
 obligation_checklist:
     - determinism
     - edge_case

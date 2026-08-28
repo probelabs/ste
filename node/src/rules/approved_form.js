@@ -11,6 +11,14 @@ const { skippable } = require("./approved_words.js");
 // ApprovedForm flags an inflected form that the dictionary entry does not
 // list. Dictionary entries declare their approved forms; a form that resolves
 // to an approved base but is not listed is a warning.
+//
+// STE convention: a REGULAR plural of an approved noun stays acceptable even
+// when the entry does not list it. Entries that declare explicit plural Forms
+// keep matching first (Dictionary.formApproved); unlisted regular plurals are
+// then resolved by a conservative morphological strip whose singular must be
+// an APPROVED NOUN entry. Verb/adverb forms ("activates", "turned") and
+// irregular plurals ("children") are unaffected: without an approved-noun
+// singular they keep reporting exactly as before.
 class ApprovedForm {
   // id returns the rule identifier.
   id() {
@@ -45,6 +53,9 @@ class ApprovedForm {
         const [base, approved, resolved] = env.dict.formApproved(w.text);
         //mcdc:ignore:defensive base.Word != ""=F => F -- FormApproved only reports resolved with a real base entry, so base.Word is never empty here [reviewed: REVIEW-68]
         if (resolved && !approved && base.word !== "") {
+          if (pluralOfApprovedNoun(env.dict, w.text)) {
+            continue; // regular plural of an approved noun: acceptable
+          }
           diags.push({
             rule: this.id(),
             severity: engine.SeverityWarning,
@@ -74,4 +85,38 @@ function formsList(forms) {
   return out;
 }
 
-module.exports = { ApprovedForm, formsList };
+// pluralOfApprovedNoun reports whether word is a regular English plural whose
+// singular is an approved NOUN entry. The strip only GENERATES candidates;
+// the dictionary confirms them, so irregular plurals ("children") and
+// non-noun stems (verb "activate" behind "activates") never pass.
+function pluralOfApprovedNoun(dict, word) {
+  for (const singular of regularNounSingulars(word)) {
+    const [e, ok] = dict.lookup(singular);
+    if (ok && e.approved && e.part_of_speech.includes("noun")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// regularNounSingulars returns conservative singular candidates for a regular
+// plural, most specific first. Only words ending in "s" produce candidates:
+// ies→y ("entries"→"entry"), es→""/"e" ("boxes"→"box", "statuses"→"status",
+// "notes"→"note"), s→"" ("values"→"value"). Length and "ss" guards reject
+// degenerate strips ("ies" alone, "class"); anything left is still subject to
+// the approved-noun dictionary check in pluralOfApprovedNoun.
+function regularNounSingulars(word) {
+  const w = word.toLowerCase();
+  if (w.endsWith("ies") && w.length >= 4) {
+    return [w.slice(0, -3) + "y"];
+  }
+  if (w.endsWith("es") && w.length >= 3) {
+    return [w.slice(0, -2), w.slice(0, -1)];
+  }
+  if (w.endsWith("s") && !w.endsWith("ss") && w.length >= 3) {
+    return [w.slice(0, -1)];
+  }
+  return [];
+}
+
+module.exports = { ApprovedForm, formsList, pluralOfApprovedNoun, regularNounSingulars };

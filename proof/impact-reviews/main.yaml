@@ -1,6 +1,6 @@
 schema_version: 1
 branch: main
-generated_at: "2026-08-27T13:16:59Z"
+generated_at: "2026-08-28T16:02:26Z"
 reviews:
     - requirement: INT-REQ-001
       artifact: node/src/index.js
@@ -496,22 +496,22 @@ reviews:
       artifact: internal/rules/approved_form.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: Approved-form plural exception implemented in Go and Node mirrors; SW-REQ-020 FRETish was extended to model it, requirement intent satisfied
       base: origin/main
-      requirement_fingerprint: sha256:2b89cdf16e9fd0477bc7dbde7e0415012bd5e3b7558bc7b6167ace3da4b4ccb8
-      approval_fingerprint: sha256:f25d5821c94851a7703a9aa26c96536777a425c23428429811b62a0d992cc13d
-      artifact_fingerprint: sha256:0aa97503d8d63d327c655b279b2edcf3931e42fab3ffd541440d4a4f5d8c4ef1
-      reviewed_at: "2026-08-26T11:18:08Z"
+      requirement_fingerprint: sha256:441f2042c113a0145243509c502040133cfba5c509441f82162969797927f896
+      approval_fingerprint: sha256:be6153d1e20dd847e1c1efc384fee8bb6cdc1d37d46131ac323cfbf85347d5dc
+      artifact_fingerprint: sha256:5b6bdec4b966d1f7f21eb5c86ed1a1c9e346a99c2b89b157024f0cee28720b6c
+      reviewed_at: "2026-08-28T16:02:26Z"
     - requirement: SW-REQ-020
       artifact: node/src/rules/approved_form.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: Approved-form plural exception implemented in Go and Node mirrors; SW-REQ-020 FRETish was extended to model it, requirement intent satisfied
       base: origin/main
-      requirement_fingerprint: sha256:2b89cdf16e9fd0477bc7dbde7e0415012bd5e3b7558bc7b6167ace3da4b4ccb8
-      approval_fingerprint: sha256:f25d5821c94851a7703a9aa26c96536777a425c23428429811b62a0d992cc13d
-      artifact_fingerprint: sha256:a1d220231e04cedca84260c01b655460efb9edb7c1aa438627f3d2c3fd7c2a64
-      reviewed_at: "2026-08-27T12:13:08Z"
+      requirement_fingerprint: sha256:441f2042c113a0145243509c502040133cfba5c509441f82162969797927f896
+      approval_fingerprint: sha256:be6153d1e20dd847e1c1efc384fee8bb6cdc1d37d46131ac323cfbf85347d5dc
+      artifact_fingerprint: sha256:0e70154823864102c4594d34f0b95e252f8f03734fdfdf0b402aee4bb1eb2299
+      reviewed_at: "2026-08-28T16:02:26Z"
     - requirement: SW-REQ-021
       artifact: internal/rules/paragraph_length.go
       decision: no-authored-change
