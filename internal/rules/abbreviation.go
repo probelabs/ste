@@ -13,6 +13,13 @@ import (
 // counts as an abbreviation when it is two or more capital letters or holds an
 // internal period ("e.g."). Approved abbreviations are dictionary entries with
 // the abbreviation flag.
+//
+// An ALL-CAPS token that is NOT sentence-initial is exempt: mid-sentence caps
+// are technical names or caps emphasis ("EOF", "JSON", "WPT"), which
+// ASD-STE100 accepts without expansion, not abbreviations. Sentence-initial
+// caps keep their finding: there caps can be an emphasized sentence word.
+// Abbreviations the dictionary explicitly declares unapproved still report at
+// any position and capitalization.
 type Abbreviation struct{}
 
 var (
@@ -38,7 +45,7 @@ func (r Abbreviation) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 	}
 	var diags []ste.Diagnostic
 	for _, s := range d.Sentences {
-		for _, w := range s.Words {
+		for si, w := range s.Words {
 			if !allCapsRe.MatchString(w.Text) && !innerDotRe.MatchString(w.Text) {
 				continue
 			}
@@ -62,6 +69,11 @@ func (r Abbreviation) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 			case known && entry.Approved && !entry.Abbreviation:
 				// A real word in all caps is not an abbreviation.
 			default:
+				// Mid-sentence ALL-CAPS is a technical name or caps
+				// emphasis, not an abbreviation needing expansion.
+				if allCapsRe.MatchString(w.Text) && si > 0 { // proof:domain-exempt: caps-position heuristic; ASD-STE100 names no sentence-position bound
+					continue
+				}
 				diags = append(diags, ste.Diagnostic{
 					Rule:     r.ID(),
 					Severity: ste.SeverityWarning,

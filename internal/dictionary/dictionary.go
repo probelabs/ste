@@ -204,6 +204,21 @@ func (d *Dictionary) LookupAbbreviation(token string) (Entry, bool) {
 	return Entry{}, false
 }
 
+// KnowsForm reports whether the word is a declared inflected form of an
+// entry ("has" for "have"), whatever the approval status. Short words such
+// as "has" have no strippable stem, so only the declared forms prove them.
+// The numbers rule uses this to tell English words from unit symbols.
+func (d *Dictionary) KnowsForm(word string) bool {
+	for _, e := range d.entries {
+		for _, f := range e.Forms {
+			if strings.EqualFold(f, word) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // FormApproved reports whether word is an approved form: either the base entry
 // or a form listed on the entry. The second return value is the base entry
 // when the word resolves to one.

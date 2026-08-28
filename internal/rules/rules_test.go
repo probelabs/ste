@@ -150,6 +150,73 @@ func TestApprovedForm(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormRegularPluralOfApprovedNounOK(t *testing.T) {
+	// STE convention: a regular plural of an approved noun stays
+	// acceptable even when the entry does not list it. Sample dictionary:
+	// "entry" lists only "entrys" and "status" lists no forms.
+	for _, src := range []string{"Update the entries.", "Check the statuses."} {
+		for _, diag := range check(t, ApprovedForm{}, src) {
+			if strings.Contains(diag.Message, "entries") || strings.Contains(diag.Message, "statuses") {
+				t.Fatalf("regular plural of an approved noun must not be flagged: %s: %v", src, diag)
+			}
+		}
+	}
+	// Full Issue-9 dictionary: noun entries carry no plural forms at all,
+	// so every regular noun plural would be flagged without the convention.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	for _, src := range []string{"Compare the values.", "Compare the names.", "Compare the modes."} {
+		for _, diag := range (ApprovedForm{}).Check(ste.Parse(src), env) {
+			if strings.Contains(diag.Message, "values") || strings.Contains(diag.Message, "names") ||
+				strings.Contains(diag.Message, "modes") {
+				t.Fatalf("regular plural of an approved noun must not be flagged: %s: %v", src, diag)
+			}
+		}
+	}
+}
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormVerbFormOfVerbOnlyEntryStillFlagged(t *testing.T) {
+	// "activates" is an unapproved VERB form of "activate" (a verb-only
+	// entry): the noun-plural convention must not extend to it.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	found := false
+	for _, diag := range (ApprovedForm{}).Check(ste.Parse("The parser activates the mode."), env) {
+		if strings.Contains(diag.Message, "activates") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("unapproved verb form must stay flagged, got no diagnostic")
+	}
+}
+
+// Verifies: SW-REQ-020
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestApprovedFormIrregularPluralNotSilentlyApproved(t *testing.T) {
+	// "children" resolves to no entry: acceptance is morphological
+	// (s/es/ies with an approved-noun singular), so the rule must stay
+	// silent about it exactly as before — never manufacture an approval.
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+	if got := (ApprovedForm{}).Check(ste.Parse("The children update the map."), env); len(got) != 0 {
+		t.Fatalf("irregular plural must stay outside the rule, got %v", got)
+	}
+}
+
 // Verifies: SW-REQ-019
 // MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T => TRUE
 // MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
@@ -172,7 +239,10 @@ func TestAbbreviation(t *testing.T) {
 }
 
 func TestAbbreviationAllCapsUnknown(t *testing.T) {
-	diags := check(t, Abbreviation{}, "Remove the XYZZY valve.")
+	// Sentence-initial ALL-CAPS keeps its finding: caps there can be an
+	// emphasized sentence word. (Mid-sentence caps are exempt — see
+	// TestAbbreviationAllCapsMidSentenceExempt.)
+	diags := check(t, Abbreviation{}, "XYZZY valves must be removed.")
 	if len(diags) != 1 || diags[0].Severity != ste.SeverityWarning {
 		t.Fatalf("diags = %v", diags)
 	}
@@ -493,5 +563,126 @@ func TestValidateEmptyDocument(t *testing.T) {
 	v := ste.NewValidator(&ste.Env{Dict: d, Opts: ste.DefaultOptions()}, Catalog()...)
 	if diags := v.Validate(ste.Parse("")); len(diags) != 0 {
 		t.Errorf("empty document must produce no diagnostics: %v", diags)
+	}
+}
+
+// fullEnv builds the embedded ASD-STE100 dictionary environment for tests
+// that need coverage beyond the small sample dictionary.
+func fullEnv(t *testing.T) *ste.Env {
+	t.Helper()
+	d, err := ste.FullDictionary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &ste.Env{Dict: d, Opts: ste.DefaultOptions()}
+}
+
+// --- Calibration false-positive clusters (fix/calibration-fp-clusters) ---
+
+// Verifies: SW-REQ-016 (calibration FP cluster 1: "1, or 2")
+// MCDC SW-REQ-016: unit_candidate_is_english_word=T => TRUE — "or" is a
+// dictionary conjunction and "stay" a dictionary verb, so neither is a unit
+// candidate and the enumeration reports nothing.
+// reqproof:proptest:skip example-based calibration regression witness
+func TestNumbersEnumerationWordIsNotUnit(t *testing.T) {
+	// "0, 1, or 17" enumerates values; a numeral in a list is not a
+	// quantity, so no following word is its unit.
+	if got := check(t, Numbers{}, "Values 0, 1, or 17 stay the same."); len(got) != 0 {
+		t.Fatalf("got %v, want 0", got)
+	}
+}
+
+// Verifies: SW-REQ-016 (calibration FP cluster 1: parenthetical reference)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestNumbersParentheticalNumeralIsNotQuantity(t *testing.T) {
+	// "3.3.2)" closes a parenthetical reference; the numeral is not a
+	// quantity, so "hex" after it is not an unapproved unit.
+	if got := check(t, Numbers{}, "The check (RFC4647 section 3.3.2), hex digits pass."); len(got) != 0 {
+		t.Fatalf("got %v, want 0", got)
+	}
+}
+
+// Verifies: SW-REQ-016 (calibration FP cluster 1 boundary: real units)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestNumbersQuantityUnitStillFlagged(t *testing.T) {
+	// A genuine unit candidate after a quantity stays flagged: "px" is no
+	// dictionary word and the numeral is not list punctuation.
+	diags := check(t, Numbers{}, "The value is 10 px wide.")
+	if len(diags) != 1 || !strings.Contains(diags[0].Message, `"px"`) {
+		t.Fatalf("diags = %v, want the px unit finding", diags)
+	}
+}
+
+// Verifies: SW-REQ-013 (calibration FP cluster 2: -ing technical names)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestIngFormNounReadsAsTechnicalName(t *testing.T) {
+	// "string" names a technical noun. The dictionary knows no verb stem
+	// for it and no auxiliary introduces it, so the rule reads it as a
+	// technical name (ASD-STE100 permits those) and stays silent.
+	got := IngForm{}.Check(ste.Parse("The string value is the exact string from the input."), fullEnv(t))
+	if len(got) != 0 {
+		t.Fatalf("got %v, want 0", got)
+	}
+}
+
+// Verifies: SW-REQ-013 (calibration FP cluster 2 boundary: real gerunds)
+// MCDC SW-REQ-013: ing_form_flagged=T, ing_word_unapproved=T => TRUE
+// reqproof:proptest:skip example-based calibration regression witness
+func TestIngFormGerundOfDictionaryVerbStillFlagged(t *testing.T) {
+	// "drop" is a dictionary verb entry, so "dropping" IS a verb form and
+	// stays flagged even in noun position.
+	got := IngForm{}.Check(ste.Parse("The dropping of frames breaks the test."), fullEnv(t))
+	if len(got) != 1 || !strings.Contains(got[0].Message, "dropping") {
+		t.Fatalf("got %v, want the dropping finding", got)
+	}
+}
+
+// Verifies: SW-REQ-013 (calibration FP cluster 2: auxiliary evidence)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestIngFormAuxiliaryEvidenceStillFlagged(t *testing.T) {
+	// "parse" is absent from the STE100 dictionary, but the auxiliary "is"
+	// marks "parsing" as a progressive verb form: flagged. "string" in the
+	// same sentence has no verb evidence: silent.
+	got := IngForm{}.Check(ste.Parse("The string is parsing the input."), fullEnv(t))
+	if len(got) != 1 || !strings.Contains(got[0].Message, "parsing") {
+		t.Fatalf("got %v, want the parsing finding only", got)
+	}
+}
+
+// Verifies: SW-REQ-020 (calibration FP cluster 3: double reporting)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestApprovedFormRequiresApprovedBase(t *testing.T) {
+	// "leverages" resolves to the UNAPPROVED entry "leverage". The
+	// inflection of an unapproved base is the approved-words rule's report;
+	// a second finding for the same defect is double reporting.
+	if got := check(t, ApprovedForm{}, "The gate leverages the config."); len(got) != 0 {
+		t.Fatalf("got %v, want 0", got)
+	}
+}
+
+// Verifies: SW-REQ-019 (calibration FP cluster 4: ALL-CAPS emphasis)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestAbbreviationAllCapsMidSentenceExempt(t *testing.T) {
+	// Mid-sentence ALL-CAPS tokens are technical names or caps emphasis
+	// (EOF, JSON, WPT), not abbreviations needing expansion: exempt.
+	for _, src := range []string{
+		"The parser reads EOF and stops.",
+		"The parser stores JSON data.",
+		"The WPT suite passes.",
+	} {
+		if got := check(t, Abbreviation{}, src); len(got) != 0 {
+			t.Fatalf("%s: got %v, want 0", src, got)
+		}
+	}
+}
+
+// Verifies: SW-REQ-019 (calibration FP cluster 4 boundary: sentence start)
+// reqproof:proptest:skip example-based calibration regression witness
+func TestAbbreviationSentenceInitialAllCapsStillFlagged(t *testing.T) {
+	// Sentence-initial ALL-CAPS stays flagged: caps there can be an
+	// emphasized sentence word, so the rule keeps its signal.
+	diags := check(t, Abbreviation{}, "EOF marks the end of the data.")
+	if len(diags) != 1 || !strings.Contains(diags[0].Message, "EOF") {
+		t.Fatalf("diags = %v, want the EOF finding", diags)
 	}
 }

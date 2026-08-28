@@ -158,3 +158,21 @@ func TestLoadEmptyFile(t *testing.T) {
 		t.Error("empty dictionary file must be rejected")
 	}
 }
+
+// KnowsForm backs the numbers rule's unit guard: a declared form of an
+// entry ("has" for "have") is an English word, not a unit symbol.
+func TestKnowsForm(t *testing.T) {
+	d, err := Sample()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !d.KnowsForm("has") || !d.KnowsForm("HAS") {
+		t.Error("has is a declared form of have, case-insensitively")
+	}
+	if !d.KnowsForm("strings") {
+		t.Error("strings is a declared form of string")
+	}
+	if d.KnowsForm("hazz") || d.KnowsForm("stringss") {
+		t.Error("words that are no entry form must not resolve")
+	}
+}
