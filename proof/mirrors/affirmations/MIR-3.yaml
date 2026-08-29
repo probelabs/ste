@@ -1,7 +1,7 @@
 schema_version: 1
 mirror_id: MIR-3
-source_digest: sha256:12e69422a4fc0c3972f4ac2c1efc2740db47b4858d5944ed2d3a772a3b3d89d4
-target_digest: sha256:54825c0079fea4dbeb3c35752b9831ca33fe21e4c24d61a74ae20a81ec31f005
+source_digest: sha256:c6f16815a3e54e327445b194159a227bf932706066ce77feee47bbd822467c87
+target_digest: sha256:957a7a0754c64510af9f3f8ac33a898c19918fdbd2f01ba6965782e73c631706
 reviewer: human:Leonid Bugaev
-reason: 'Baseline: dual-implementation release v1.2.0, both sides verified and released together'
-affirmed_at: "2026-08-28T13:16:25Z"
+reason: 'Reviewed drift: Go MergeFile/MergeEntries/KnowsForm ported to node/src/dictionary.js with verbatim comments; error-edge tests added both sides; go test and node --test green. Current content is the accepted baseline.'
+affirmed_at: "2026-08-29T18:00:11Z"

@@ -1,7 +1,7 @@
 schema_version: 1
 mirror_id: MIR-6
-source_digest: sha256:3b0d53af534df800aa13bee00924293962886509684797123e0f27f3ceb36812
-target_digest: sha256:34b090359f02c39dbf6fbbf33193c5482475aee1185e0291a3b0a4e05c2bd5ce
+source_digest: sha256:898c4ff890ac1446e5eb10fd0f2de38c9cc583c591e9eaa1efe914d9e52d6eea
+target_digest: sha256:b77395e4afdb9413fbd4db5ed9db99dbfb8e3bc9974599f420071e290074d162
 reviewer: human:Leonid Bugaev
-reason: 'Reviewed drift: approved-form plural exception added to Go (pluralOfApprovedNoun/regularNounSingulars) and ported to Node with identical semantics; 3 witness tests ported both sides; go test and node --test both green. Current content is the accepted baseline.'
-affirmed_at: "2026-08-28T16:05:55Z"
+reason: 'Reviewed drift: C1-C4 calibration fixes (numbers unit guards, ing-form verb evidence, approved-form base guard, mid-sentence caps exemption) ported to Node with verbatim comments and all witness tests; witness annotations updated in lockstep for the new spec variables; both suites green. Current content is the accepted baseline.'
+affirmed_at: "2026-08-29T18:00:11Z"

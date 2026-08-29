@@ -1,0 +1,9 @@
+id: REVIEW-110
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-28T19:37:55Z"
+subject: SW-REQ-024
+decision: approved
+comment: 'Code-level MC/DC: Validator.Validate now always returns a non-nil slice (dedupeWordForms allocates the output), and applySeverityOverrides preserves non-nil, so diags == nil at the normalization guard is unreachable.'
+citations:
+    - cmd/ste/check.go:75

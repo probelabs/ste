@@ -6,11 +6,14 @@
 // Mirror: MIR-7 target (source ste.go, Go).
 "use strict";
 
+// Implements: SW-REQ-029
+
 const dictionary = require("./dictionary.js");
 const markup = require("./markup.js");
 const text = require("./text.js");
+const { dedupeWordForms } = require("./wordform.js");
 
-// Implements: SYS-REQ-004, INT-REQ-001, SW-REQ-008, SW-REQ-029
+// Implements: SYS-REQ-004, INT-REQ-001, SW-REQ-008
 
 // Severity ranks a Diagnostic.
 const SeverityError = 0; // a hard STE violation
@@ -57,6 +60,16 @@ function parse(source) {
   return { source, sentences: text.split(source, null) };
 }
 
+// parseSteps splits plain source text into sentences, marking sentences that
+// start on one of the given 1-based lines as procedure steps. Hosts whose
+// fields are procedure-shaped (acceptance-criterion text governed as one
+// instruction per step) mark every line, which scopes the imperative rules
+// the way a list-item document would. Positions refer to the source.
+// stepLines is a Set (or Map) of 1-based line numbers.
+function parseSteps(source, stepLines) {
+  return { source, sentences: text.split(source, stepLines) };
+}
+
 // parseMarkdown strips markdown syntax, then splits into sentences. List
 // items become procedure steps. Positions refer to the original source.
 function parseMarkdown(source) {
@@ -66,6 +79,12 @@ function parseMarkdown(source) {
 
 // Dictionary is the approved-word dictionary type (see dictionary.js).
 const Dictionary = dictionary.Dictionary;
+
+// An Entry is one dictionary word: its part of speech, approval status,
+// approved alternatives, and approved inflected forms. Hosts build entries
+// in memory to overlay project vocabulary on a loaded dictionary; see
+// Dictionary.mergeEntries. In JavaScript an entry is a plain object
+// {word, part_of_speech, approved, alternatives, forms}.
 
 // loadDictionary reads a ste-dictionary/v1 JSON dictionary file.
 function loadDictionary(path) {
@@ -122,9 +141,12 @@ class Validator {
   }
 
   // validate runs every registered rule and returns diagnostics sorted by
-  // source position, then rule id. The result is deterministic.
+  // source position, then rule id. The result is deterministic. Findings of
+  // the word-form rule family (approved-words, approved-form, ing-form) are
+  // folded to one per token: they describe a single defect — a word outside
+  // its approved dictionary entry — from three angles.
   validate(d) {
-    const diags = [];
+    let diags = [];
     for (const r of this.rules) {
       // A rule may return null, like a nil slice in Go.
       const out = r.check(d, this.env);
@@ -132,6 +154,7 @@ class Validator {
         diags.push(...out);
       }
     }
+    diags = dedupeWordForms(diags);
     // Array.prototype.sort is stable, matching Go's sort.SliceStable.
     diags.sort((a, b) => {
       if (a.line !== b.line) {
@@ -151,6 +174,14 @@ function newValidator(env, ...rules) {
   return new Validator(env, rules);
 }
 
+// catalog returns every rule of the default catalog in stable order, the
+// public re-export of the rule catalog. Feed it to newValidator, or filter
+// it first when a host scopes rules per field class. The require is lazy:
+// the rules engine module imports this module for severities.
+function catalog() {
+  return require("./rules/rules.js").catalog();
+}
+
 module.exports = {
   SeverityError,
   SeverityWarning,
@@ -158,6 +189,7 @@ module.exports = {
   severityString,
   severityFromString,
   parse,
+  parseSteps,
   parseMarkdown,
   Dictionary,
   loadDictionary,
@@ -166,4 +198,5 @@ module.exports = {
   defaultOptions,
   Validator,
   newValidator,
+  catalog,
 };

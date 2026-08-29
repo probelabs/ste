@@ -72,7 +72,8 @@ Exit codes: 0 no findings, 1 findings, 2 execution error.`,
 				doc := parseInput(path, content, forceMarkdown, forcePlain)
 				diags := v.Validate(doc)
 				diags = applySeverityOverrides(diags, severityOverrides)
-				if diags == nil {
+				//mcdc:ignore:defensive diags == nil=T => T -- Validator.Validate always returns a non-nil slice (dedupeWordForms allocates the output) and applySeverityOverrides preserves it [reviewed: REVIEW-110]
+			if diags == nil {
 					diags = []ste.Diagnostic{}
 				}
 				name := path

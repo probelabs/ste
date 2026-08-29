@@ -251,9 +251,9 @@ test("TestApprovedFormIrregularPluralNotSilentlyApproved", () => {
 });
 
 // Verifies: SW-REQ-019
-// MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T => TRUE
-// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
-//mcdc:ignore:defensive SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T => FALSE -- this test fails if an unapproved abbreviation ever passes unflagged [reviewed: REVIEW-56]
+// MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T, caps_emphasis_mid_sentence=F => TRUE
+// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F, caps_emphasis_mid_sentence=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
+//mcdc:ignore:defensive SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T, caps_emphasis_mid_sentence=F => FALSE -- this test fails if an unapproved abbreviation ever passes unflagged [reviewed: REVIEW-56]
 // SW-REQ-019:edge_case:nominal
 // SW-REQ-019:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -267,21 +267,29 @@ test("TestAbbreviation", () => {
 });
 
 test("TestAbbreviationAllCapsUnknown", () => {
-  const diags = check(Abbreviation, "Remove the XYZZY valve.");
+  // Sentence-initial ALL-CAPS keeps its finding: caps there can be an
+  // emphasized sentence word. (Mid-sentence caps are exempt — see
+  // TestAbbreviationAllCapsMidSentenceExempt.)
+  const diags = check(Abbreviation, "XYZZY valves must be removed.");
   assert.ok(diags.length === 1 && diags[0].severity === engine.SeverityWarning, `diags = ${JSON.stringify(diags)}`);
 });
 
 // Verifies: SW-REQ-016
-// MCDC SW-REQ-016: finding_at_number_position=T, number_lacks_approved_unit=T, number_start_flagged=T, sentence_starts_with_numeral=T => TRUE
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=F, number_start_flagged=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=T, number_start_flagged=T, sentence_starts_with_numeral=T => FALSE -- this test fails if the finding for a flagged numeral ever disappears [reviewed: REVIEW-76]
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=T, number_lacks_approved_unit=T, number_start_flagged=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
+// MCDC SW-REQ-016: finding_at_number_position=T, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=T, numeral_in_list_context=T, sentence_starts_with_numeral=T => TRUE
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=F, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=T, numeral_in_list_context=T, sentence_starts_with_numeral=T => FALSE -- this test fails if the finding for a flagged numeral ever disappears [reviewed: REVIEW-76]
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=T, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=T, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
 // SW-REQ-016:edge_case:nominal
 // SW-REQ-016:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 test("TestNumbersStartWithNumeral", () => {
   const diags = check(Numbers, "5 valves are in the unit.");
   assert.ok(diags.length === 1 && diags[0].severity === engine.SeverityError, `diags = ${JSON.stringify(diags)}`);
+  // All triggers active: a numeral-initial sentence whose numeral runs
+  // into a comma (list context), a second numeral with an unapproved unit
+  // candidate, and a third numeral followed by a plain English word.
+  const allTriggers = check(Numbers, "3, 5 px and 2 valves remain.");
+  assert.equal(allTriggers.length, 2, `diags = ${JSON.stringify(allTriggers)}, want the sentence-start finding and the px unit finding`);
 });
 
 test("TestNumbersUnitSpacing", () => {
@@ -290,13 +298,16 @@ test("TestNumbersUnitSpacing", () => {
 });
 
 // Verifies: SW-REQ-016
-// MCDC SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=F, number_start_flagged=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=F, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 test("TestNumbersApprovedUnit", () => {
   const got = check(Numbers, "Set the pressure to 5 kPa.");
   assert.equal(got.length, 0, `got ${JSON.stringify(got)}`);
 });
 
+// Verifies: SW-REQ-016
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => FALSE -- this test fails if an unapproved unit candidate ever passes unflagged [reviewed: REVIEW-76]
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 test("TestNumbersUnapprovedUnit", () => {
   const diags = check(Numbers, "Set the pressure to 5 psi.");
   assert.equal(diags.length, 1, `diags = ${JSON.stringify(diags)}`);
@@ -318,9 +329,10 @@ test("TestNounCluster", () => {
 });
 
 // Verifies: SW-REQ-013
-// MCDC SW-REQ-013: ing_form_flagged=T, ing_word_unapproved=T => TRUE
-// MCDC SW-REQ-013: ing_form_flagged=F, ing_word_unapproved=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
-//mcdc:ignore:defensive SW-REQ-013: ing_form_flagged=F, ing_word_unapproved=T => FALSE -- this test fails if an unapproved -ing form ever passes unflagged [reviewed: REVIEW-50]
+// MCDC SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=T, ing_word_unapproved=T, stem_is_dictionary_verb=T => TRUE
+// MCDC SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => TRUE [no-action: the unapproved -ing word without verb evidence asserts zero diagnostics]
+// MCDC SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=F, stem_is_dictionary_verb=F => TRUE [no-action: the approved -ing word with auxiliary evidence asserts zero diagnostics]
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=T => FALSE -- this test fails if an unapproved -ing form with verb evidence ever passes unflagged [reviewed: REVIEW-50]
 // SW-REQ-013:edge_case:nominal
 // SW-REQ-013:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -329,6 +341,15 @@ test("TestIngForm", () => {
   assert.equal(diags.length, 1, `diags = ${JSON.stringify(diags)}`);
   const got = check(IngForm, "Remove the valve.");
   assert.equal(got.length, 0, `got ${JSON.stringify(got)}`);
+  // Both evidence channels active: auxiliary and a dictionary verb stem.
+  const both = check(IngForm, "The tool is removing the valve.");
+  assert.equal(both.length, 1, `diags = ${JSON.stringify(both)}, want the removing finding`);
+  // Approved -ing noun with auxiliary evidence stays silent.
+  const approved = check(IngForm, "The system is embedding the font.");
+  assert.equal(approved.length, 0, `approved -ing word must not flag: ${JSON.stringify(approved)}`);
+  // Unapproved -ing word without verb evidence reads as a noun: silent.
+  const noEvidence = check(IngForm, "The sibling value loads.");
+  assert.equal(noEvidence.length, 0, `-ing word without verb evidence must not flag: ${JSON.stringify(noEvidence)}`);
 });
 
 // Verifies: SW-REQ-014
@@ -800,4 +821,125 @@ test("TestCatalogRulesNilDictionary", () => {
       // rule reported nothing with nil dictionary, as in Go
     }
   }
+});
+
+// fullEnv builds the embedded ASD-STE100 dictionary environment for tests
+// that need coverage beyond the small sample dictionary.
+function fullEnv() {
+  return { dict: full(), opts: defaultOptions() };
+}
+
+// --- Calibration false-positive clusters (fix/calibration-fp-clusters) ---
+
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1: "1, or 2")
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertions prove plain English words after numerals stay silent]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestNumbersEnumerationWordIsNotUnit", () => {
+  // "0, 1, or 17" enumerates values; a numeral in a list is not a
+  // quantity, so no following word is its unit.
+  const got = check(Numbers, "Values 0, 1, or 17 stay the same.");
+  assert.equal(got.length, 0, `got ${JSON.stringify(got)}, want 0`);
+  // "or" is a dictionary conjunction, not a unit candidate, and the
+  // numeral is no list item: the plain-word guard alone keeps it silent.
+  const plainWord = check(Numbers, "The limit is 5 or so.");
+  assert.equal(plainWord.length, 0, `got ${JSON.stringify(plainWord)}, want 0`);
+});
+
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1: parenthetical reference)
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=T, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves a parenthetical numeral reports no unit finding]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestNumbersParentheticalNumeralIsNotQuantity", () => {
+  // "3.3.2)" closes a parenthetical reference; the numeral is not a
+  // quantity, so "hex" after it is not an unapproved unit.
+  const got = check(Numbers, "The check (RFC4647 section 3.3.2), hex digits pass.");
+  assert.equal(got.length, 0, `got ${JSON.stringify(got)}, want 0`);
+});
+
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1 boundary: real units)
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestNumbersQuantityUnitStillFlagged", () => {
+  // A genuine unit candidate after a quantity stays flagged: "px" is no
+  // dictionary word and the numeral is not list punctuation.
+  const diags = check(Numbers, "The value is 10 px wide.");
+  assert.ok(diags.length === 1 && diags[0].message.includes('"px"'),
+    `diags = ${JSON.stringify(diags)}, want the px unit finding`);
+});
+
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2: -ing technical names)
+// MCDC SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => TRUE [no-action: the zero-diagnostic assertion proves the noun reading stays silent]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestIngFormNounReadsAsTechnicalName", () => {
+  // "string" names a technical noun. The dictionary knows no verb stem
+  // for it and no auxiliary introduces it, so the rule reads it as a
+  // technical name (ASD-STE100 permits those) and stays silent.
+  const got = new IngForm().check(parse("The string value is the exact string from the input."), fullEnv());
+  assert.equal(got.length, 0, `got ${JSON.stringify(got)}, want 0`);
+});
+
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2 boundary: real gerunds)
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=T => FALSE -- this test fails if a gerund of a dictionary verb ever passes unflagged [reviewed: REVIEW-50]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestIngFormGerundOfDictionaryVerbStillFlagged", () => {
+  // "drop" is a dictionary verb entry, so "dropping" IS a verb form and
+  // stays flagged even in noun position.
+  const got = new IngForm().check(parse("The dropping of frames breaks the test."), fullEnv());
+  assert.ok(got.length === 1 && got[0].message.includes("dropping"),
+    `got ${JSON.stringify(got)}, want the dropping finding`);
+});
+
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2: auxiliary evidence)
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => FALSE -- this test fails if an auxiliary-introduced unapproved -ing form ever passes unflagged [reviewed: REVIEW-50]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestIngFormAuxiliaryEvidenceStillFlagged", () => {
+  // "parse" is absent from the STE100 dictionary, but the auxiliary "is"
+  // marks "parsing" as a progressive verb form: flagged. "string" in the
+  // same sentence has no verb evidence: silent.
+  const got = new IngForm().check(parse("The string is parsing the input."), fullEnv());
+  assert.ok(got.length === 1 && got[0].message.includes("parsing"),
+    `got ${JSON.stringify(got)}, want the parsing finding only`);
+});
+
+// Verifies: SW-REQ-020
+// (calibration FP cluster 3: double reporting)
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestApprovedFormRequiresApprovedBase", () => {
+  // "leverages" resolves to the UNAPPROVED entry "leverage". The
+  // inflection of an unapproved base is the approved-words rule's report;
+  // a second finding for the same defect is double reporting.
+  const got = check(ApprovedForm, "The gate leverages the config.");
+  assert.equal(got.length, 0, `got ${JSON.stringify(got)}, want 0`);
+});
+
+// Verifies: SW-REQ-019
+// (calibration FP cluster 4: ALL-CAPS emphasis)
+// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T, caps_emphasis_mid_sentence=T => TRUE [no-action: the zero-diagnostic assertions prove mid-sentence caps stay silent]
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestAbbreviationAllCapsMidSentenceExempt", () => {
+  // Mid-sentence ALL-CAPS tokens are technical names or caps emphasis
+  // (EOF, JSON, WPT), not abbreviations needing expansion: exempt.
+  for (const src of [
+    "The parser reads EOF and stops.",
+    "The parser stores JSON data.",
+    "The WPT suite passes.",
+  ]) {
+    const got = check(Abbreviation, src);
+    assert.equal(got.length, 0, `${src}: got ${JSON.stringify(got)}, want 0`);
+  }
+});
+
+// Verifies: SW-REQ-019
+// (calibration FP cluster 4 boundary: sentence start)
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestAbbreviationSentenceInitialAllCapsStillFlagged", () => {
+  // Sentence-initial ALL-CAPS stays flagged: caps there can be an
+  // emphasized sentence word, so the rule keeps its signal.
+  const diags = check(Abbreviation, "EOF marks the end of the data.");
+  assert.ok(diags.length === 1 && diags[0].message.includes("EOF"),
+    `diags = ${JSON.stringify(diags)}, want the EOF finding`);
 });

@@ -1,5 +1,5 @@
 checklist: onboard_v1
-updated_at: "2026-08-28T16:07:05Z"
+updated_at: "2026-08-29T18:03:28Z"
 steps:
     ac-sweep:
         status: confirmed
@@ -10,10 +10,10 @@ steps:
         check_results:
             - id: acceptance_criteria_witnessed
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: acceptance_witness_quality
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     annotations-heavy:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:18Z"
@@ -23,10 +23,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: obligation_witness_grounded
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     coverage:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:56Z"
@@ -54,7 +54,7 @@ steps:
         check_results:
             - id: code_mcdc_measure
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     debt-standing:
         status: confirmed
         confirmed_at: "2026-08-26T11:13:08Z"
@@ -63,10 +63,10 @@ steps:
         check_results:
             - id: known_issues_reviewed
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: waivers_reviewed
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     hazard:
         status: confirmed
         confirmed_at: "2026-08-26T11:09:22Z"
@@ -76,7 +76,7 @@ steps:
         check_results:
             - id: spec_lint_hazard_consequence
               status: info
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     history-mine:
         status: confirmed
         confirmed_at: "2026-08-26T11:11:56Z"
@@ -85,10 +85,10 @@ steps:
         check_results:
             - id: problem_reports_reviewed
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: change_evidence_complete
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     init:
         status: not_applicable
         confirmed_at: "2026-08-24T19:26:05Z"
@@ -118,7 +118,7 @@ steps:
         check_results:
             - id: residual_kill_hygiene
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     skeleton:
         status: not_applicable
         confirmed_at: "2026-08-24T19:32:45Z"
@@ -139,22 +139,22 @@ steps:
               at: "2026-08-24T19:32:45Z"
     spec-review-1:
         status: confirmed
-        confirmed_at: "2026-08-28T16:04:57Z"
+        confirmed_at: "2026-08-29T17:55:32Z"
         confirmed_by: agent
-        note: 'already done: SW-REQ-020 FRETish reviewed for structure/ambiguity when extending with plural_of_approved_noun guard; suspect links re-reviewed via proof trace review --suspect'
+        note: 'already done: SW-REQ-013/016/019 FRETish remodeled with causal guard variables; suspect links re-reviewed via proof trace review --suspect'
         check_results:
             - id: spec_lint_decomposition_adds_refinement
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: spec_lint_formalization_quality
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: solver_modeling_opportunity
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: under_modeled_requirements_clean
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     spec-review-2:
         status: confirmed
         confirmed_at: "2026-08-27T07:58:43Z"
@@ -163,10 +163,10 @@ steps:
         check_results:
             - id: spec_lint_spec_conformance_review_grounded
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: software_formalization_complete
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     surface-matrix:
         status: confirmed
         confirmed_at: "2026-08-26T11:06:51Z"
@@ -175,29 +175,29 @@ steps:
         scope_key: .
     traces-light:
         status: confirmed
-        confirmed_at: "2026-08-24T19:42:48Z"
+        confirmed_at: "2026-08-29T17:55:13Z"
         confirmed_by: agent
-        note: 43/43 functions traced via Implements/Verifies; autolink linked all SW/SYS/INT reqs.
+        note: 'already done: public rules.Catalog annotated Implements SW-REQ-008, dedupe/betterWordForm moved to wordform.go with Implements SW-REQ-008, SW-REQ-029 anchored at import block; lint_clean and orphan checks green'
         scope_key: .
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: orphan_code_clean
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
     variables:
         status: confirmed
-        confirmed_at: "2026-08-28T16:03:28Z"
+        confirmed_at: "2026-08-29T17:55:32Z"
         confirmed_by: agent
-        note: 'already done: plural_of_approved_noun added as typed bool input var in subsystem layer; variables_declared and orphan checks green'
+        note: 'already done: six new typed bool input vars added in subsystem layer (verb evidence channels, unit guards, caps exemption); variable_drift and variables_declared green'
         check_results:
             - id: variable_orphans_clean
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: variables_declared
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"
             - id: variable_drift
               status: pass
-              at: "2026-08-28T16:06:59Z"
+              at: "2026-08-29T18:03:20Z"

@@ -200,6 +200,26 @@ variables:
       type: bool
       direction: input
       description: word is a regular plural whose singular is an approved noun entry
+    - name: caps_emphasis_mid_sentence
+      type: bool
+      direction: input
+      description: ALL-CAPS token sits mid-sentence, reading as a technical name or caps emphasis rather than an abbreviation needing expansion
+    - name: next_word_plain_english
+      type: bool
+      direction: input
+      description: 'the word after the numeral is a dictionary-known English word: an entry, a declared form, or a strippable inflection of one'
+    - name: numeral_in_list_context
+      type: bool
+      direction: input
+      description: the numeral's source text runs directly into a comma or right parenthesis, marking a list item or parenthetical reference rather than a quantity
+    - name: stem_is_dictionary_verb
+      type: bool
+      direction: input
+      description: the -ing word's stem, direct or restored by e-suffix or doubled-consonant stripping, is a dictionary verb entry, approved or not
+    - name: auxiliary_introduces_ing
+      type: bool
+      direction: input
+      description: an auxiliary verb or the infinitive marker to immediately precedes the -ing word in its sentence
 independence:
     declared: true
     reason: Each STE rule constrains an independent textual property (sentence length, voice, approved words, punctuation, and so on); rules share no state and cannot contradict by construction.

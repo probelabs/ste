@@ -1,0 +1,9 @@
+id: REVIEW-111
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-28T19:37:55Z"
+subject: SW-REQ-016
+decision: approved
+comment: 'Code-level MC/DC: numeralEndsListPunct computes pos = Column-1+len(Text) with 1-based columns and non-empty token text, so pos >= 0 holds for every real token; the pos >= 0 = F row is unreachable.'
+citations:
+    - internal/rules/numbers.go:138

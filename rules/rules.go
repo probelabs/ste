@@ -9,6 +9,8 @@ import (
 	internalrules "github.com/probelabs/ste/internal/rules"
 )
 
+// Implements: SW-REQ-008
+
 // Catalog returns every rule of the default catalog in stable order. Feed it
 // to ste.NewValidator, or filter it first when a host scopes rules per field
 // class.

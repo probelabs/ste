@@ -266,3 +266,14 @@ test("formApproved direct hit", () => {
   const [e, approved, resolved] = d.formApproved("remove");
   assert.ok(resolved && approved && e.word === "remove", "formApproved(remove) must resolve approved");
 });
+
+// KnowsForm backs the numbers rule's unit guard: a declared form of an
+// entry ("has" for "have") is an English word, not a unit symbol.
+test("TestKnowsForm", () => {
+  const d = sample();
+  assert.ok(d.knowsForm("has") && d.knowsForm("HAS"),
+    "has is a declared form of have, case-insensitively");
+  assert.ok(d.knowsForm("strings"), "strings is a declared form of string");
+  assert.ok(!d.knowsForm("hazz") && !d.knowsForm("stringss"),
+    "words that are no entry form must not resolve");
+});

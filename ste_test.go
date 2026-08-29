@@ -206,3 +206,18 @@ func TestParseStepsMarksStepSentences(t *testing.T) {
 		t.Fatalf("second sentence line = %d, want 3", d.Sentences[1].Line)
 	}
 }
+
+// Verifies: SW-REQ-008
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestBetterWordFormSeverityEdges(t *testing.T) {
+	// An error outweighs a warning whatever the rule ranks are: the
+	// approved-words error beats the more specific approved-form warning.
+	errFinding := Diagnostic{Rule: "approved-words", Severity: SeverityError}
+	warnFinding := Diagnostic{Rule: "approved-form", Severity: SeverityWarning}
+	if !betterWordForm(errFinding, warnFinding) {
+		t.Error("an error finding must outrank a warning finding")
+	}
+	if betterWordForm(warnFinding, errFinding) {
+		t.Error("a warning finding must not outrank an error finding")
+	}
+}

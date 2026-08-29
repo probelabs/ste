@@ -12,6 +12,13 @@ const { quotedOr } = require("./approved_words.js");
 // counts as an abbreviation when it is two or more capital letters or holds an
 // internal period ("e.g."). Approved abbreviations are dictionary entries with
 // the abbreviation flag.
+//
+// An ALL-CAPS token that is NOT sentence-initial is exempt: mid-sentence caps
+// are technical names or caps emphasis ("EOF", "JSON", "WPT"), which
+// ASD-STE100 accepts without expansion, not abbreviations. Sentence-initial
+// caps keep their finding: there caps can be an emphasized sentence word.
+// Abbreviations the dictionary explicitly declares unapproved still report at
+// any position and capitalization.
 class Abbreviation {
   // id returns the rule identifier.
   id() {
@@ -35,7 +42,8 @@ class Abbreviation {
     }
     const diags = [];
     for (const s of d.sentences) {
-      for (const w of s.words) {
+      for (let si = 0; si < s.words.length; si++) {
+        const w = s.words[si];
         if (!allCapsRe.test(w.text) && !innerDotRe.test(w.text)) {
           continue;
         }
@@ -62,6 +70,11 @@ class Abbreviation {
         } else if (known && entry.approved && !entry.abbreviation) {
           // A real word in all caps is not an abbreviation.
         } else {
+          // Mid-sentence ALL-CAPS is a technical name or caps
+          // emphasis, not an abbreviation needing expansion.
+          if (allCapsRe.test(w.text) && si > 0) { // proof:domain-exempt: caps-position heuristic; ASD-STE100 names no sentence-position bound
+            continue;
+          }
           diags.push({
             rule: this.id(),
             severity: engine.SeverityWarning,

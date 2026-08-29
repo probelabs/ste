@@ -107,7 +107,7 @@ func ingOfVerbStem(dict *ste.Dictionary, word string) bool {
 	}
 	stem := lw[:len(lw)-3]
 	candidates := []string{stem, stem + "e"}
-	if len(stem) >= 3 && stem[len(stem)-1] == stem[len(stem)-2] {
+	if len(stem) >= 3 && stem[len(stem)-1] == stem[len(stem)-2] { // proof:domain-exempt: doubled-consonant stem guard needs two letters to compare; English orthography, not an STE bound
 		single := stem[:len(stem)-1]
 		candidates = append(candidates, single, single+"e")
 	}

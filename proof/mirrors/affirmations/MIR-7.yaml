@@ -1,7 +1,7 @@
 schema_version: 1
 mirror_id: MIR-7
-source_digest: sha256:799ff88d79c20a0d74c17ff83e4c5e63d48595129b482185410f67d48ae6c911
-target_digest: sha256:3f6e258a71aea644ff19e9ae9ba8e8da38c9f4abda4a7c58ceeef491d1876be2
+source_digest: sha256:efa400dfc38519272c7aff62943a6f168269ffa7b3530438a74d0caada055a6e
+target_digest: sha256:7cb249d8bcff8965dd94c21f1df7185521b7c46058a85b579a2cf23012873990
 reviewer: human:Leonid Bugaev
-reason: 'Baseline: dual-implementation release v1.2.0, both sides verified and released together'
-affirmed_at: "2026-08-28T13:16:25Z"
+reason: 'Reviewed drift: wordform.go split mirrored as node/src/wordform.js; SW-REQ-029 import-block anchor mirrored; dedupe fold semantics identical; 238 Node tests and go test green. Current content is the accepted baseline.'
+affirmed_at: "2026-08-29T18:00:11Z"

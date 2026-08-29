@@ -219,9 +219,9 @@ func TestApprovedFormIrregularPluralNotSilentlyApproved(t *testing.T) {
 }
 
 // Verifies: SW-REQ-019
-// MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T => TRUE
-// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
-//mcdc:ignore:defensive SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T => FALSE -- this test fails if an unapproved abbreviation ever passes unflagged [reviewed: REVIEW-56]
+// MCDC SW-REQ-019: abbreviation_flagged=T, abbreviation_unapproved=T, caps_emphasis_mid_sentence=F => TRUE
+// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=F, caps_emphasis_mid_sentence=F => TRUE [no-action: the clean-sentence case asserts zero diagnostics]
+//mcdc:ignore:defensive SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T, caps_emphasis_mid_sentence=F => FALSE -- this test fails if an unapproved abbreviation ever passes unflagged [reviewed: REVIEW-56]
 // SW-REQ-019:edge_case:nominal
 // SW-REQ-019:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -250,10 +250,10 @@ func TestAbbreviationAllCapsUnknown(t *testing.T) {
 }
 
 // Verifies: SW-REQ-016
-// MCDC SW-REQ-016: finding_at_number_position=T, number_lacks_approved_unit=T, number_start_flagged=T, sentence_starts_with_numeral=T => TRUE
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=F, number_start_flagged=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=T, number_start_flagged=T, sentence_starts_with_numeral=T => FALSE -- this test fails if the finding for a flagged numeral ever disappears [reviewed: REVIEW-76]
-//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=T, number_lacks_approved_unit=T, number_start_flagged=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
+// MCDC SW-REQ-016: finding_at_number_position=T, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=T, numeral_in_list_context=T, sentence_starts_with_numeral=T => TRUE
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=F, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=T, numeral_in_list_context=T, sentence_starts_with_numeral=T => FALSE -- this test fails if the finding for a flagged numeral ever disappears [reviewed: REVIEW-76]
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=T, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=T, sentence_starts_with_numeral=T => FALSE -- this test fails if a numeral-initial sentence ever passes unflagged [reviewed: REVIEW-76]
 // SW-REQ-016:edge_case:nominal
 // SW-REQ-016:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -261,6 +261,13 @@ func TestNumbersStartWithNumeral(t *testing.T) {
 	diags := check(t, Numbers{}, "5 valves are in the unit.")
 	if len(diags) != 1 || diags[0].Severity != ste.SeverityError {
 		t.Fatalf("diags = %v", diags)
+	}
+	// All triggers active: a numeral-initial sentence whose numeral runs
+	// into a comma (list context), a second numeral with an unapproved unit
+	// candidate, and a third numeral followed by a plain English word.
+	diags = check(t, Numbers{}, "3, 5 px and 2 valves remain.")
+	if len(diags) != 2 {
+		t.Fatalf("diags = %v, want the sentence-start finding and the px unit finding", diags)
 	}
 }
 
@@ -272,7 +279,7 @@ func TestNumbersUnitSpacing(t *testing.T) {
 }
 
 // Verifies: SW-REQ-016
-// MCDC SW-REQ-016: finding_at_number_position=F, number_lacks_approved_unit=F, number_start_flagged=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=F, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestNumbersApprovedUnit(t *testing.T) {
 	if got := check(t, Numbers{}, "Set the pressure to 5 kPa."); len(got) != 0 {
@@ -280,6 +287,9 @@ func TestNumbersApprovedUnit(t *testing.T) {
 	}
 }
 
+// Verifies: SW-REQ-016
+//mcdc:ignore:defensive SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => FALSE -- this test fails if an unapproved unit candidate ever passes unflagged [reviewed: REVIEW-76]
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
 func TestNumbersUnapprovedUnit(t *testing.T) {
 	diags := check(t, Numbers{}, "Set the pressure to 5 psi.")
 	if len(diags) != 1 {
@@ -306,9 +316,10 @@ func TestNounCluster(t *testing.T) {
 }
 
 // Verifies: SW-REQ-013
-// MCDC SW-REQ-013: ing_form_flagged=T, ing_word_unapproved=T => TRUE
-// MCDC SW-REQ-013: ing_form_flagged=F, ing_word_unapproved=F => TRUE [no-action: the zero-diagnostic assertion proves nothing was flagged]
-//mcdc:ignore:defensive SW-REQ-013: ing_form_flagged=F, ing_word_unapproved=T => FALSE -- this test fails if an unapproved -ing form ever passes unflagged [reviewed: REVIEW-50]
+// MCDC SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=T, ing_word_unapproved=T, stem_is_dictionary_verb=T => TRUE
+// MCDC SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => TRUE [no-action: the unapproved -ing word without verb evidence asserts zero diagnostics]
+// MCDC SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=F, stem_is_dictionary_verb=F => TRUE [no-action: the approved -ing word with auxiliary evidence asserts zero diagnostics]
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=T => FALSE -- this test fails if an unapproved -ing form with verb evidence ever passes unflagged [reviewed: REVIEW-50]
 // SW-REQ-013:edge_case:nominal
 // SW-REQ-013:nil_safety:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
@@ -319,6 +330,19 @@ func TestIngForm(t *testing.T) {
 	}
 	if got := check(t, IngForm{}, "Remove the valve."); len(got) != 0 {
 		t.Fatalf("got %v", got)
+	}
+	// Both evidence channels active: auxiliary and a dictionary verb stem.
+	diags = check(t, IngForm{}, "The tool is removing the valve.")
+	if len(diags) != 1 {
+		t.Fatalf("diags = %v, want the removing finding", diags)
+	}
+	// Approved -ing noun with auxiliary evidence stays silent.
+	if got := check(t, IngForm{}, "The system is embedding the font."); len(got) != 0 {
+		t.Fatalf("approved -ing word must not flag: %v", got)
+	}
+	// Unapproved -ing word without verb evidence reads as a noun: silent.
+	if got := check(t, IngForm{}, "The sibling value loads."); len(got) != 0 {
+		t.Fatalf("-ing word without verb evidence must not flag: %v", got)
 	}
 }
 
@@ -580,10 +604,9 @@ func fullEnv(t *testing.T) *ste.Env {
 
 // --- Calibration false-positive clusters (fix/calibration-fp-clusters) ---
 
-// Verifies: SW-REQ-016 (calibration FP cluster 1: "1, or 2")
-// MCDC SW-REQ-016: unit_candidate_is_english_word=T => TRUE — "or" is a
-// dictionary conjunction and "stay" a dictionary verb, so neither is a unit
-// candidate and the enumeration reports nothing.
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1: "1, or 2")
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=T, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=F, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertions prove plain English words after numerals stay silent]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestNumbersEnumerationWordIsNotUnit(t *testing.T) {
 	// "0, 1, or 17" enumerates values; a numeral in a list is not a
@@ -591,9 +614,16 @@ func TestNumbersEnumerationWordIsNotUnit(t *testing.T) {
 	if got := check(t, Numbers{}, "Values 0, 1, or 17 stay the same."); len(got) != 0 {
 		t.Fatalf("got %v, want 0", got)
 	}
+	// "or" is a dictionary conjunction, not a unit candidate, and the
+	// numeral is no list item: the plain-word guard alone keeps it silent.
+	if got := check(t, Numbers{}, "The limit is 5 or so."); len(got) != 0 {
+		t.Fatalf("got %v, want 0", got)
+	}
 }
 
-// Verifies: SW-REQ-016 (calibration FP cluster 1: parenthetical reference)
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1: parenthetical reference)
+// MCDC SW-REQ-016: finding_at_number_position=F, next_word_plain_english=F, number_lacks_approved_unit=T, number_start_flagged=F, numeral_in_list_context=T, sentence_starts_with_numeral=F => TRUE [no-action: the zero-diagnostic assertion proves a parenthetical numeral reports no unit finding]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestNumbersParentheticalNumeralIsNotQuantity(t *testing.T) {
 	// "3.3.2)" closes a parenthetical reference; the numeral is not a
@@ -603,7 +633,8 @@ func TestNumbersParentheticalNumeralIsNotQuantity(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-016 (calibration FP cluster 1 boundary: real units)
+// Verifies: SW-REQ-016
+// (calibration FP cluster 1 boundary: real units)
 // reqproof:proptest:skip example-based calibration regression witness
 func TestNumbersQuantityUnitStillFlagged(t *testing.T) {
 	// A genuine unit candidate after a quantity stays flagged: "px" is no
@@ -614,7 +645,9 @@ func TestNumbersQuantityUnitStillFlagged(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-013 (calibration FP cluster 2: -ing technical names)
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2: -ing technical names)
+// MCDC SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => TRUE [no-action: the zero-diagnostic assertion proves the noun reading stays silent]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestIngFormNounReadsAsTechnicalName(t *testing.T) {
 	// "string" names a technical noun. The dictionary knows no verb stem
@@ -626,8 +659,9 @@ func TestIngFormNounReadsAsTechnicalName(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-013 (calibration FP cluster 2 boundary: real gerunds)
-// MCDC SW-REQ-013: ing_form_flagged=T, ing_word_unapproved=T => TRUE
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2 boundary: real gerunds)
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=F, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=T => FALSE -- this test fails if a gerund of a dictionary verb ever passes unflagged [reviewed: REVIEW-50]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestIngFormGerundOfDictionaryVerbStillFlagged(t *testing.T) {
 	// "drop" is a dictionary verb entry, so "dropping" IS a verb form and
@@ -638,7 +672,9 @@ func TestIngFormGerundOfDictionaryVerbStillFlagged(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-013 (calibration FP cluster 2: auxiliary evidence)
+// Verifies: SW-REQ-013
+// (calibration FP cluster 2: auxiliary evidence)
+//mcdc:ignore:defensive SW-REQ-013: auxiliary_introduces_ing=T, ing_form_flagged=F, ing_word_unapproved=T, stem_is_dictionary_verb=F => FALSE -- this test fails if an auxiliary-introduced unapproved -ing form ever passes unflagged [reviewed: REVIEW-50]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestIngFormAuxiliaryEvidenceStillFlagged(t *testing.T) {
 	// "parse" is absent from the STE100 dictionary, but the auxiliary "is"
@@ -650,7 +686,8 @@ func TestIngFormAuxiliaryEvidenceStillFlagged(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-020 (calibration FP cluster 3: double reporting)
+// Verifies: SW-REQ-020
+// (calibration FP cluster 3: double reporting)
 // reqproof:proptest:skip example-based calibration regression witness
 func TestApprovedFormRequiresApprovedBase(t *testing.T) {
 	// "leverages" resolves to the UNAPPROVED entry "leverage". The
@@ -661,7 +698,9 @@ func TestApprovedFormRequiresApprovedBase(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-019 (calibration FP cluster 4: ALL-CAPS emphasis)
+// Verifies: SW-REQ-019
+// (calibration FP cluster 4: ALL-CAPS emphasis)
+// MCDC SW-REQ-019: abbreviation_flagged=F, abbreviation_unapproved=T, caps_emphasis_mid_sentence=T => TRUE [no-action: the zero-diagnostic assertions prove mid-sentence caps stay silent]
 // reqproof:proptest:skip example-based calibration regression witness
 func TestAbbreviationAllCapsMidSentenceExempt(t *testing.T) {
 	// Mid-sentence ALL-CAPS tokens are technical names or caps emphasis
@@ -677,7 +716,8 @@ func TestAbbreviationAllCapsMidSentenceExempt(t *testing.T) {
 	}
 }
 
-// Verifies: SW-REQ-019 (calibration FP cluster 4 boundary: sentence start)
+// Verifies: SW-REQ-019
+// (calibration FP cluster 4 boundary: sentence start)
 // reqproof:proptest:skip example-based calibration regression witness
 func TestAbbreviationSentenceInitialAllCapsStillFlagged(t *testing.T) {
 	// Sentence-initial ALL-CAPS stays flagged: caps there can be an

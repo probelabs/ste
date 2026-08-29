@@ -1,0 +1,9 @@
+id: REVIEW-109
+kind: design_review
+reviewer: human:unknown
+reviewed_at: "2026-08-28T19:37:54Z"
+subject: SW-REQ-020
+decision: approved
+comment: 'Code-level MC/DC: FormApproved only reports resolved=T with a real base entry, so base.Word is never empty at the flag site; with the new base.Approved guard the evaluated-F row of base.Word != "" remains unreachable.'
+citations:
+    - internal/rules/approved_form.go:59

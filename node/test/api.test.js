@@ -12,6 +12,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const {
   SeverityError,
@@ -20,12 +21,14 @@ const {
   severityString,
   severityFromString,
   parse,
+  parseSteps,
   parseMarkdown,
   loadDictionary,
   sampleDictionary,
   fullDictionary,
   defaultOptions,
   newValidator,
+  catalog,
 } = require("../src/index.js");
 const { sample: dictSample } = require("../src/dictionary.js");
 const { clean } = require("../src/markup.js");
@@ -49,14 +52,15 @@ function fakeRule(id, diags, ran) {
 // Verifies: SW-REQ-008, SYS-REQ-005
 // MCDC SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=T => TRUE
 // MCDC SYS-REQ-005: registered_rule_count_EQ_executed_rule_count=T => TRUE
-//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=F, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- the ranA/ranB assertions fail if any registered rule is skipped [reviewed: REVIEW-74]
-//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=F, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- this test registers custom fakeRule implementations and fails unless they run through the unmodified engine [reviewed: REVIEW-74]
-//mcdc:ignore:defensive SYS-REQ-005: registered_rule_count_EQ_executed_rule_count=F => FALSE -- this test registers two rules and fails unless both execute [reviewed: REVIEW-33]
 // SW-REQ-008:edge_case:nominal
 // SW-REQ-008:nil_safety:nominal
 // SYS-REQ-005:nominal:nominal
 // SYS-REQ-005:totality:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+//
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=F, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- the ranA/ranB assertions fail if any registered rule is skipped [reviewed: REVIEW-74]
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=F, diagnostics_sorted_by_position=T, validation_deterministic=T => FALSE -- this test registers custom fakeRule implementations and fails unless they run through the unmodified engine [reviewed: REVIEW-74]
+//mcdc:ignore:defensive SYS-REQ-005: registered_rule_count_EQ_executed_rule_count=F => FALSE -- this test registers two rules and fails unless both execute [reviewed: REVIEW-33]
 test("validate runs all rules in order", () => {
   const ranA = { value: false };
   const ranB = { value: false };
@@ -71,9 +75,10 @@ test("validate runs all rules in order", () => {
 });
 
 // Verifies: SW-REQ-008
-//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=F => FALSE -- this test validates the same document twice and fails if the results ever differ [reviewed: REVIEW-74]
 // SYS-REQ-004:determinism:nominal
 // reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+//
+//mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=T, validation_deterministic=F => FALSE -- this test validates the same document twice and fails if the results ever differ [reviewed: REVIEW-74]
 test("validate deterministic", () => {
   const v = newValidator({ opts: defaultOptions() });
   const d = parse("One. Two.");
@@ -99,6 +104,7 @@ test("parse empty", () => {
 
 // Edge vectors for code-level MC/DC: every sort comparison branch.
 // SW-REQ-008:nil_safety:negative
+//
 //mcdc:ignore:defensive SW-REQ-008: all_registered_rules_executed=T, catalog_rule_ids_unique=T, custom_rule_runs_without_engine_change=T, diagnostics_sorted_by_position=F, validation_deterministic=T => FALSE -- this test fails if diagnostics are not sorted by position [reviewed: REVIEW-74]
 test("validate sort tiebreaks", () => {
   const r = fakeRule("s", [
@@ -128,6 +134,72 @@ test("validate sort tiebreaks", () => {
     assert.ok(diags2[i].rule === want[i].rule,
       `sorted pass order[${i}] = ${JSON.stringify(diags2[i])}, want ${JSON.stringify(want[i])}`);
   }
+});
+
+test("TestMergeEntriesReplacesAndAdds", () => {
+  const d = fullDictionary();
+  const before = d.len();
+  // "may" ships approved; the overlay decision replaces the whole entry.
+  d.mergeEntries(
+    { word: "may", part_of_speech: "verb", approved: false,
+      alternatives: ["state the condition directly"] },
+    { word: "flurbify", part_of_speech: "noun", approved: false },
+  );
+  const [e, ok] = d.lookup("may");
+  assert.ok(ok && !e.approved && (e.alternatives || []).length === 1 &&
+    e.alternatives[0] === "state the condition directly",
+    `overlay must replace the shipped entry wholesale, got ${JSON.stringify(e)} (known=${ok})`);
+  const [f, fok] = d.lookup("flurbify");
+  assert.ok(fok && !f.approved,
+    `overlay must add absent words, got ${JSON.stringify(f)} (known=${fok})`);
+  assert.equal(d.len(), before + 1,
+    `Len after merge = ${d.len()}, want ${before + 1} (one new word)`);
+});
+
+test("TestMergeEntriesValidation", () => {
+  const d = sampleDictionary();
+  assert.throws(() => d.mergeEntries({ word: "x" }),
+    undefined, "entry without part_of_speech must fail");
+  assert.throws(() => d.mergeEntries({ part_of_speech: "noun" }),
+    undefined, "entry without word must fail");
+});
+
+test("TestMergeFileOverlaysOntoFull", () => {
+  const d = fullDictionary();
+  const before = d.len();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ste-merge-"));
+  const p = path.join(dir, "overlay.json");
+  // "may" ships approved; the file overlay replaces it. "cssomnom" is new.
+  fs.writeFileSync(p, `{
+    "schema": "ste-dictionary/v1",
+    "entries": [
+      {"word": "may", "part_of_speech": "verb", "approved": false,
+       "alternatives": ["state the condition directly"]},
+      {"word": "cssomnom", "part_of_speech": "noun", "approved": true}
+    ]
+  }`);
+  d.mergeFile(p);
+  const [e, ok] = d.lookup("may");
+  assert.ok(ok && !e.approved && (e.alternatives || []).length === 1,
+    `MergeFile must replace the shipped entry wholesale, got ${JSON.stringify(e)} (known=${ok})`);
+  const [c, cok] = d.lookup("cssomnom");
+  assert.ok(cok && c.approved,
+    `MergeFile must add absent words, got ${JSON.stringify(c)} (known=${cok})`);
+  assert.equal(d.len(), before + 1,
+    `Len after MergeFile = ${d.len()}, want ${before + 1}`);
+  const absent = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "ste-merge-")), "absent.json");
+  assert.throws(() => d.mergeFile(absent), undefined, "missing file must fail");
+});
+
+test("TestParseStepsMarksStepSentences", () => {
+  const d = parseSteps("Verify the flag; update the ledger.\n\nRecord the result.\n",
+    new Set([1]));
+  assert.equal(d.sentences.length, 2, `sentences = ${d.sentences.length}, want 2`);
+  assert.ok(d.sentences[0].step && !d.sentences[1].step,
+    `step flags = ${d.sentences[0].step}/${d.sentences[1].step}, want true/false (marked line only)`);
+  // Positions stay source-relative: line 3, the word after the newline.
+  assert.equal(d.sentences[1].line, 3,
+    `second sentence line = ${d.sentences[1].line}, want 3`);
 });
 
 // Acceptance tests for the library-level stakeholder criteria.
@@ -224,6 +296,38 @@ test("acceptance: STK public API stable", () => {
   assert.equal(typeof loadDictionary, "function");
   assert.equal(typeof defaultOptions, "function");
   assert.equal(typeof newValidator, "function");
+});
+
+// Verifies: SW-REQ-008, SW-REQ-003, SW-REQ-013, SW-REQ-020
+// (calibration FP cluster 3: one finding per token per word-form rule family)
+// The word-form rules (approved-words, approved-form, ing-form) describe one
+// defect — a word outside its approved dictionary entry — from three angles.
+// The engine keeps a single finding per token for the family; at equal
+// severity the most specific rule wins.
+// reqproof:proptest:skip example-based calibration regression witness
+test("TestAcceptanceOneWordFormFindingPerToken", () => {
+  const dict = sampleDictionary();
+  const env = { dict, opts: defaultOptions() };
+  const v = newValidator(env, ...catalog());
+  const diags = v.validate(parse("The engine keeps ingesting events."));
+  const found = diags.filter((d) => d.message.includes("ingesting"));
+  assert.equal(found.length, 1,
+    `got ${found.length} findings for the token ingesting, want 1: ${JSON.stringify(diags)}`);
+  assert.equal(found[0].rule, "approved-form",
+    `kept finding rule = ${JSON.stringify(found[0].rule)}, want approved-form (names the base entry and its approved forms)`);
+});
+
+// TestPublicCatalogMatchesInternal pins the re-export: same size, same stable
+// order, same rule ids as the internal catalog.
+test("TestPublicCatalogMatchesInternal", () => {
+  const pub = catalog();
+  const internal = require("../src/rules/rules.js").catalog();
+  assert.equal(pub.length, internal.length,
+    `public catalog size = ${pub.length}, internal = ${internal.length}`);
+  for (let i = 0; i < pub.length; i++) {
+    assert.equal(pub[i].id(), internal[i].id(),
+      `catalog[${i}] = ${pub[i].id()}, want ${internal[i].id()}`);
+  }
 });
 
 // Property-based tests.

@@ -176,3 +176,26 @@ func TestKnowsForm(t *testing.T) {
 		t.Error("words that are no entry form must not resolve")
 	}
 }
+
+// Verifies: SW-REQ-023
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestMergeFileErrorEdges(t *testing.T) {
+	d, err := Full()
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Unreadable file: the error names the file.
+	if err := d.MergeFile(filepath.Join(t.TempDir(), "absent.json")); err == nil {
+		t.Error("a missing file must fail")
+	}
+	// Malformed JSON.
+	malformed := writeTemp(t, `{"schema":`)
+	if err := d.MergeFile(malformed); err == nil {
+		t.Error("malformed JSON must fail")
+	}
+	// Well-formed JSON with the wrong schema marker.
+	bad := writeTemp(t, `{"schema":"ste-dictionary/v0","entries":[]}`)
+	if err := d.MergeFile(bad); err == nil {
+		t.Error("a wrong schema must fail")
+	}
+}

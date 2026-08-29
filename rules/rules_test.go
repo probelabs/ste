@@ -8,6 +8,8 @@ import (
 
 // TestPublicCatalogMatchesInternal pins the re-export: same size, same stable
 // order, same rule ids as the internal catalog.
+//
+// Verifies: SW-REQ-008
 func TestPublicCatalogMatchesInternal(t *testing.T) {
 	pub := Catalog()
 	internal := internalrules.Catalog()

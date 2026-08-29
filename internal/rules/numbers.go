@@ -135,7 +135,7 @@ func numeralEndsListPunct(lines []string, w ste.Word) bool {
 	}
 	runes := []rune(lines[w.Line-1])
 	pos := w.Column - 1 + len([]rune(w.Text))
-	return pos >= 0 && pos < len(runes) && (runes[pos] == ',' || runes[pos] == ')')
+	return pos >= 0 && pos < len(runes) && (runes[pos] == ',' || runes[pos] == ')') //mcdc:ignore:defensive pos >= 0=F => F -- pos = Column-1+len(Text) with 1-based columns and non-empty token text, so pos is never negative [reviewed: REVIEW-111]
 }
 
 func isNumeric(w string) bool {

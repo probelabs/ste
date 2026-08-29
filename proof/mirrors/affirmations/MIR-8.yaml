@@ -1,7 +1,7 @@
 schema_version: 1
 mirror_id: MIR-8
-source_digest: sha256:bbc29314c85139cb39f4daf55f013ae5c273efba89e5d012340e731fd9c4a21a
+source_digest: sha256:aa6560acf17a8bffaffd1ead8f3e353e8e4cc7a151925c9b0aded0b6b1089d73
 target_digest: sha256:4d0419fdc4b7373385630f4cc6a8a0355a08048d1f9a0a720ead8cb645026479
 reviewer: human:Leonid Bugaev
-reason: 'Baseline: dual-implementation release v1.2.0, both sides verified and released together'
-affirmed_at: "2026-08-28T13:16:25Z"
+reason: 'Reviewed drift: only change is a defensive mcdc ignore comment in cmd/ste/check.go (no behavior change); Node CLI needs no port. Current content is the accepted baseline.'
+affirmed_at: "2026-08-29T18:00:11Z"

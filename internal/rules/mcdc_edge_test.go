@@ -475,3 +475,139 @@ func TestPluralOfApprovedNounEdges(t *testing.T) {
 		t.Error("approved noun plural must pass")
 	}
 }
+
+// Verifies: SW-REQ-013
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestIngOfVerbStemEdges(t *testing.T) {
+	d := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"drop","part_of_speech":"verb","approved":true},
+		{"word":"load","part_of_speech":"noun","approved":true}
+	]}`)
+	// Nil dictionary: no stem evidence is possible.
+	if ingOfVerbStem(nil, "dropping") {
+		t.Error("nil dictionary must give no verb evidence")
+	}
+	// No -ing suffix.
+	if ingOfVerbStem(d, "drop") {
+		t.Error("a word without the -ing suffix is not an -ing form")
+	}
+	// Length floor: "ing" alone has no stem.
+	if ingOfVerbStem(d, "ing") {
+		t.Error("bare -ing has no stem")
+	}
+	// Stem shorter than three letters: the doubled-consonant branch is
+	// skipped ("doing" -> stem "do", not a dictionary verb).
+	if ingOfVerbStem(d, "doing") {
+		t.Error("doing: stem do is not a dictionary verb")
+	}
+	// Stem known but not a verb: "load" is a noun entry, so "loading"
+	// has no verb evidence from it.
+	if ingOfVerbStem(d, "loading") {
+		t.Error("loading of a noun stem must not count as verb evidence")
+	}
+	// Doubled final consonant: "dropping" -> stem "dropp" -> "drop".
+	if !ingOfVerbStem(d, "dropping") {
+		t.Error("dropping of the verb drop must count as verb evidence")
+	}
+	// Direct stem hit: "loading" shape with a verb stem ("load" is a noun
+	// here, so use drop without doubling: "droping" is not English; use the
+	// stem candidate itself).
+	if !ingOfVerbStem(d, "droping") {
+		t.Error("droping still resolves the stem candidate drop")
+	}
+}
+
+// Verifies: SW-REQ-013
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestIngVerbEvidenceEdges(t *testing.T) {
+	d := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"drop","part_of_speech":"verb","approved":true}
+	]}`)
+	// An auxiliary introduces the word: "is dropping".
+	s := ste.Sentence{Words: []ste.Word{{Text: "Is", Line: 1, Column: 1}, {Text: "dropping", Line: 1, Column: 4}}}
+	if !ingVerbEvidence(d, s, 1) {
+		t.Error("is dropping: auxiliary evidence expected")
+	}
+	// Sentence-initial word with no verb stem: no evidence is possible.
+	s2 := ste.Sentence{Words: []ste.Word{{Text: "String", Line: 1, Column: 1}, {Text: "data", Line: 1, Column: 8}}}
+	if ingVerbEvidence(d, s2, 0) {
+		t.Error("sentence-initial string must stay without verb evidence")
+	}
+	// Mid-sentence but the previous word is no auxiliary and the stem is
+	// no verb.
+	s3 := ste.Sentence{Words: []ste.Word{{Text: "The", Line: 1, Column: 1}, {Text: "string", Line: 1, Column: 5}}}
+	if ingVerbEvidence(d, s3, 1) {
+		t.Error("the string: no auxiliary, no verb stem")
+	}
+}
+
+// Verifies: SW-REQ-019
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestAbbreviationInnerDotMidSentenceFlagged(t *testing.T) {
+	// A mid-sentence inner-period token that is not ALL-CAPS keeps its
+	// finding: the mid-sentence exemption covers caps emphasis only.
+	diags := check(t, Abbreviation{}, "The x.y format works.")
+	if len(diags) != 1 {
+		t.Fatalf("diags = %v, want exactly one finding for x.y", diags)
+	}
+}
+
+// Verifies: SW-REQ-016
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestIsPlainWordEdges(t *testing.T) {
+	d := dictFromJSON(t, `{"schema":"ste-dictionary/v1","entries":[
+		{"word":"key","part_of_speech":"noun","approved":true},
+		{"word":"have","part_of_speech":"verb","approved":true,"forms":["has"]}
+	]}`)
+	// Nil dictionary: nothing is provable and the guard stays open.
+	if isPlainWord(nil, "key") {
+		t.Error("nil dictionary knows no plain words")
+	}
+	// Direct entry.
+	if !isPlainWord(d, "key") {
+		t.Error("a dictionary entry is a plain word")
+	}
+	// Strippable stem resolves: "keys" -> "key".
+	if !isPlainWord(d, "keys") {
+		t.Error("an inflection of a known entry is a plain word")
+	}
+	// Declared form with no strippable stem: "has" of "have".
+	if !isPlainWord(d, "has") {
+		t.Error("a declared form is a plain word")
+	}
+	// Unknown word.
+	if isPlainWord(d, "blorf") {
+		t.Error("an unknown word is not provably plain")
+	}
+}
+
+// Verifies: SW-REQ-016
+// reqproof:proptest:skip example-based requirement witness carrying MC/DC row or obligation evidence; property coverage lives in TestProperty harnesses
+func TestNumeralEndsListPunctEdges(t *testing.T) {
+	lines := []string{"0, 1, or 17", "use 3 widgets"}
+	// Line number below the source range.
+	if numeralEndsListPunct(lines, ste.Word{Text: "3", Line: 0, Column: 5}) {
+		t.Error("line 0 is out of range")
+	}
+	// Line number above the source range.
+	if numeralEndsListPunct(lines, ste.Word{Text: "3", Line: 99, Column: 1}) {
+		t.Error("line beyond the source is out of range")
+	}
+	// Numeral runs into a comma: a list item.
+	if !numeralEndsListPunct(lines, ste.Word{Text: "0", Line: 1, Column: 1}) {
+		t.Error("0 followed by a comma is a list item")
+	}
+	// Numeral runs into a right parenthesis: a parenthetical reference.
+	lines2 := []string{"see section 3.3.2) for details"}
+	if !numeralEndsListPunct(lines2, ste.Word{Text: "3.3.2", Line: 1, Column: 13}) {
+		t.Error("3.3.2 followed by ) is a parenthetical reference")
+	}
+	// Numeral at the end of the line: no character follows.
+	if numeralEndsListPunct([]string{"count 3"}, ste.Word{Text: "3", Line: 1, Column: 7}) {
+		t.Error("a numeral at line end has no list punctuation")
+	}
+	// An ordinary word follows: no list punctuation.
+	if numeralEndsListPunct(lines, ste.Word{Text: "3", Line: 2, Column: 5}) {
+		t.Error("3 followed by a word is not list punctuation")
+	}
+}

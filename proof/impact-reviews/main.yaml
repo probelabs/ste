@@ -1,27 +1,27 @@
 schema_version: 1
 branch: main
-generated_at: "2026-08-28T16:02:26Z"
+generated_at: "2026-08-29T18:02:52Z"
 reviews:
     - requirement: INT-REQ-001
       artifact: node/src/index.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: wordform.js split mirrors wordform.go; index.js anchor move mirrors ste.go; no behavior change beyond the reviewed word-form fold
       base: origin/main
       requirement_fingerprint: sha256:13c28c0dfdeed08be6c7a117429e52e7aed1c450b8605954656b17377c344b12
       approval_fingerprint: sha256:89b145ad64a43f6dae161dbfab48d000e0ad040aa7d64db48a72ac9457d3ace0
-      artifact_fingerprint: sha256:5a4d20c83cd0af63a6b28af9e9bf85e1e43abbb412e169a3c9cb2406fbea6232
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:8fb88fc21d01cea5fa047e66aa811146ce053cdae61d7545c54aeab1adf6c67b
+      reviewed_at: "2026-08-29T18:02:52Z"
     - requirement: INT-REQ-001
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:13c28c0dfdeed08be6c7a117429e52e7aed1c450b8605954656b17377c344b12
       approval_fingerprint: sha256:89b145ad64a43f6dae161dbfab48d000e0ad040aa7d64db48a72ac9457d3ace0
-      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:61d87f9ab763ff31b447d70ab5168a7b3c3012a43ddf95f5226a9b2247bb8968
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: INT-REQ-002
       artifact: internal/dictionary/dictionary.go
       decision: no-authored-change
@@ -36,22 +36,22 @@ reviews:
       artifact: node/src/dictionary.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:6857c0381bfd2f310c2f9ad39139491a5dc27f4f8ada522bba52555d73e39d17
       approval_fingerprint: sha256:aa05aed4ff7061d39d17147c9bbd7bf7833ee3ffe168b660bced46fbaa041f90
-      artifact_fingerprint: sha256:a039108b4dc820566ac57267e7b7876755b35012da0bdab7cdd850da02be45f2
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:f0c8ff8fa4ba8e705dc72fccc8346d81984216be2727483cee5317a4b5fab1af
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: INT-REQ-003
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:e127f6dd057b82c2edac05482be73d5fcd52f0d3264f6a1301aa81fc52cb86d8
       approval_fingerprint: sha256:8b2e51274911446c65f18c1ecd4dd947f7bcbd3cc4a4a44d8d7e0f44ebfca2bc
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: INT-REQ-003
       artifact: cmd/ste/main.go
       decision: no-authored-change
@@ -156,12 +156,12 @@ reviews:
       artifact: node/src/dictionary.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:88088234323960002f612bb6277ca9b7d8926997620b1d1e39a1de8ef07863f6
       approval_fingerprint: sha256:370c9bdc6cbe0aa396c481c36637fa0c44ba5c6f8f8e5e527f2b263f650ba18f
-      artifact_fingerprint: sha256:a039108b4dc820566ac57267e7b7876755b35012da0bdab7cdd850da02be45f2
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:f0c8ff8fa4ba8e705dc72fccc8346d81984216be2727483cee5317a4b5fab1af
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-005
       artifact: internal/report/report.go
       decision: no-authored-change
@@ -186,12 +186,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:6628a651a4e33b1a6b865c98b9127ce072eb876d6f7fe27f0dba776c67fa0c0f
       approval_fingerprint: sha256:1d1bd820ceb65f6c32617102ee82fd14fd7aef3101148fc3f256f77e875d96fe
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-006
       artifact: cmd/ste/main.go
       decision: no-authored-change
@@ -246,12 +246,12 @@ reviews:
       artifact: node/src/index.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: wordform.js split mirrors wordform.go; index.js anchor move mirrors ste.go; no behavior change beyond the reviewed word-form fold
       base: origin/main
       requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
       approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
-      artifact_fingerprint: sha256:5a4d20c83cd0af63a6b28af9e9bf85e1e43abbb412e169a3c9cb2406fbea6232
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:8fb88fc21d01cea5fa047e66aa811146ce053cdae61d7545c54aeab1adf6c67b
+      reviewed_at: "2026-08-29T18:02:52Z"
     - requirement: SW-REQ-008
       artifact: node/src/rules/rules.js
       decision: no-authored-change
@@ -263,15 +263,45 @@ reviews:
       artifact_fingerprint: sha256:def260ad6bf734b05c0216f1480df5f2c0eddc99d09f71a738ec7ca9fe23c52b
       reviewed_at: "2026-08-27T12:13:08Z"
     - requirement: SW-REQ-008
-      artifact: ste.go
+      artifact: node/src/wordform.js
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: wordform.js split mirrors wordform.go; index.js anchor move mirrors ste.go; no behavior change beyond the reviewed word-form fold
       base: origin/main
       requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
       approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
-      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:7adde3bf9026f08771e75a1fafb7d00979cc19e8c04552b0228fee731ecb2dc6
+      reviewed_at: "2026-08-29T18:02:52Z"
+    - requirement: SW-REQ-008
+      artifact: rules/rules.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
+      base: origin/main
+      requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
+      approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
+      artifact_fingerprint: sha256:342499fb23d1c0064c540145a19efec81858278c031b55edd8e420aba6293f27
+      reviewed_at: "2026-08-29T17:54:29Z"
+    - requirement: SW-REQ-008
+      artifact: ste.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
+      base: origin/main
+      requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
+      approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
+      artifact_fingerprint: sha256:61d87f9ab763ff31b447d70ab5168a7b3c3012a43ddf95f5226a9b2247bb8968
+      reviewed_at: "2026-08-29T17:54:29Z"
+    - requirement: SW-REQ-008
+      artifact: wordform.go
+      decision: no-authored-change
+      reviewer: unknown
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
+      base: origin/main
+      requirement_fingerprint: sha256:d38f371baeff13b1145f379394e7db4a354271909d83832c1563c6a311245111
+      approval_fingerprint: sha256:5e2843718d7e4a343df0e2115732006c18f5889b82ab67b5b2d3fd19df7be2ca
+      artifact_fingerprint: sha256:ecbcccba1438b2c4f2779f10478ac5280275a4a519691042813a53fe80e00bbe
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-009
       artifact: internal/rules/passive_voice.go
       decision: no-authored-change
@@ -356,22 +386,22 @@ reviews:
       artifact: internal/rules/ing_form.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
-      requirement_fingerprint: sha256:6f92be068abb0f1f662f983924134475c53c1c90639b0e04bb2e17acacf717c2
-      approval_fingerprint: sha256:e9d7d28857aa108f64f714c810c9893f15579c2e503b8d8d4449c8c8de0074e0
-      artifact_fingerprint: sha256:04a830f4b53882e7009caba4385a2934b18f3d6b4fc027b71126398f215f26a5
-      reviewed_at: "2026-08-26T11:18:08Z"
+      requirement_fingerprint: sha256:4dfc21025a2f9de43408051c8d23adc16b74d2f3c6666ebc452a93701cb30983
+      approval_fingerprint: sha256:cbd09fee461b0d54dd52a403fc388e09bdedd53c099f4bf91dabd5362133b570
+      artifact_fingerprint: sha256:dde587b3e1411d175c933ca74b5a74d6fb40ac27cd37707fa33b3fd39d75eb72
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-013
       artifact: node/src/rules/ing_form.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
-      requirement_fingerprint: sha256:6f92be068abb0f1f662f983924134475c53c1c90639b0e04bb2e17acacf717c2
-      approval_fingerprint: sha256:e9d7d28857aa108f64f714c810c9893f15579c2e503b8d8d4449c8c8de0074e0
-      artifact_fingerprint: sha256:5d1ec51078075e1a01c2ee09f8fa7fbcb370a7807611a135e097ed236f0fa0f8
-      reviewed_at: "2026-08-27T12:13:08Z"
+      requirement_fingerprint: sha256:4dfc21025a2f9de43408051c8d23adc16b74d2f3c6666ebc452a93701cb30983
+      approval_fingerprint: sha256:cbd09fee461b0d54dd52a403fc388e09bdedd53c099f4bf91dabd5362133b570
+      artifact_fingerprint: sha256:dce069449dd9fffcf924f0993d04763bdab4f35d977f6ff8369cc90e0969ed04
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-014
       artifact: internal/rules/modal_verb.go
       decision: no-authored-change
@@ -416,22 +446,22 @@ reviews:
       artifact: internal/rules/numbers.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'End-of-branch impact review: every behavior change in this batch was matched by a requirement amendment in the same batch (suggestions SW-REQ-025, pretty renderer SW-REQ-026, API-boundary SW-REQ-028/029, exit-code and config reqs); remaining diffs are internal-only (runCLI extraction, proof annotations, domain-exempt comments). Owning requirement intent reviewed against each traced file and remains correct.'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
-      requirement_fingerprint: sha256:60537d92849eada4c56de91a622f3d31e8a6586895348df6ecb4e715bbd89142
-      approval_fingerprint: sha256:6e6784278c5ceb2fb95b8a899087247a3e3bf9da9111fb6fcc814e76d3861aa5
-      artifact_fingerprint: sha256:e9dc8b361c4374b28cae6ec0ceedfdb2c7c995754e5b6256c96b96e92af07269
-      reviewed_at: "2026-08-26T11:18:08Z"
+      requirement_fingerprint: sha256:d7aa59e0f8db46cffb0f8a57885809e81e04752380f8fa643f2d2e6fad69e1d4
+      approval_fingerprint: sha256:a857ad3e02d7b2f75c5b94e03adcbf29c878e676e992dd65b87b56652be5d976
+      artifact_fingerprint: sha256:28a4ed87eb851fa098cc11a0392e83680d97c696d30ad5319ee4741cd5a0ca66
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-016
       artifact: node/src/rules/numbers.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
-      requirement_fingerprint: sha256:60537d92849eada4c56de91a622f3d31e8a6586895348df6ecb4e715bbd89142
-      approval_fingerprint: sha256:6e6784278c5ceb2fb95b8a899087247a3e3bf9da9111fb6fcc814e76d3861aa5
-      artifact_fingerprint: sha256:79d1dcec9c6414e532ca6217a9721f116a2a59c883e878388ad1abe7ff932eb7
-      reviewed_at: "2026-08-27T12:13:08Z"
+      requirement_fingerprint: sha256:d7aa59e0f8db46cffb0f8a57885809e81e04752380f8fa643f2d2e6fad69e1d4
+      approval_fingerprint: sha256:a857ad3e02d7b2f75c5b94e03adcbf29c878e676e992dd65b87b56652be5d976
+      artifact_fingerprint: sha256:da4632685d8b8f0d89203c871c0537747c10efcc02b3192920e2b3f63bd862fe
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-017
       artifact: internal/rules/one_instruction.go
       decision: no-authored-change
@@ -486,32 +516,32 @@ reviews:
       artifact: node/src/rules/abbreviation.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
-      requirement_fingerprint: sha256:43c63acb20f2c4fead5a59d40f7466f71d4ac065ec87a50d8d0990984c314dbf
-      approval_fingerprint: sha256:1c7029b66a289c81e5884f8a5fa70033dbee5426dcddf25930c58bfb312beeef
-      artifact_fingerprint: sha256:d2f3e7bf1782e767ae116cb851cd38af0d68db9649550e4e6252699f67eefe60
-      reviewed_at: "2026-08-27T12:13:08Z"
+      requirement_fingerprint: sha256:9e9c1c13c1db76d8f25810c3d73564211f8ea8057fb5d6ce5a3a9dd3b266c3ba
+      approval_fingerprint: sha256:0ef37ac39092d5d511a86e7d89304f8a50476f37dedab55115beab7a2d54587a
+      artifact_fingerprint: sha256:1e5117c13dfd2986ace75ca451dc8a25ae770395b764076b4ed85156268bd217
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-020
       artifact: internal/rules/approved_form.go
       decision: no-authored-change
       reviewer: unknown
-      reason: Approved-form plural exception implemented in Go and Node mirrors; SW-REQ-020 FRETish was extended to model it, requirement intent satisfied
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:441f2042c113a0145243509c502040133cfba5c509441f82162969797927f896
       approval_fingerprint: sha256:be6153d1e20dd847e1c1efc384fee8bb6cdc1d37d46131ac323cfbf85347d5dc
-      artifact_fingerprint: sha256:5b6bdec4b966d1f7f21eb5c86ed1a1c9e346a99c2b89b157024f0cee28720b6c
-      reviewed_at: "2026-08-28T16:02:26Z"
+      artifact_fingerprint: sha256:6cc2f671fff41ccc5898abb27798ef30c480d90ede2c052831b4ef76c66bb73a
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-020
       artifact: node/src/rules/approved_form.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Approved-form plural exception implemented in Go and Node mirrors; SW-REQ-020 FRETish was extended to model it, requirement intent satisfied
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:441f2042c113a0145243509c502040133cfba5c509441f82162969797927f896
       approval_fingerprint: sha256:be6153d1e20dd847e1c1efc384fee8bb6cdc1d37d46131ac323cfbf85347d5dc
-      artifact_fingerprint: sha256:0e70154823864102c4594d34f0b95e252f8f03734fdfdf0b402aee4bb1eb2299
-      reviewed_at: "2026-08-28T16:02:26Z"
+      artifact_fingerprint: sha256:a64e20c55adc0be46098c49703f54aa70d71008aa02c7df4789ec9e5739b6371
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-021
       artifact: internal/rules/paragraph_length.go
       decision: no-authored-change
@@ -566,22 +596,22 @@ reviews:
       artifact: node/src/dictionary.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:58f0a090cd4a00f579db6e7abecbff20a19e3a99481549fe75b504900ef63738
       approval_fingerprint: sha256:bbfc367e0d18df588fcd43dd7ea08bf82500ef7e9fddc5841c2f9143ccb353dd
-      artifact_fingerprint: sha256:a039108b4dc820566ac57267e7b7876755b35012da0bdab7cdd850da02be45f2
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:f0c8ff8fa4ba8e705dc72fccc8346d81984216be2727483cee5317a4b5fab1af
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-024
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:beef27ab4e8ee297cecb875a4c669922ffb4aa6450c80e68d1dbc929780fe73f
       approval_fingerprint: sha256:04a7d1cdd7da2f65c71f1fbf40899417292130c388705f06b836183c8d256d3b
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-024
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -666,12 +696,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:7de80b23f61376ece47be70be3c7ce5f1c9fbe063bfe1b0cae37d8bb6930e68f
       approval_fingerprint: sha256:79eb890180d5be667ac7b0a773171d452b0f967bf5c468b80caa83af58304c4d
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-027
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -686,12 +716,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:9a2e79f77e1c649eacc1a5cee3d84ef9df36e239fd7c5d411b1d36b471015ddf
       approval_fingerprint: sha256:c3aa310cbabd04094fe144df4be026feb2258d393dd5d78863e5acc259b53a87
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-028
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -706,32 +736,32 @@ reviews:
       artifact: node/src/index.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: wordform.js split mirrors wordform.go; index.js anchor move mirrors ste.go; no behavior change beyond the reviewed word-form fold
       base: origin/main
       requirement_fingerprint: sha256:c98626165f630c48a05e5fb9533397e76eb68aec6b22a997d5a28532b198fde3
       approval_fingerprint: sha256:a0b77c8c0bd09d7ef4a16fc0f7e59276be5aa3e5cb953c75e74f53e7ab75c01f
-      artifact_fingerprint: sha256:5a4d20c83cd0af63a6b28af9e9bf85e1e43abbb412e169a3c9cb2406fbea6232
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:8fb88fc21d01cea5fa047e66aa811146ce053cdae61d7545c54aeab1adf6c67b
+      reviewed_at: "2026-08-29T18:02:52Z"
     - requirement: SW-REQ-029
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:c98626165f630c48a05e5fb9533397e76eb68aec6b22a997d5a28532b198fde3
       approval_fingerprint: sha256:a0b77c8c0bd09d7ef4a16fc0f7e59276be5aa3e5cb953c75e74f53e7ab75c01f
-      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:61d87f9ab763ff31b447d70ab5168a7b3c3012a43ddf95f5226a9b2247bb8968
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-030
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:45263d622c9ba3b6a1719b59845333cca08cdba8714d903b4041ecd56c3a3cdf
       approval_fingerprint: sha256:d679dd2a3496537e092c6f7f767e7acde40455a148fd7194ce4b4fed3c3bde43
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T07:56:10Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-030
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -746,12 +776,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:a23643a26a6f52bcbcfe323cc3a64c7e475ca44b020cf040fd772a0ec6850ff6
       approval_fingerprint: sha256:852473d6bafbd2c5c9a9066307449dac7ef986ae196c71ebaa25b1f7c0875a29
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T07:56:10Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-031
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -766,12 +796,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 test annotation sweep: mcdc_inprocess_test.go gained MCDC witness rows; requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:2053522d4fe141b0e6ff5fbd5b7b90b6a56eb01375f35833e175d261eb53625a
       approval_fingerprint: sha256:a49af32bff5f00e65a5a39a4af80a97408e854a023df458217e7d18008e897eb
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T07:56:10Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SW-REQ-032
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -786,12 +816,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:cdbef9bdd0c96951535abca7196b7a984cafc183921bf1a23acb41f03de1de97
       approval_fingerprint: sha256:35cf65ea085d5b72ee95d51fee6de9e9d18f337a9ce11acde4968152e3effffa
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SYS-REQ-001
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -806,12 +836,12 @@ reviews:
       artifact: cmd/ste/check.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:09779849bd61ba93f612e0aca9314184b8a2fb4763c776ec22275af0064815cf
       approval_fingerprint: sha256:ee84103c560a66bb1b0f58495633cc62d083543b1d65e5234b0ab3bce083010f
-      artifact_fingerprint: sha256:fd193a30709471f7df29544cb8ff982a949e2f11cefd5e52c033c5c589c522c3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:4fa8ba361e4224f13304885461e61e85ed156abb3bd4d0b27244b6a1b3cc3def
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SYS-REQ-002
       artifact: node/bin/ste.js
       decision: no-authored-change
@@ -826,22 +856,22 @@ reviews:
       artifact: node/src/index.js
       decision: no-authored-change
       reviewer: unknown
-      reason: Node.js mirror port of the Go implementation (MIR-1..MIR-8); requirement intent and Go source unchanged, target reproduces the verification ledger
+      reason: wordform.js split mirrors wordform.go; index.js anchor move mirrors ste.go; no behavior change beyond the reviewed word-form fold
       base: origin/main
       requirement_fingerprint: sha256:d198029ce1d5c2ab40a5c28b68a850db5c0754d60f6b0c384172fa501fbf0b4e
       approval_fingerprint: sha256:9b15b843ef7f7ff071aa24a203ab1db446620f86538a23b0d07938d1e978d4ea
-      artifact_fingerprint: sha256:5a4d20c83cd0af63a6b28af9e9bf85e1e43abbb412e169a3c9cb2406fbea6232
-      reviewed_at: "2026-08-27T12:13:08Z"
+      artifact_fingerprint: sha256:8fb88fc21d01cea5fa047e66aa811146ce053cdae61d7545c54aeab1adf6c67b
+      reviewed_at: "2026-08-29T18:02:52Z"
     - requirement: SYS-REQ-004
       artifact: ste.go
       decision: no-authored-change
       reviewer: unknown
-      reason: 'CHG-2 dictionary default: dictionary.go, ste.go, check.go, main.go changed; new behavior is covered by the new approved requirements SW-REQ-030/031/032, existing requirement intents unchanged'
+      reason: C1-C4 calibration fixes and spec remodeling (verb evidence, unit guards, caps exemption, wordform.go split) reviewed; requirement intents updated in lockstep with both implementations
       base: origin/main
       requirement_fingerprint: sha256:d198029ce1d5c2ab40a5c28b68a850db5c0754d60f6b0c384172fa501fbf0b4e
       approval_fingerprint: sha256:9b15b843ef7f7ff071aa24a203ab1db446620f86538a23b0d07938d1e978d4ea
-      artifact_fingerprint: sha256:985be1f2aef3e445d489da3bfe5095a59e8604e30110b487177c95dd34c822a3
-      reviewed_at: "2026-08-27T06:35:12Z"
+      artifact_fingerprint: sha256:61d87f9ab763ff31b447d70ab5168a7b3c3012a43ddf95f5226a9b2247bb8968
+      reviewed_at: "2026-08-29T17:54:29Z"
     - requirement: SYS-REQ-005
       artifact: internal/rules/rules.go
       decision: no-authored-change

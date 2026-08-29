@@ -111,6 +111,22 @@ class Dictionary {
     return [undefined, false];
   }
 
+  // knowsForm reports whether the word is a declared inflected form of an
+  // entry ("has" for "have"), whatever the approval status. Short words such
+  // as "has" have no strippable stem, so only the declared forms prove them.
+  // The numbers rule uses this to tell English words from unit symbols.
+  knowsForm(word) {
+    const lw = word.toLowerCase();
+    for (const e of this.entries.values()) {
+      for (const f of e.forms || []) {
+        if (f.toLowerCase() === lw) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   // formApproved reports whether word is an approved form: either the base
   // entry or a form listed on the entry. Returns [entry, approved, resolved].
   formApproved(word) {
@@ -133,7 +149,50 @@ class Dictionary {
     return [undefined, false, false];
   }
 
+  // mergeEntries overlays entries onto the dictionary, replacing the entry of
+  // every overlaid word. An overlay is a project decision about a word: it
+  // wins over the shipped entry wholesale, so alternatives and forms of the
+  // replaced entry do not survive. A word absent from the dictionary is
+  // added. Each entry needs a word and a part of speech, like dictionary
+  // files do.
+  //
   // Implements: SW-REQ-023
+  mergeEntries(...entries) {
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      if (!e.word || !e.part_of_speech) {
+        throw new Error(`overlay entry ${i} lacks word or part_of_speech`);
+      }
+      const key = e.word.toLowerCase();
+      // len() derives the count from the Map size, so a new word grows it.
+      this.entries.set(key, e);
+    }
+  }
+
+  // mergeFile reads a ste-dictionary/v1 JSON file and overlays its entries
+  // onto the dictionary: each file entry replaces the entry of its word, and
+  // absent words are added. It is the merge loader for domain dictionaries
+  // that extend the shipped vocabulary. A malformed file throws an error
+  // that names the file and the first invalid entry; the dictionary is
+  // unchanged.
+  mergeFile(filePath) {
+    let data;
+    try {
+      data = fs.readFileSync(filePath, "utf8");
+    } catch (err) {
+      throw new Error(`dictionary ${filePath}: ${err.message}`);
+    }
+    let f;
+    try {
+      f = JSON.parse(data);
+    } catch (err) {
+      throw new Error(`dictionary ${filePath}: invalid JSON: ${err.message}`);
+    }
+    if (f.schema !== Schema) {
+      throw new Error(`dictionary ${filePath}: schema is ${JSON.stringify(f.schema)}, want ${JSON.stringify(Schema)}`);
+    }
+    this.mergeEntries(...(f.entries || []));
+  }
 
   // addTechnicalNames merges project technical names into the dictionary as
   // approved noun entries. A name that already exists keeps its entry.

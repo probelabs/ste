@@ -53,9 +53,9 @@ func (r ApprovedForm) Check(d *ste.Document, env *ste.Env) []ste.Diagnostic {
 				continue // the base form itself
 			}
 			base, approved, resolved := env.Dict.FormApproved(w.Text)
-			//mcdc:ignore:defensive base.Word != ""=F => F -- FormApproved only reports resolved with a real base entry, so base.Word is never empty here [reviewed: REVIEW-68]
 			// The base must be an approved word: an unapproved base family is
 			// the approved-words rule's report, not a second finding here.
+			//mcdc:ignore:defensive resolved=T, !approved=T, base.Approved=T, base.Word != ""=F => F -- FormApproved only reports resolved with a real base entry, so base.Word is never empty here [reviewed: REVIEW-109]
 			if resolved && !approved && base.Approved && base.Word != "" {
 				if pluralOfApprovedNoun(env.Dict, w.Text) {
 					continue // regular plural of an approved noun: acceptable

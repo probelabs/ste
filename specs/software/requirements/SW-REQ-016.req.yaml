@@ -4,8 +4,8 @@ status: approved
 priority: shall
 category: functional
 req_type: guarantee
-fretish: when sentence_starts_with_numeral | number_lacks_approved_unit rules shall satisfy number_start_flagged & finding_at_number_position
-description: The number rule shall flag a sentence that starts with a numeral. The rule shall flag a numeral joined to a unit without a space and a unit outside the approved list.
+fretish: when sentence_starts_with_numeral | (number_lacks_approved_unit & not next_word_plain_english & not numeral_in_list_context) rules shall satisfy number_start_flagged & finding_at_number_position
+description: The number rule shall flag a sentence that starts with a numeral. The rule shall flag a numeral joined to a unit without a space and a unit outside the approved list. A word the dictionary knows as English — an entry, a declared form, or a strippable inflection — is not a unit symbol, and a numeral whose source runs into a comma or right parenthesis is a list item or parenthetical reference, not a quantity; both stay silent.
 formalization_strategy: fretish
 informal_verification:
     method: ""
@@ -19,12 +19,14 @@ variables:
     - number_lacks_approved_unit
     - number_start_flagged
     - finding_at_number_position
+    - next_word_plain_english
+    - numeral_in_list_context
 traces:
     satisfies:
         - SYS-REQ-007
-    reviewed_at: "2026-08-26T07:35:33.791212Z"
+    reviewed_at: "2026-08-29T17:54:27.026421Z"
     reviewed_by: human:Leonid Bugaev
-    reviewed_fingerprint: sha256:60537d92849eada4c56de91a622f3d31e8a6586895348df6ecb4e715bbd89142
+    reviewed_fingerprint: sha256:d7aa59e0f8db46cffb0f8a57885809e81e04752380f8fa643f2d2e6fad69e1d4
 verification:
     assurance_level: E
     formalization_status: valid
@@ -45,7 +47,7 @@ history:
     created_by: human:cli
     created_at: "2026-08-24T19:57:41Z"
     last_modified_by: human:Leonid Bugaev
-    last_modified_at: "2026-08-26T11:51:40Z"
+    last_modified_at: "2026-08-28T19:49:19Z"
 obligation_checklist:
     - determinism
     - edge_case
