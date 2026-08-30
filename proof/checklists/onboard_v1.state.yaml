@@ -1,5 +1,5 @@
 checklist: onboard_v1
-updated_at: "2026-08-29T18:03:28Z"
+updated_at: "2026-08-30T05:27:01Z"
 steps:
     ac-sweep:
         status: confirmed
@@ -10,10 +10,10 @@ steps:
         check_results:
             - id: acceptance_criteria_witnessed
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: acceptance_witness_quality
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     annotations-heavy:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:18Z"
@@ -23,10 +23,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: obligation_witness_grounded
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     coverage:
         status: confirmed
         confirmed_at: "2026-08-26T11:10:56Z"
@@ -54,7 +54,7 @@ steps:
         check_results:
             - id: code_mcdc_measure
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     debt-standing:
         status: confirmed
         confirmed_at: "2026-08-26T11:13:08Z"
@@ -63,10 +63,10 @@ steps:
         check_results:
             - id: known_issues_reviewed
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: waivers_reviewed
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     hazard:
         status: confirmed
         confirmed_at: "2026-08-26T11:09:22Z"
@@ -76,7 +76,7 @@ steps:
         check_results:
             - id: spec_lint_hazard_consequence
               status: info
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     history-mine:
         status: confirmed
         confirmed_at: "2026-08-26T11:11:56Z"
@@ -85,10 +85,10 @@ steps:
         check_results:
             - id: problem_reports_reviewed
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: change_evidence_complete
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     init:
         status: not_applicable
         confirmed_at: "2026-08-24T19:26:05Z"
@@ -118,7 +118,7 @@ steps:
         check_results:
             - id: residual_kill_hygiene
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     skeleton:
         status: not_applicable
         confirmed_at: "2026-08-24T19:32:45Z"
@@ -145,16 +145,16 @@ steps:
         check_results:
             - id: spec_lint_decomposition_adds_refinement
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: spec_lint_formalization_quality
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: solver_modeling_opportunity
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: under_modeled_requirements_clean
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     spec-review-2:
         status: confirmed
         confirmed_at: "2026-08-27T07:58:43Z"
@@ -163,16 +163,26 @@ steps:
         check_results:
             - id: spec_lint_spec_conformance_review_grounded
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: software_formalization_complete
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     surface-matrix:
         status: confirmed
         confirmed_at: "2026-08-26T11:06:51Z"
         confirmed_by: agent
         note: 'Surface coverage reviewed: no proof/surfaces declarations needed for this CLI/library; the sensitive entry points (check command, public API, dictionary load) are covered by interface reqs INT-REQ-001/002/003 with integration witnesses; surface_coverage check passes as no-op.'
         scope_key: .
+    threat_surface_synthesis:
+        status: confirmed
+        confirmed_at: "2026-08-30T05:26:03Z"
+        confirmed_by: agent
+        note: 'Threat surface synthesized: one P1 vector V-determinism opened, hunted across Go and Node stacks, and exited closed-null (repeated-run determinism witnessed by TestValidateDeterministic and Node validate deterministic; no new Med+ bug). Oracle families: golden-rule diagnostics, double-run determinism, dictionary round-trip. Equivalence contracts: Go/Node mirror parity affirmed 8/8 via mirror_stale digests. High-severity determinism hazards on STK-REQ-001, SW-REQ-013, SW-REQ-016 covered by the vector campaign.'
+        scope_key: .
+        check_results:
+            - id: spec_lint_threat_surface_present
+              status: pass
+              at: "2026-08-30T05:26:50Z"
     traces-light:
         status: confirmed
         confirmed_at: "2026-08-29T17:55:13Z"
@@ -182,10 +192,10 @@ steps:
         check_results:
             - id: annotation_validity
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: orphan_code_clean
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
     variables:
         status: confirmed
         confirmed_at: "2026-08-29T17:55:32Z"
@@ -194,10 +204,10 @@ steps:
         check_results:
             - id: variable_orphans_clean
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: variables_declared
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"
             - id: variable_drift
               status: pass
-              at: "2026-08-29T18:03:20Z"
+              at: "2026-08-30T05:26:50Z"

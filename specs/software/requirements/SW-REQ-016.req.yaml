@@ -5,7 +5,7 @@ priority: shall
 category: functional
 req_type: guarantee
 fretish: when sentence_starts_with_numeral | (number_lacks_approved_unit & not next_word_plain_english & not numeral_in_list_context) rules shall satisfy number_start_flagged & finding_at_number_position
-description: The number rule shall flag a sentence that starts with a numeral. The rule shall flag a numeral joined to a unit without a space and a unit outside the approved list. A word the dictionary knows as English — an entry, a declared form, or a strippable inflection — is not a unit symbol, and a numeral whose source runs into a comma or right parenthesis is a list item or parenthetical reference, not a quantity; both stay silent.
+description: The number rule shall flag a sentence that starts with a numeral. The rule shall flag a numeral joined to a unit without a space and a unit outside the approved list. The dictionary knows a word as English through an entry, a declared form, or a strippable inflection. Such a word is not a unit symbol. A numeral whose source runs into a comma or right parenthesis is a list item or parenthetical reference, not a quantity. Both stay silent.
 formalization_strategy: fretish
 informal_verification:
     method: ""

@@ -84,7 +84,7 @@ acceptance_review:
     notes: ACs observable via CLI check runs; both witnessed by acceptance tests.
 stakeholder:
     persona: technical writer
-    story: As a technical writer, I want to find STE violations in my text before review, so that reviews are faster and non-compliant text does not ship.
+    story: As a technical writer, I want to find STE violations in my text before review, so that reviews are faster and no non-compliant text ships.
     acceptance_criteria:
         - id: AC-001
           text: A writer runs one command on a file and receives every violation with its rule id and location.

@@ -5,7 +5,7 @@ priority: shall
 category: functional
 req_type: guarantee
 fretish: when ing_word_unapproved and (stem_is_dictionary_verb or auxiliary_introduces_ing) rules shall satisfy ing_form_flagged
-description: 'The ing-form rule shall flag an -ing word that the dictionary does not approve as a technical name or approved word when verb evidence is present: the word''s stem is a known verb entry, or an auxiliary or the infinitive marker to precedes the word. Without verb evidence the word reads as a noun or technical name and stays silent.'
+description: 'The ing-form rule shall flag an -ing word the dictionary does not approve as a technical name or approved word when verb evidence is present. Verb evidence means the word''s stem is a known verb entry, or an auxiliary or the infinitive marker to precedes the word. Without verb evidence the word reads as a noun or technical name and stays silent.'
 formalization_strategy: fretish
 informal_verification:
     method: ""

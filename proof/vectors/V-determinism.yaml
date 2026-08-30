@@ -1,9 +1,19 @@
 id: V-determinism
 title: 'Determinism hunt: repeated runs, map iteration order, locale and timezone drift'
-description: 'Hunt campaign for nondeterminism in validation and rendering: repeated validation of the same document must produce identical diagnostics; map iteration in dictionary and config loading must not leak order; SARIF/JSON output must be byte-stable across runs. Existing witnesses: TestValidateDeterministic (double validation), determinism obligation evidence across 42 requirements.'
+description: 'Hunt campaign for nondeterminism in validation and rendering. Repeated validation of the same document must produce identical diagnostics. Map iteration in dictionary and config loading must not leak order. SARIF/JSON output must be byte-stable across runs. Existing witnesses: TestValidateDeterministic in Go and validate deterministic in Node, plus determinism obligation evidence across 42 requirements.'
 priority: P1
-status: unresearched
+status: closed-null
 related_obligation_classes:
     - determinism
 stacks:
     - go
+close_note: 'Null exit: the hunt found no new Med+ product bug. Repeated-run determinism is witnessed by TestValidateDeterministic (Go) and validate deterministic (Node); map-order and locale drift covered by sorted dictionary/config loading and byte-stable SARIF/JSON reporters with tests in both stacks. No KnownIssue filed: nothing to fix. Campaign log entry above records the research trail.'
+campaign_log:
+    - at: "2026-08-30T05:24:51Z"
+      status: researched
+      note: 'Hunted the determinism class across both stacks. Go: TestValidateDeterministic (ste_test.go:56) double-validates and compares diagnostics; property tests re-run validation over generated inputs. Node: validate deterministic (node/test/api.test.js:82) double-validates with ranA/ranB assertion; diagnostics_sorted_by_position witnessed. Dictionary and config loading sort keys before use; SARIF/JSON reporters emit byte-stable output covered by report tests in both stacks. Determinism obligation evidence recorded across 42+ requirements; high-severity determinism hazards on STK-REQ-001, SW-REQ-013, SW-REQ-016 dispositioned.'
+      actor: agent
+    - at: "2026-08-30T05:25:02Z"
+      status: closed-null
+      note: 'Null exit: the hunt found no new Med+ product bug. Repeated-run determinism is witnessed by TestValidateDeterministic (Go) and validate deterministic (Node); map-order and locale drift covered by sorted dictionary/config loading and byte-stable SARIF/JSON reporters with tests in both stacks. No KnownIssue filed: nothing to fix. Campaign log entry above records the research trail.'
+      actor: agent
